@@ -130,7 +130,7 @@ export const useEchoLogic = () => {
     const catThresh: any = {
       D2_IVSd: { max: 6 }, D2_LVPWd: { max: 6 }, D2_LVwall: { max: 6 },
       M_IVSd: { max: 0.6 }, M_LVPWd: { max: 0.6 }, M_LVIDd: { max: 1.8 }, M_LVIDs: { max: 0.9 },
-      FS: { min: 45 }, EPSS: { max: 0.4 }, LA_len: { max: 1.6 }, LA_Ao: { max: 1.8 }, M_LAFS: { min: 24 },
+      FS: { min: 45 }, EPSS: { max: 0.4 }, LA_len: { max: 1.6 }, LA_Ao: { max: 1.5 }, M_LAFS: { min: 24 },
       PA_vel: { max: 1.1 }, PR_vel: { max: 2.0 }, MV_E: { max: 0.8 }, MV_A: { max: 0.6 },
       MV_EA: { min: 1.0, max: 2.0 }, MV_Eprime: { min: 7.2 }, MV_Aprime: { min: 2.9 },
       MV_Sprime: { min: 4.4 }, MV_EAp: { min: 1.0 }, MV_EEp: { max: 8.07 },
@@ -177,7 +177,7 @@ export const useEchoLogic = () => {
     let diagnosis = 'Normal';
     const hcmIds = ['D2_IVSd', 'D2_LVPWd', 'D2_LVwall', 'M_IVSd', 'M_LVPWd'];
     for (const id of hcmIds) {
-      if (v(currentValues[id]) > catThresh[id].max) { diagnosis = 'HCM'; break; }
+      if (v(currentValues[id]) >= catThresh[id].max) { diagnosis = 'HCM'; break; }
     }
 
     if (diagnosis !== 'HCM') {
@@ -220,7 +220,7 @@ export const useEchoLogic = () => {
         case 'LA_len':
           return val >= 1.6 ? ['b2', 'c'] : ['b1'];
         case 'LA_Ao':
-          return val >= 1.8 ? ['b2', 'c'] : ['b1'];
+          return val >= 1.5 ? ['b2', 'c'] : ['b1'];
         case 'M_LAFS':
           return val <= 24 ? ['b2', 'c'] : ['b1'];
         case 'MV_EA':
@@ -241,7 +241,7 @@ export const useEchoLogic = () => {
       { id: 'M_IVSd', label: 'M: IVSd', b1: '≥ 0.6', b2: '≥ 0.7', c: '≥ 0.7' },
       { id: 'M_LVPWd', label: 'M: LVPWd', b1: '≥ 0.6', b2: '≥ 0.7', c: '≥ 0.7' },
       { id: 'LA_len', label: 'LA 길이', b1: '< 1.6', b2: '≥ 1.6', c: '≥ 1.6' },
-      { id: 'LA_Ao', label: 'LA/Ao ratio', b1: '< 1.8', b2: '≥ 1.8', c: '≥ 1.8' },
+      { id: 'LA_Ao', label: 'LA/Ao ratio', b1: '< 1.5', b2: '≥ 1.5', c: '≥ 1.5' },
       { id: 'M_LAFS', label: 'M: LAFS', b1: '> 24', b2: '≤ 24', c: '≤ 24' },
       { id: 'MV_EA', label: 'MV E/A ratio', b1: '< 1', b2: '≥ 1', c: '≥ 1' },
       { id: 'MV_Eprime', label: "MV E' wave", b1: '< 7.2', b2: '< 7.2', c: '< 7.2' },
