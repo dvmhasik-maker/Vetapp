@@ -54,7 +54,7 @@ const HeartSizeXrayArticle: React.FC = () => (
     <h2>3. VLAS (Vertebral Left Atrial Size)</h2>
     <p>
       VHS가 심장 전체 크기를 반영하는 반면, 실제 임상에서 문제가 되는 것은 대부분 <strong>좌심방 확장</strong>입니다
-      (특히 개의 점액종성 승모판 질환, MMVD). VLAS는 Carina에서 좌심방 후벽 경계까지의 선을 VHS와 같은 방식으로
+      (특히 개의 점액종성 이첨판 질환, MMVD). VLAS는 Carina에서 좌심방 후벽 경계까지의 선을 VHS와 같은 방식으로
       척추 단위로 환산하여, 좌심방 확장을 더 민감하게 반영하도록 고안된 보조 지표입니다(Sanderson 등).
     </p>
     <ul>

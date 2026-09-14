@@ -14,7 +14,7 @@ const EchocardiographyArticle: React.FC = () => (
       단순한 심장 크기 측정을 넘어 <strong>심실 수축력, 판막 기능, 혈역학적 상태</strong>까지 종합적으로 평가할 수 있습니다.
     </p>
     <p>
-      특히 개에서 가장 흔한 심장 질환인 <strong>점액종성 승모판 질환(MMVD, Myxomatous Mitral Valve Disease)</strong>과
+      특히 개에서 가장 흔한 심장 질환인 <strong>점액종성 이첨판 질환(MMVD, Myxomatous Mitral Valve Disease)</strong>과
       고양이에서 흔한 <strong>비대성 심근증(HCM, Hypertrophic Cardiomyopathy)</strong>의 병기 결정과 치료 시작 시점 판단에 필수적입니다.
     </p>
 

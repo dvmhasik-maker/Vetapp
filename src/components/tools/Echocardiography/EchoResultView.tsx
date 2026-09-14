@@ -1,6 +1,7 @@
 import React from 'react';
 import { EchoResult } from './types';
 import PulmonaryHTNReference from './PulmonaryHTNReference';
+import AcvimMmvdGuideline from './AcvimMmvdGuideline';
 
 interface EchoResultViewProps {
   result: EchoResult;
@@ -113,6 +114,7 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
               </tbody>
             </table>
           </div>
+          {g === 'Volume Overload' && <AcvimMmvdGuideline />}
           {g === 'Pulmonary Hypertension' && <PulmonaryHTNReference />}
         </React.Fragment>
       );
