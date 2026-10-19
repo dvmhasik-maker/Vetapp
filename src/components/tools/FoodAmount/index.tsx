@@ -122,10 +122,10 @@ const FoodAmount: React.FC = () => {
                 <select 
                   className="select-field-food"
                   value={petStatus}
-                  onChange={(e) => setPetStatus(parseFloat(e.target.value))}
+                  onChange={(e) => setPetStatus(parseInt(e.target.value, 10))}
                 >
                   {statusConfig[species].map((s, idx) => (
-                    <option key={idx} value={s.val}>{s.text} ({s.val})</option>
+                    <option key={idx} value={idx}>{s.text} ({s.val})</option>
                   ))}
                 </select>
               </div>

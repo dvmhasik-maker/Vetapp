@@ -20,7 +20,8 @@ export const useFoodAmountLogic = () => {
   const [petName, setPetName] = useState('');
   const [petAge, setPetAge] = useState('');
   const [petWeight, setPetWeight] = useState('');
-  const [petStatus, setPetStatus] = useState<number>(1.6);
+  // 동일한 factor 값을 가진 항목이 있어 값 대신 인덱스로 선택 상태를 관리
+  const [petStatus, setPetStatus] = useState<number>(2);
   const [brand, setBrand] = useState('royal_canin');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [result, setResult] = useState<ResultData | null>(null);
@@ -31,7 +32,7 @@ export const useFoodAmountLogic = () => {
   const visibleProducts = brandProductPreset[species][brand] || [];
 
   useEffect(() => {
-    setPetStatus(species === 'dog' ? 1.6 : 1.2);
+    setPetStatus(2);
   }, [species]);
 
   useEffect(() => {
@@ -53,10 +54,12 @@ export const useFoodAmountLogic = () => {
 
     const productKcal = selectedProduct.kcal;
     const rer = species === 'dog' ? (weight * 30) + 70 : weight * 40;
-    const der = rer * petStatus;
+    const activeStatus = statusConfig[species][petStatus];
+    const statusFactor = activeStatus.val;
+    const der = rer * statusFactor;
     const totalFoodG = der / productKcal;
 
-    const activeStatusText = statusConfig[species].find(s => s.val === petStatus)?.text || "기타";
+    const activeStatusText = activeStatus.text;
     const activeProductName = selectedProduct.name;
     const brandNameMap: Record<string, string> = {
       natural_balance: "내추럴발란스",
@@ -89,7 +92,7 @@ export const useFoodAmountLogic = () => {
       kcalPerG: productKcal.toFixed(2),
       foodG: Math.round(totalFoodG),
       profile: `${species === 'dog' ? '개(Canine)' : '고양이(Feline)'} / ${petAge || '미입력'} / ${weight.toFixed(2)} kg`,
-      status: `${activeStatusText} [Factor: ${petStatus.toFixed(1)}]`,
+      status: `${activeStatusText} [Factor: ${statusFactor.toFixed(1)}]`,
       rer: Math.round(rer),
       foodInfo: `[${brandNameMap[brand]}] ${activeProductName}`,
       feedingUnitLabel,
