@@ -90,15 +90,30 @@ const FluidTherapy: React.FC = () => {
         .meta-item-tlk .meta-lbl-tlk { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 2px; font-weight: 700; }
         .meta-item-tlk .meta-val-tlk { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.3; }
 
-        /* CRI 계산기 연결 카드 */
+        /* CRI 계산기 연결 카드 — 일반 카드와 구분되는 이동 버튼형 */
         .cri-link-card {
-          display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 12px; text-decoration: none;
-          background: #fff; border: 1.5px solid #fecaca; border-left: 5px solid #ef4444; color: #b91c1c; transition: all 0.15s;
+          display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; text-decoration: none;
+          background: linear-gradient(135deg, #0f172a, #334155); color: #fff;
+          box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); transition: transform 0.15s, box-shadow 0.15s;
         }
-        .cri-link-card:hover { background: #fef2f2; }
-        .cri-link-card div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .cri-link-card strong { font-size: 0.98rem; }
-        .cri-link-card span { font-size: 0.78rem; color: #64748b; }
+        .cri-link-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.26); }
+        .cri-link-icon {
+          flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+          background: rgba(45, 212, 191, 0.18); color: #5eead4;
+        }
+        .cri-link-card div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .cri-link-card strong { font-size: 0.98rem; font-weight: 800; }
+        .cri-link-card div span { font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; word-break: keep-all; }
+        .cri-link-arrow { flex-shrink: 0; color: #5eead4; transition: transform 0.15s; }
+        .cri-link-card:hover .cri-link-arrow { transform: translateX(3px); }
+
+        /* PC 2단: CRI 이동 박스 아래면을 K⁺ 교정 설정 아래면에 맞춤 */
+        @media (min-width: 1025px) {
+          .layout-grid-fluid { align-items: stretch; }
+          .layout-grid-fluid .input-col, .layout-grid-fluid .result-col { display: flex; flex-direction: column; }
+          .layout-grid-fluid .k-settings-card { flex: 1; margin-bottom: 0 !important; }
+          .layout-grid-fluid .cri-link-card { margin-top: auto; }
+        }
 
         .tool-card-container {
           margin-bottom: 1.25rem !important;

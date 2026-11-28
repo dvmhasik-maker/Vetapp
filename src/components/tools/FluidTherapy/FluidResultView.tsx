@@ -135,21 +135,21 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
             </div>
           )}
         </div>
-
-        {/* CRI·TLK 계산기 연결 (이미지 저장 제외) */}
-        <Link
-          to={`/cri?species=${result.species}&weight=${encodeURIComponent(weight)}&rate=${result.hourlyRate}&bag=${result.bagSize}`}
-          className="cri-link-card"
-          data-html2canvas-ignore="true"
-        >
-          <Syringe size={22} />
-          <div>
-            <strong>CRI · TLK 계산기로 이동</strong>
-            <span>체중 {weight} kg · 수액 {result.hourlyRate} mL/h · 백 {result.bagSize} mL를 그대로 가져갑니다</span>
-          </div>
-          <ChevronRight size={20} />
-        </Link>
       </div>
+
+      {/* CRI·TLK 계산기 연결 (이미지 저장 영역 밖) */}
+      <Link
+        to={`/cri?species=${result.species}&weight=${encodeURIComponent(weight)}&rate=${result.hourlyRate}&bag=${result.bagSize}`}
+        className="cri-link-card"
+        data-html2canvas-ignore="true"
+      >
+        <span className="cri-link-icon"><Syringe size={20} /></span>
+        <div>
+          <strong>CRI · TLK 계산기로 이동</strong>
+          <span>체중 {weight} kg · 수액 {result.hourlyRate} mL/h · 백 {result.bagSize} mL를 그대로 가져갑니다</span>
+        </div>
+        <ChevronRight size={20} className="cri-link-arrow" />
+      </Link>
     </div>
   );
 };
