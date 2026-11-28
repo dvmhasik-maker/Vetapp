@@ -1,15 +1,18 @@
 import React from 'react';
-import { Calculator, Info, Syringe, AlertTriangle } from 'lucide-react';
+import { Calculator, Info, Syringe, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { FluidResult } from './types';
 
 interface FluidResultViewProps {
   result: FluidResult;
   resultRef: React.RefObject<HTMLDivElement>;
+  weight: string;
 }
 
 const FluidResultView: React.FC<FluidResultViewProps> = ({
   result,
-  resultRef
+  resultRef,
+  weight
 }) => {
   return (
     <div className="result-col" id="result-view">
@@ -133,137 +136,19 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
           )}
         </div>
 
-        {/* Total Fluid Rate Card */}
-        <div className="tool-card-container tlk-red-border-top">
-          <div className="tool-card-title flex items-center gap-2 tlk-red-text">
-            <Syringe size={18} /> 수액 백 내 TLK 첨가약물량 ({result.bagSize}mL 기준)
+        {/* CRI·TLK 계산기 연결 (이미지 저장 제외) */}
+        <Link
+          to={`/cri?species=${result.species}&weight=${encodeURIComponent(weight)}&rate=${result.hourlyRate}&bag=${result.bagSize}`}
+          className="cri-link-card"
+          data-html2canvas-ignore="true"
+        >
+          <Syringe size={22} />
+          <div>
+            <strong>CRI · TLK 계산기로 이동</strong>
+            <span>체중 {weight} kg · 수액 {result.hourlyRate} mL/h · 백 {result.bagSize} mL를 그대로 가져갑니다</span>
           </div>
-          
-          <div className="space-y-2 mt-3">
-            {/* Tramadol */}
-            <div className="result-row-img" style={{ borderLeft: '3px solid #1a6cf5' }}>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#1a6cf5' }}></span>
-                <div>
-                  <div className="r-drug-name">Tramadol</div>
-                  <div className="r-drug-sub">{result.tlk.tramadol.dose.toFixed(2)} mg/kg/hr → 총 {result.tlk.tramadol.totalMg} mg</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="r-vol" style={{ color: '#1a6cf5' }}>{result.tlk.tramadol.volumeMl} mL</div>
-                <div className="r-conc">{result.tlk.tramadol.concInBag} mg/mL in bag</div>
-              </div>
-            </div>
-
-            {/* Lidocaine */}
-            <div className="result-row-img" style={{ borderLeft: '3px solid #0ea370' }}>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#0ea370' }}></span>
-                <div>
-                  <div className="r-drug-name">Lidocaine</div>
-                  <div className="r-drug-sub">{result.tlk.lidocaine.dose.toFixed(2)} mg/kg/hr → 총 {result.tlk.lidocaine.totalMg} mg</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="r-vol" style={{ color: '#0ea370' }}>{result.tlk.lidocaine.volumeMl} mL</div>
-                <div className="r-conc">{result.tlk.lidocaine.concInBag} mg/mL in bag</div>
-              </div>
-            </div>
-
-            {/* Ketamine */}
-            <div className="result-row-img" style={{ borderLeft: '3px solid #e8620a' }}>
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#e8620a' }}></span>
-                <div>
-                  <div className="r-drug-name">Ketamine</div>
-                  <div className="r-drug-sub">{result.tlk.ketamine.dose.toFixed(2)} mg/kg/hr → 총 {result.tlk.ketamine.totalMg} mg</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="r-vol" style={{ color: '#e8620a' }}>{result.tlk.ketamine.volumeMl} mL</div>
-                <div className="r-conc">{result.tlk.ketamine.concInBag} mg/mL in bag</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Loading Dose Card */}
-        <div className="tool-card-container tlk-red-border-top">
-          <div className="tool-card-title flex items-center gap-2 tlk-red-text">
-            <Syringe size={18} /> TLK 로딩 도즈 (Loading Dose)
-          </div>
-          
-          <div className="space-y-3 mt-4">
-            {/* Tramadol LD */}
-            <div className="ld-row-img">
-              <div className="ld-flex-group">
-                <span className="ld-dot" style={{ background: '#1a6cf5' }}></span>
-                <div className="ld-info">
-                  <div className="ld-name">Tramadol LD</div>
-                  <div className="ld-sub">원액 (50mg/mL)</div>
-                </div>
-              </div>
-              <div className="ld-unit-wrap-row">
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">LOW (2mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.tramadolLo} mL</span>
-                </div>
-                <div className="ld-divider"></div>
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">HIGH (4mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.tramadolHi} mL</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Lidocaine LD */}
-            <div className="ld-row-img">
-              <div className="ld-flex-group">
-                <span className="ld-dot" style={{ background: '#0ea370' }}></span>
-                <div className="ld-info">
-                  <div className="ld-name">Lidocaine LD</div>
-                  <div className="ld-sub">원액 (20mg/mL)</div>
-                </div>
-              </div>
-              <div className="ld-unit-wrap-row">
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">LOW ({result.species === 'dog' ? '1.0' : '0.25'}mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.lidocaineLo} mL</span>
-                </div>
-                <div className="ld-divider"></div>
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">HIGH ({result.species === 'dog' ? '2.0' : '0.5'}mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.lidocaineHi} mL</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Ketamine LD */}
-            <div className="ld-row-img">
-              <div className="ld-flex-group">
-                <span className="ld-dot" style={{ background: '#e8620a' }}></span>
-                <div className="ld-info">
-                  <div className="ld-name">Ketamine LD</div>
-                  <div className="ld-sub">원액 (50mg/mL)</div>
-                </div>
-              </div>
-              <div className="ld-unit-wrap-row">
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">LOW ({result.species === 'dog' ? '0.25' : '0.3'}mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.ketamineLo} mL</span>
-                </div>
-                <div className="ld-divider"></div>
-                <div className="ld-unit-wrap">
-                  <span className="ld-label-small">HIGH (0.5mg/kg)</span>
-                  <span className="ld-val">{result.tlk.loadingDoses.ketamineHi} mL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="ld-help-text">
-            * TLK 로딩 도즈는 원액을 천천히 IV 투여하는 권장량입니다.
-          </p>
-        </div>
+          <ChevronRight size={20} />
+        </Link>
       </div>
     </div>
   );

@@ -10,33 +10,12 @@ export const useFluidLogic = () => {
     dehydration: 0,
     ongoingLoss: '0',
     potassium: '4.0',
-    bagSize: 500,
-    tramadol: 0.10,
-    lidocaine: 3.00,
-    ketamine: 0.60
+    bagSize: 500
   });
   const [result, setResult] = useState<FluidResult | null>(null);
 
   const resultRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // Reset defaults when species changes
-    if (patient.species === 'dog') {
-      setInput(prev => ({
-        ...prev,
-        tramadol: 0.10,
-        lidocaine: 3.00,
-        ketamine: 0.60
-      }));
-    } else {
-      setInput(prev => ({
-        ...prev,
-        tramadol: 0.10,
-        lidocaine: 0.00,
-        ketamine: 0.30
-      }));
-    }
-  }, [patient.species]);
 
   useEffect(() => {
     calculateFluid();
@@ -123,35 +102,6 @@ export const useFluidLogic = () => {
     const currentKRate = (hourlyFluidRate / 1000) * kTarget;
     const showSafetyWarning = kTarget > 0 && currentKRate >= maxSafeK;
 
-    // 7. TLK CRI Logic
-    const CONC = { tramadol: 50, lidocaine: 20, ketamine: 50 };
-    
-    const calculateDrugCRI = (dose: number, conc: number) => {
-      const totalMg = dose * weight * duration;
-      const volumeMl = totalMg / conc;
-      const concInBag = totalMg / input.bagSize;
-      return {
-        dose,
-        totalMg: totalMg.toFixed(2),
-        volumeMl: volumeMl.toFixed(2),
-        concInBag: concInBag.toFixed(2)
-      };
-    };
-
-    const tlk = {
-      tramadol: calculateDrugCRI(input.tramadol, CONC.tramadol),
-      lidocaine: calculateDrugCRI(input.lidocaine, CONC.lidocaine),
-      ketamine: calculateDrugCRI(input.ketamine, CONC.ketamine),
-      loadingDoses: {
-        tramadolLo: ((2.0 * weight) / CONC.tramadol).toFixed(2),
-        tramadolHi: ((4.0 * weight) / CONC.tramadol).toFixed(2),
-        lidocaineLo: (((patient.species === 'dog' ? 1.0 : 0.25) * weight) / CONC.lidocaine).toFixed(2),
-        lidocaineHi: (((patient.species === 'dog' ? 2.0 : 0.5) * weight) / CONC.lidocaine).toFixed(2),
-        ketamineLo: (((patient.species === 'dog' ? 0.25 : 0.3) * weight) / CONC.ketamine).toFixed(2),
-        ketamineHi: ((0.5 * weight) / CONC.ketamine).toFixed(2)
-      }
-    };
-
     setResult({
       maintenance: Math.round(maintenanceDaily),
       deficit: Math.round(dehydrationDaily),
@@ -168,7 +118,6 @@ export const useFluidLogic = () => {
       currentKRate,
       showSafetyWarning,
       species: patient.species,
-      tlk,
       date: new Date().toLocaleDateString('ko-KR')
     });
   };

@@ -8,9 +8,6 @@ export interface FluidInput {
   ongoingLoss: string;
   potassium: string;
   bagSize: number;
-  tramadol: number;
-  lidocaine: number;
-  ketamine: number;
 }
 
 export interface KSupplementResult {
@@ -19,13 +16,6 @@ export interface KSupplementResult {
   addAmount: string;
   totalK: string;
   isLRS: boolean;
-}
-
-export interface DrugCRIResult {
-  dose: number;
-  totalMg: string;
-  volumeMl: string;
-  concInBag: string;
 }
 
 export interface FluidResult {
@@ -44,18 +34,5 @@ export interface FluidResult {
   currentKRate: number;
   showSafetyWarning: boolean;
   species: 'dog' | 'cat';
-  tlk: {
-    tramadol: DrugCRIResult;
-    lidocaine: DrugCRIResult;
-    ketamine: DrugCRIResult;
-    loadingDoses: {
-      tramadolLo: string;
-      tramadolHi: string;
-      lidocaineLo: string;
-      lidocaineHi: string;
-      ketamineLo: string;
-      ketamineHi: string;
-    };
-  };
   date: string;
 }
