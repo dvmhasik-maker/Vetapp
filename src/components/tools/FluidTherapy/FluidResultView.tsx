@@ -38,7 +38,7 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
               </div>
               <div className="meta-item-tlk">
                 <div className="meta-lbl-tlk">mL/kg/hr</div>
-                <div className="meta-val-tlk">{(result.hourlyRate / (result.total24h / result.hourlyRate / 24 || 1)).toFixed(2)} mL/kg/hr</div>
+                <div className="meta-val-tlk">{result.mlPerKgH.toFixed(2)} mL/kg/hr</div>
               </div>
               <div className="meta-item-tlk">
                 <div className="meta-lbl-tlk">백 지속 시간</div>

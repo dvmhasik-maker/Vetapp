@@ -108,6 +108,7 @@ export const useFluidLogic = () => {
       ongoing: Math.round(ongoingLoss),
       total24h: Math.round(totalDailyFluid),
       hourlyRate: parseFloat(hourlyFluidRate.toFixed(1)),
+      mlPerKgH: hourlyFluidRate / weight,
       bagSize: input.bagSize,
       bagDuration: duration.toFixed(1),
       kTarget,

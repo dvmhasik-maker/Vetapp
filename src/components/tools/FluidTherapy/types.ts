@@ -24,6 +24,7 @@ export interface FluidResult {
   ongoing: number;
   total24h: number;
   hourlyRate: number;
+  mlPerKgH: number;
   bagSize: number;
   bagDuration: string;
   kTarget: number;
