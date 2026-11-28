@@ -14,6 +14,7 @@ import Cushing from './components/tools/Cushing/index';
 import Atopy from './components/tools/Atopy/index';
 import CatObesity from './components/tools/CatObesity/index';
 import PreAnesthetic from './components/tools/PreAnesthetic/index';
+import CRI from './components/tools/CRI/index';
 
 // Legal & Static Pages
 import About from './components/legal/About';
@@ -57,6 +58,7 @@ function App() {
         <Route path="/atopy" element={<Atopy />} />
         <Route path="/cat-obesity" element={<CatObesity />} />
         <Route path="/pre-anesthetic" element={<PreAnesthetic />} />
+        <Route path="/cri" element={<CRI />} />
 
         {/* Legal & Static Routes */}
         <Route path="/about" element={<About />} />

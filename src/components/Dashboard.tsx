@@ -16,7 +16,8 @@ import {
   ChevronRight,
   Ruler,
   Cat,
-  Syringe
+  Syringe,
+  FlaskConical
 } from 'lucide-react';
 import { useState } from 'react';
 import AdSlot from './common/AdSlot';
@@ -114,6 +115,13 @@ const tools: Tool[] = [
     description: 'ASA 등급·프로토콜 조정·금식 기준·응급약 용량 정리',
     icon: <Syringe size={28} />,
     path: '/pre-anesthetic'
+  },
+  {
+    id: 'cri',
+    name: 'CRI',
+    description: 'TLK 수액 첨가·시린지 펌프 희석·DKA 인슐린 CRI 계산',
+    icon: <FlaskConical size={28} />,
+    path: '/cri'
   },
 ];
 

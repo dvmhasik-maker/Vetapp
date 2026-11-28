@@ -104,7 +104,7 @@
   <!-- 도구 -->
   <url>
     <loc>https://vetapp-b1i.pages.dev/fluid-therapy</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -170,6 +170,12 @@
   </url>
   <url>
     <loc>https://vetapp-b1i.pages.dev/pre-anesthetic</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vetapp-b1i.pages.dev/cri</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
