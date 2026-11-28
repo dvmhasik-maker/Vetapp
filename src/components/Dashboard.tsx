@@ -15,7 +15,8 @@ import {
   BookOpen,
   ChevronRight,
   Ruler,
-  Cat
+  Cat,
+  Syringe
 } from 'lucide-react';
 import { useState } from 'react';
 import AdSlot from './common/AdSlot';
@@ -106,6 +107,13 @@ const tools: Tool[] = [
     description: '몸통 둘레·뒷다리 길이로 계산하는 고양이 체지방률(FBMI)',
     icon: <Cat size={28} />,
     path: '/cat-obesity'
+  },
+  {
+    id: 'pre-anesthetic',
+    name: '마취전평가',
+    description: 'ASA 등급·프로토콜 조정·금식 기준·응급약 용량 정리',
+    icon: <Syringe size={28} />,
+    path: '/pre-anesthetic'
   },
 ];
 

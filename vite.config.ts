@@ -15,6 +15,7 @@ const routes = [
   '/cushing',
   '/atopy',
   '/cat-obesity',
+  '/pre-anesthetic',
   '/about',
   '/privacy',
   '/terms',
