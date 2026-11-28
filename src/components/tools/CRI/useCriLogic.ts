@@ -7,17 +7,19 @@ import { applySpecies, customEntry, libraryEntry } from './logic/entries';
 import { calculateCri } from './logic/calculate';
 import { calculateInsulin } from './logic/insulin';
 import { num } from './logic/units';
+import { maintenanceRate } from './logic/maintenance';
 import { buildSaveFilename, saveImageFile } from '../../common/saveImageFile';
 
 /** 수액 계산기에서 넘어온 값: ?species=dog&weight=5&rate=12.3&bag=500 */
 const initialInput = (params: URLSearchParams): CriInput => {
   const species: Species = params.get('species') === 'cat' ? 'cat' : 'dog';
+  const weight = params.get('weight') ?? '';
   return {
     species,
-    weight: params.get('weight') ?? '',
+    weight,
     method: 'bag',
     bagVolume: params.get('bag') ?? '500',
-    fluidRate: params.get('rate') ?? '',
+    fluidRate: params.get('rate') ?? maintenanceRate(species, num(weight)),
     syringeVolume: '50',
     pumpRate: '2',
     insulinConc: '100',
@@ -29,12 +31,27 @@ export const useCriLogic = () => {
   const [params] = useSearchParams();
   const [input, setInput] = useState<CriInput>(() => initialInput(params));
   const fromFluid = params.has('rate');
+  // 수액 속도를 직접 입력하기 전까지는 체중·종에 맞춘 유지 수액 속도를 자동으로 채움
+  const [rateAuto, setRateAuto] = useState(!fromFluid);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const set = <K extends keyof CriInput>(key: K, value: CriInput[K]) => setInput(prev => ({ ...prev, [key]: value }));
 
+  const autoRate = (prev: CriInput, species: Species, weight: string) =>
+    rateAuto ? maintenanceRate(species, num(weight)) : prev.fluidRate;
+
   const setSpecies = (species: Species) =>
-    setInput(prev => ({ ...prev, species, drugs: applySpecies(prev.drugs, species) }));
+    setInput(prev => ({ ...prev, species, drugs: applySpecies(prev.drugs, species), fluidRate: autoRate(prev, species, prev.weight) }));
+  const setWeight = (weight: string) =>
+    setInput(prev => ({ ...prev, weight, fluidRate: autoRate(prev, prev.species, weight) }));
+  const setFluidRate = (fluidRate: string) => {
+    setRateAuto(false);
+    set('fluidRate', fluidRate);
+  };
+  const resetFluidRate = () => {
+    setRateAuto(true);
+    setInput(prev => ({ ...prev, fluidRate: maintenanceRate(prev.species, num(prev.weight)) }));
+  };
   const setMethod = (method: Method) => set('method', method);
 
   const addDrug = (libId: string | null) =>
@@ -56,5 +73,5 @@ export const useCriLogic = () => {
     });
   };
 
-  return { input, set, setSpecies, setMethod, addDrug, updateDrug, removeDrug, result, insulin, fromFluid, resultRef, saveImg };
+  return { input, set, setSpecies, setWeight, setFluidRate, resetFluidRate, rateAuto, setMethod, addDrug, updateDrug, removeDrug, result, insulin, fromFluid, resultRef, saveImg };
 };

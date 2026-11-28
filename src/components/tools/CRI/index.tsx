@@ -14,7 +14,7 @@ import CriStyles from './styles';
 
 const CRI: React.FC = () => {
   useSEO('CRI 계산기', '강아지·고양이 CRI(지속 정맥 주입) 계산기 — 수액 백 첨가(TLK), 시린지 펌프 희석, 승압제·fentanyl, DKA 인슐린 CRI.');
-  const { input, set, setSpecies, setMethod, addDrug, updateDrug, removeDrug, result, insulin, fromFluid, resultRef, saveImg } = useCriLogic();
+  const { input, set, setSpecies, setWeight, setFluidRate, resetFluidRate, rateAuto, setMethod, addDrug, updateDrug, removeDrug, result, insulin, fromFluid, resultRef, saveImg } = useCriLogic();
   const hasResult = input.method === 'insulin' ? !!insulin : !!result;
 
   return (
@@ -35,7 +35,8 @@ const CRI: React.FC = () => {
 
       <div className="cri-layout">
         <div>
-          <SetupCard input={input} set={set} setSpecies={setSpecies} setMethod={setMethod} fromFluid={fromFluid} />
+          <SetupCard input={input} set={set} setSpecies={setSpecies} setWeight={setWeight} setFluidRate={setFluidRate}
+            resetFluidRate={resetFluidRate} rateAuto={rateAuto} setMethod={setMethod} fromFluid={fromFluid} />
           {input.method !== 'insulin' && (
             <DrugEditor drugs={input.drugs} addDrug={addDrug} updateDrug={updateDrug} removeDrug={removeDrug} />
           )}

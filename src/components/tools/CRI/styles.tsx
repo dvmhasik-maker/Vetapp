@@ -23,6 +23,7 @@ const CriStyles: React.FC = () => (
     .cri-field input:focus, .cri-drug-grid input:focus { border-color: #3498db; }
     .cri-required { background: #eff6ff !important; border: 2px solid #60a5fa !important; font-weight: 700; }
     .cri-req { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; color: #fff; background: #3b82f6; vertical-align: 1px; }
+    .cri-rate-reset { display: block; margin: -4px 0 12px auto; background: none; border: none; color: #0e7490; font-size: 0.8rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px 0; }
     .cri-hint { display: block; font-size: 0.72rem; font-weight: 500; color: #94a3b8; margin-top: 2px; }
 
     .cri-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }

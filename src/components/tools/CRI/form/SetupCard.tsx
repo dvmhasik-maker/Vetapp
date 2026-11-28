@@ -1,11 +1,17 @@
 import React from 'react';
 import { Dog, Cat } from 'lucide-react';
 import type { CriInput, Method, Species } from '../types';
+import { num } from '../logic/units';
+import { maintenanceRate } from '../logic/maintenance';
 
 interface Props {
   input: CriInput;
   set: <K extends keyof CriInput>(key: K, value: CriInput[K]) => void;
   setSpecies: (s: Species) => void;
+  setWeight: (v: string) => void;
+  setFluidRate: (v: string) => void;
+  resetFluidRate: () => void;
+  rateAuto: boolean;
   setMethod: (m: Method) => void;
   fromFluid: boolean;
 }
@@ -38,7 +44,7 @@ const Num: React.FC<{ id: string; label: string; value: string; onChange: (v: st
   </div>
 );
 
-const SetupCard: React.FC<Props> = ({ input, set, setSpecies, setMethod, fromFluid }) => (
+const SetupCard: React.FC<Props> = ({ input, set, setSpecies, setWeight, setFluidRate, resetFluidRate, rateAuto, setMethod, fromFluid }) => (
   <div className="tool-card-container">
     <div className="tool-card-title">⚖️ 환자 · 주입 방식</div>
     {fromFluid && <div className="cri-from-fluid">수액 계산기에서 체중·수액 속도·백 용량을 가져왔습니다.</div>}
@@ -50,7 +56,7 @@ const SetupCard: React.FC<Props> = ({ input, set, setSpecies, setMethod, fromFlu
         </button>
       ))}
     </div>
-    <Num id="cri_weight" label="체중 (kg)" value={input.weight} onChange={v => set('weight', v)} required />
+    <Num id="cri_weight" label="체중 (kg)" value={input.weight} onChange={setWeight} required />
 
     <div className="cri-methods" role="tablist">
       {METHODS.map(([m, label, sub]) => (
@@ -66,7 +72,13 @@ const SetupCard: React.FC<Props> = ({ input, set, setSpecies, setMethod, fromFlu
         <div className="cri-sub-label">수액 백 용량</div>
         <Chips values={[100, 250, 500, 1000]} current={input.bagVolume} onPick={v => set('bagVolume', v)} />
         <Num id="cri_bag" label="백 용량 (mL)" value={input.bagVolume} onChange={v => set('bagVolume', v)} />
-        <Num id="cri_rate" label="수액 속도 (mL/h)" value={input.fluidRate} onChange={v => set('fluidRate', v)} required hint="수액 계산기의 Total Fluid Rate" />
+        <Num id="cri_rate" label="수액 속도 (mL/h)" value={input.fluidRate} onChange={setFluidRate} required
+          hint={rateAuto ? `유지 수액 속도 (${input.species === 'dog' ? '132' : '80'} × BW^0.75 mL/일 ÷ 24)` : '직접 입력한 속도'} />
+        {!rateAuto && num(input.weight) > 0 && (
+          <button type="button" className="cri-rate-reset" onClick={resetFluidRate}>
+            유지 수액 속도로 되돌리기 ({maintenanceRate(input.species, num(input.weight))} mL/h)
+          </button>
+        )}
       </>
     )}
     {input.method === 'syringe' && (
