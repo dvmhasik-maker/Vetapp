@@ -51,7 +51,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
         <YesNoField id="thrombus" label="LA/LAA 혈전" {...f} />
         <YesNoField id="RA_RV_dilation" label="RA·RV 심한 확장" hint="ARVC 감별" {...f} />
         <YesNoField id="EM_scar" label="심내막 반흔 (가교)" hint="RCM 심내막형" {...f} />
-        <YesNoField id="RWMA" label="국소 벽 얇아짐·운동 저하" {...f} />
+        <YesNoField id="RWMA" label="국소 벽 얇아짐·운동 저하 (경색·섬유화 부위)" {...f} />
       </div>
 
       <div className="cat-title">RPLA5C</div>

@@ -30,6 +30,7 @@ const EchocardiographyArticle: React.FC = () => (
       <li><strong>개 경계:</strong> 1.6~1.8 (주의 관찰)</li>
       <li><strong>개 확장:</strong> 1.8 이상 (B2 단계 기준 중 하나)</li>
       <li><strong>고양이 정상:</strong> 1.5 미만</li>
+      <li><strong>고양이 확장 등급:</strong> 경도 1.5~1.8 · 중등도 1.8~2.0 · 중증 2.0 이상 (중등도 이상 = Stage B2)</li>
     </ul>
 
     <h3>LVIDd Normalized (체중 표준화 좌심실 내경)</h3>
@@ -47,7 +48,7 @@ const EchocardiographyArticle: React.FC = () => (
     </p>
     <ul>
       <li><strong>개 정상:</strong> 25~45%</li>
-      <li><strong>고양이 정상:</strong> 35~65% (고양이는 정상 범위가 더 넓음)</li>
+      <li><strong>고양이:</strong> 30% 미만이면 수축기능 저하 (DCM·말기 HCM 감별)</li>
       <li><strong>25% 미만 (개):</strong> 수축력 저하 의심 → 확장성 심근증(DCM) 감별</li>
       <li><strong>45% 이상 (개):</strong> 동적 폐색이나 비대성 심근증(HCM) 감별 필요</li>
     </ul>
@@ -91,17 +92,74 @@ const EchocardiographyArticle: React.FC = () => (
       <li><strong>Stage D:</strong> 표준 치료에 반응하지 않는 불응성 심부전. 용량 증량 또는 Spironolactone, Sildenafil 등 추가 약제 고려.</li>
     </ul>
 
-    <h2>4. 고양이 비대성 심근증(HCM) 평가</h2>
+    <h2>4. 고양이 심근병증 평가 (ACVIM 2020)</h2>
     <p>
-      고양이 HCM은 좌심실 벽 두께(IVS 또는 LVW) 측정이 핵심입니다.
-      정상 고양이의 경우 이완기 좌심실 벽 두께는 일반적으로 6 mm 미만이며, <strong>6 mm 이상이면 비대 의심</strong>합니다.
+      ACVIM 2020 컨센서스는 고양이 심근병증을 먼저 <strong>표현형</strong>으로 분류하고,
+      표현형과 별개로 <strong>병기(A·B1·B2·C·D)</strong>를 매깁니다.
     </p>
+
+    <h3>표현형 분류</h3>
     <ul>
-      <li><strong>경증 HCM:</strong> 벽 두께 6.0~7.0 mm</li>
-      <li><strong>중등증 HCM:</strong> 벽 두께 7.0~9.0 mm</li>
-      <li><strong>중증 HCM:</strong> 벽 두께 9.0 mm 이상</li>
-      <li><strong>LA 확장 동반:</strong> LA/Ao ≥ 1.5 → 심부전 위험 높음, Atenolol 또는 Clopidogrel 고려</li>
+      <li><strong>HCM:</strong> 확장되지 않은 좌심실에서 미만성 또는 국소성 벽두께 증가</li>
+      <li><strong>RCM 심내막형:</strong> 중격과 자유벽을 잇는 심내막 반흔, 좌심방 또는 양심방 확장</li>
+      <li><strong>RCM 심근형:</strong> 좌심실 크기·벽두께는 정상, 좌심방 또는 양심방 확장</li>
+      <li><strong>DCM:</strong> 좌심실 확장과 수축기능 저하, 벽두께 정상 또는 감소</li>
+      <li><strong>ARVC:</strong> 우심방·우심실의 심한 확장, 흔히 우심실 수축기능 저하 동반</li>
+      <li><strong>비특이 표현형:</strong> 위 범주로 설명되지 않는 경우 — 형태와 기능을 상세히 기술</li>
     </ul>
+
+    <h3>HCM 벽두께 기준 (이완기말, 2D)</h3>
+    <ul>
+      <li><strong>5 mm 미만:</strong> 정상</li>
+      <li><strong>5~6 mm:</strong> 회색지대 — 체격·가족력·좌심방 크기 등을 함께 보고, 의심되면 6~12개월 뒤 재평가</li>
+      <li><strong>6 mm 이상:</strong> 비대 (HCM)</li>
+      <li><strong>9 mm 이상:</strong> 극심한 비대 — 심부전 위험 인자</li>
+    </ul>
+    <p>
+      우측 흉골 장축·단축 2개 이상 영상에서 중격과 자유벽의 <strong>가장 두꺼운 부위</strong>를 측정합니다.
+      2D와 M-mode 값은 서로 바꿔 쓸 수 없고, M-mode는 국소 비대를 놓칠 수 있어 2D 측정을 우선합니다.
+    </p>
+
+    <h3>병기 분류</h3>
+    <ul>
+      <li><strong>Stage A:</strong> 소인(호발 품종·가족력·유전자 변이)은 있으나 심근 질환 증거 없음</li>
+      <li><strong>Stage B1:</strong> 무증상 심근병증, 좌심방 정상~경도 확장 — 대개 치료 없이 매년 재평가</li>
+      <li><strong>Stage B2:</strong> 무증상 심근병증, 좌심방 중등도~중증 확장 — 혈전색전증 위험이 있으면 Clopidogrel(18.75 mg/cat PO q24h)</li>
+      <li><strong>Stage C:</strong> 울혈성 심부전 또는 대동맥 혈전색전증(ATE)이 현재 있거나 과거에 있었음 — Furosemide 중심 치료</li>
+      <li><strong>Stage D:</strong> 표준 치료에 불응하는 심부전</li>
+    </ul>
+    <p>
+      벽두께는 표현형 진단 기준이고, <strong>병기는 좌심방 크기와 임상 병력</strong>으로 결정합니다.
+      벽이 두껍다는 이유만으로 Stage C가 되지 않습니다.
+    </p>
+
+    <h3>심부전·혈전색전증 위험 인자</h3>
+    <ul>
+      <li>좌심방 중등도 이상 확장, 좌심방 단축률(LA FS) 12% 이하, 좌심이 박출 속도 0.2 m/s 미만</li>
+      <li>SEC(자발 에코 대조, smoke) 또는 심장 내 혈전</li>
+      <li>극심한 비대(9 mm 이상), 좌심실 수축기능 저하(FS 30% 미만), 제한성 이완기 충만(E/A &gt; 2)</li>
+      <li>
+        <strong>국소 벽 얇아짐·운동 저하 (경색·섬유화 부위):</strong> 좌심실 벽의 일부 구간이 주변보다 얇고 수축기에 잘 움직이지 않는 소견입니다.
+        오래된 HCM에서 심근 일부가 경색·섬유화된 결과로, <strong>말기(end-stage) HCM</strong>을 시사하며 급사 위험 인자이기도 합니다.
+      </li>
+      <li>갤럽음, 부정맥, 실신 병력</li>
+    </ul>
+
+    <h3>좌심실 유출로 폐쇄 (DLVOTO)</h3>
+    <p>
+      승모판 전엽의 수축기 전방운동(SAM) 또는 LVOT 최고속도 2.5 m/s 이상이면 DLVOTO를 동반한 HCM(HOCM)으로 봅니다.
+      고양이에서 DLVOTO 자체는 <strong>불량 예후 인자가 아니며</strong>, Atenolol은 심한 폐쇄에서 고려할 수 있지만 생존율 개선 근거는 없습니다.
+    </p>
+
+    <h3>최신 동향</h3>
+    <p>
+      2025년 FDA가 서방형 Sirolimus(Felycin-CA1)를 무증상 HCM 고양이의 심실비대 관리용으로 조건부 승인했습니다.
+      0.3 mg/kg를 주 1회 경구 투여하며, 간질환·당뇨병이 있는 고양이에는 사용하지 않습니다.
+    </p>
+    <p style={{ fontSize: '0.85rem', color: '#64748b' }}>
+      ※ 좌심방 확장 등급, LA FS·좌심이 속도, 극심한 비대, FS, LVOT 속도의 수치는 ACVIM 2020 원문이 정성적으로만 제시해 문헌 관례값을 사용했습니다.
+    </p>
+
     <div className="article-callout">
       <div className="article-callout-title">⚠️ 고양이 심부전의 특이성</div>
       <p>고양이는 폐수종 증상이 개와 다르게 나타납니다. 빈호흡(호흡수 &gt; 30회/분)과 개구 호흡이 주요 징후이며, 청진 소견이 경미하거나 없는 경우도 있습니다. 흉수를 동반한 경우 즉시 흉강천자가 필요합니다.</p>

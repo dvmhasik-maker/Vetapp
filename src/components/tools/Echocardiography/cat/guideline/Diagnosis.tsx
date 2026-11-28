@@ -45,7 +45,7 @@ export const RiskFactors: React.FC = () => (
           <li>극심한 LV 비대</li>
           <li>LV 수축기능 저하</li>
           <li>SEC 또는 심장 내 혈전</li>
-          <li>국소 벽 얇아짐과 운동 저하</li>
+          <li>국소 벽 얇아짐·운동 저하 (경색·섬유화 부위)</li>
           <li>제한성 이완기 충만</li>
         </ul>
       </div>

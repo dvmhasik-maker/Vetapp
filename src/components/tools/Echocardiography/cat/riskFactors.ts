@@ -36,7 +36,7 @@ export const collectRiskFactors = (input: CatInput, wall: WallAssessment, la: La
     add({ id: 'systolic', label: 'LV 수축기능 저하', detail: `FS ${fs}% (< ${RISK.systolicFsMin.value}%)`, source: 'literature', kind: 'chf' });
   }
   if (input.RWMA === '있음') {
-    add({ id: 'rwma', label: '국소 벽 얇아짐·운동 저하', detail: '말기 리모델링 시사', source: 'consensus', kind: 'sudden' });
+    add({ id: 'rwma', label: '국소 벽 얇아짐·운동 저하 (경색·섬유화 부위)', detail: '말기 리모델링 시사', source: 'consensus', kind: 'sudden' });
   }
   if (mvE > 0 && mvA > 0 && mvE / mvA > RISK.restrictiveEA.value) {
     add({ id: 'restrictive', label: '제한성 이완기 충만', detail: `E/A ${(mvE / mvA).toFixed(2)} (> ${RISK.restrictiveEA.value})`, source: 'literature', kind: 'chf' });
