@@ -92,7 +92,7 @@ export interface EmergencyDrugRow {
   drug: string;
   dose: string;
   amount: string;         // 계산된 mg/U/mEq
-  volume: string;         // 계산된 mL
+  volume: string;         // 계산된 주입량 숫자 (mL)
   concentration: string;
   indication: string;
   group: 'cpr' | 'reversal';

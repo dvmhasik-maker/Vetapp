@@ -76,15 +76,17 @@ const PaResultStyles: React.FC = () => (
     .pa-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .pa-drug-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed; }
     .pa-drug-table th { background: #f8fafc; color: #64748b; font-size: 0.72rem; padding: 7px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    .pa-drug-table th:nth-child(1) { width: 46%; }
-    .pa-drug-table th:nth-child(2) { width: 22%; }
-    .pa-drug-table th:nth-child(3), .pa-drug-table th:nth-child(4) { width: 16%; text-align: right; }
+    /* 용량·농도 / 투여량 / 주입량 칸은 같은 너비 */
+    .pa-drug-table th:nth-child(1) { width: 40%; }
+    .pa-drug-table th:nth-child(2), .pa-drug-table th:nth-child(3), .pa-drug-table th:nth-child(4) { width: 20%; }
+    .pa-drug-table th:nth-child(3), .pa-drug-table th:nth-child(4) { text-align: right; }
     .pa-drug-table td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: top; color: #334155; }
     .pa-drug { font-weight: 700; color: #1e293b; }
     .pa-drug-ind, .pa-drug-conc { display: block; font-size: 0.7rem; font-weight: 400; color: #64748b; margin-top: 2px; }
     .pa-drug-table .pa-drug-dose-m { display: none; font-size: 0.7rem; color: #0369a1; font-weight: 700; margin-top: 2px; }
     .pa-drug-amt, .pa-drug-vol { text-align: right; font-weight: 800; white-space: nowrap; }
-    .pa-drug-vol { color: #b91c1c; }
+    .pa-vol-num { color: #dc2626; font-size: 0.95rem; font-weight: 900; }
+    .pa-vol-unit { color: #2563eb; font-size: 0.72rem; font-weight: 800; margin-left: 3px; }
     .pa-drug-group td { background: #f1f5f9; font-size: 0.7rem; font-weight: 800; color: #475569; }
     .pa-defib-title { font-size: 0.82rem; font-weight: 800; color: #1e293b; margin: 12px 0 4px; }
 
@@ -94,8 +96,10 @@ const PaResultStyles: React.FC = () => (
       .pa-two, .pa-adj-grid, .pa-test-list { grid-template-columns: 1fr; }
       .pa-asa-grade { font-size: 1.5rem; }
       .pa-drug-table { font-size: 0.75rem; }
-      .pa-drug-table th:nth-child(1) { width: 56%; }
-      .pa-drug-table th:nth-child(3), .pa-drug-table th:nth-child(4) { width: 22%; }
+      .pa-drug-table th:nth-child(1) { width: 50%; }
+      .pa-drug-table th:nth-child(3), .pa-drug-table th:nth-child(4) { width: 25%; }
+      .pa-vol-num { font-size: 0.88rem; }
+      .pa-vol-unit { display: block; margin-left: 0; }
       .pa-drug-table .pa-drug-dose { display: none; }
       .pa-drug-table .pa-drug-dose-m { display: block; }
       .pa-drug-amt, .pa-drug-vol { white-space: normal; }

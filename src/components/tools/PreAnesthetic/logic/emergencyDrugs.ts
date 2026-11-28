@@ -34,7 +34,7 @@ export const emergencyDrugs = (species: Species, weight: number): EmergencyDrugR
       drug: d.drug,
       dose: `${d.dosePerKg} ${d.unit}/kg`,
       amount: weight > 0 ? `${fmt(amount)} ${d.unit}` : '-',
-      volume: weight > 0 ? `${fmt(amount / d.concPerMl)} mL` : '-',
+      volume: weight > 0 ? fmt(amount / d.concPerMl) : '',
       concentration: d.concLabel,
       indication: d.indication,
       group: d.group,

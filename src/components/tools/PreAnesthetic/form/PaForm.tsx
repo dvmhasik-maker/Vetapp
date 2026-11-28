@@ -1,7 +1,7 @@
 import React from 'react';
 import { Calculator } from 'lucide-react';
 import type { PaInput, Species } from '../types';
-import { NumField, OnChange, SelectField, TextField, YesNoField } from './Fields';
+import { AgeField, NumField, OnChange, SelectField, TextField, YesNoField } from './Fields';
 import PaFormStyles from './styles';
 
 interface Props {
@@ -33,9 +33,8 @@ const PaForm: React.FC<Props> = ({ input, setInput, calculate, error }) => {
         <div className="pa-grid">
           <TextField id="name" label="이름" placeholder="예: 초코" {...f} />
           <TextField id="breed" label="품종" placeholder="예: 말티즈" {...f} />
-          <NumField id="ageYears" label="나이 (년)" {...f} />
-          <NumField id="ageMonths" label="나이 (개월)" {...f} />
-          <NumField id="weight" label="체중" unit="kg" placeholder="필수" {...f} />
+          <AgeField {...f} />
+          <NumField id="weight" label="체중" unit="kg" required {...f} />
           <NumField id="bcs" label="BCS" hint="1–9" {...f} />
           <YesNoField id="brachy" label="단두종" hint="불독, 퍼그, 페르시안 등" {...f} />
         </div>

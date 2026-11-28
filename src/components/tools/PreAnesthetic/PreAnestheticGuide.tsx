@@ -36,7 +36,7 @@ const PreAnestheticGuide: React.FC = () => (
       <h4>4. 응급약 용량</h4>
       <p>
         RECOVER 2024 CPR 가이드라인 기준 용량을 체중으로 계산합니다. lidocaine은 개에서만, amiodarone은 고양이에서만 표시됩니다.
-        부피(mL)는 표에 적힌 농도 기준이므로 <strong>병원에서 쓰는 제제의 농도를 꼭 확인</strong>하세요.
+        주입량(mL)은 표에 적힌 농도 기준이므로 <strong>병원에서 쓰는 제제의 농도를 꼭 확인</strong>하세요.
       </p>
     </section>
 
