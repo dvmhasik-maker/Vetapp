@@ -6,7 +6,6 @@ import { classifyPhenotype } from './phenotype';
 import { collectRiskFactors, isAteHighRisk } from './riskFactors';
 import { determineStage } from './staging';
 import { assessDiastolic } from './diastolic';
-import { checkPhenocopies } from './phenocopy';
 import { buildMeasurements } from './measurements';
 
 export const calculateCat = (input: CatInput): CatAnalysis => {
@@ -22,8 +21,6 @@ export const calculateCat = (input: CatInput): CatAnalysis => {
   if (input.LVOT_turb === '있음') flags.push('LVOT turbulence');
   if (input.PA_turb === '있음') flags.push('PV turbulence — 동적 RVOT 폐쇄(DRVOTO) 감별, 고양이에서 흔하고 대개 양성');
 
-  const showPhenocopy = wall.category === 'hypertrophy' || wall.category === 'equivocal';
-
   return {
     wall,
     la,
@@ -31,7 +28,6 @@ export const calculateCat = (input: CatInput): CatAnalysis => {
     stage,
     riskFactors,
     ateHighRisk,
-    phenocopies: showPhenocopy ? checkPhenocopies(input) : [],
     diastolic: assessDiastolic(input),
     measurements: buildMeasurements(input),
     flags,

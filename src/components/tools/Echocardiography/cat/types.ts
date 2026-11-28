@@ -58,13 +58,6 @@ export interface RiskFactor {
   kind: 'ate' | 'chf' | 'sudden';
 }
 
-export interface PhenocopyItem {
-  id: string;
-  label: string;
-  status: 'flag' | 'cleared' | 'unchecked';
-  detail: string;
-}
-
 export interface DiastolicResult {
   pattern: string;
   detail: string;
@@ -89,7 +82,6 @@ export interface CatAnalysis {
   stage: StageResult;
   riskFactors: RiskFactor[];
   ateHighRisk: boolean;
-  phenocopies: PhenocopyItem[];
   diastolic: DiastolicResult;
   measurements: MeasurementRow[];
   flags: string[];        // 소견 배너 (SAM, LVOT/PV turbulence 등)

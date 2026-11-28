@@ -55,7 +55,7 @@ export const determineStage = (
   // 표현형 회색지대
   if (phenotype.code === 'EQUIVOCAL') {
     reasons.push('벽두께 5–6 mm 회색지대 — 심근병증 확진 전');
-    advice.push('phenocopy(갑상선기능항진증·고혈압 등) 배제 후 6–12개월 내 재평가');
+    advice.push('6–12개월 내 심초음파 재평가 권장');
     if (ateHighRisk) advice.push(CLOPIDOGREL);
     return { code: 'EQUIVOCAL', label: '판정 보류', reasons, advice };
   }

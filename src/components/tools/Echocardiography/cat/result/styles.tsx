@@ -58,8 +58,8 @@ const CatResultStyles: React.FC = () => (
     .cat-alert { font-size: 0.82rem; font-weight: 700; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
     .cat-alert.danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
-    .cat-risk-list, .cat-pheno-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .cat-risk-list li, .cat-pheno-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.82rem; color: #1e293b; }
+    .cat-risk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .cat-risk-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.82rem; color: #1e293b; }
     .cat-risk-detail { font-size: 0.75rem; color: #64748b; margin-top: 1px; }
     .cat-kind {
       flex-shrink: 0; font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; min-width: 34px; text-align: center;
@@ -67,9 +67,6 @@ const CatResultStyles: React.FC = () => (
     .kind-ate { background: #fee2e2; color: #b91c1c; }
     .kind-chf { background: #ffedd5; color: #c2410c; }
     .kind-sudden { background: #ede9fe; color: #6d28d9; }
-    .cat-pheno-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
-    .pheno-icon { flex-shrink: 0; }
-    .pheno-flag strong { color: #b91c1c; }
 
     .cat-advice-list { margin: 0; padding-left: 18px; font-size: 0.82rem; color: #1e293b; line-height: 1.6; }
     .cat-advice-list li { margin-bottom: 4px; }
@@ -102,7 +99,6 @@ const CatResultStyles: React.FC = () => (
     @media (max-width: 720px) {
       .cat-summary, .cat-two { grid-template-columns: 1fr; }
       .cat-summary-main { font-size: 1.15rem; }
-      .cat-pheno-list { grid-template-columns: 1fr; }
       .cat-panel { padding: 12px; }
       .cat-table { font-size: 0.78rem; }
       .cat-table td, .cat-table th { padding: 7px 4px; }

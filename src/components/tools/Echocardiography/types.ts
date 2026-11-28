@@ -56,11 +56,6 @@ export interface CatInput {
   arrhythmia: YesNo;
   syncope: YesNo;
   RR: string;           // 안정/수면 시 호흡수
-  // HCM 유사 소견(phenocopy) 배제
-  T4: '' | '정상' | '상승' | '미검사';
-  SBP: string;
-  dehydration: YesNo;
-  acromegaly: YesNo;
   // RPLA4C
   LVform: string[];
   SEC: string;

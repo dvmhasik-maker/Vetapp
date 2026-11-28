@@ -48,12 +48,6 @@ export const RISK = {
   restingRR: c(30, 'consensus'),
 };
 
-export const PHENOCOPY = {
-  /** 수축기 혈압 ≥ 160 mmHg → 고혈압 (ACVIM 2018 고혈압 가이드라인) */
-  sbpHypertension: 160,
-  sbpPrehypertension: 140,
-};
-
 /** 기타 측정값 정상 참고범위 (표시용) */
 export const REFERENCE: Record<string, { min?: number; max?: number; unit?: string; source: ThresholdSource }> = {
   M_IVSd: { max: 0.6, unit: 'cm', source: 'literature' },

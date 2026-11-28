@@ -22,7 +22,6 @@ const initialDogInput: DogInput = {
 const initialCatInput: CatInput = {
   weight: '', HR: '',
   predisposed: '', chfStatus: '', ateHistory: '', refractory: '', gallop: '', arrhythmia: '', syncope: '', RR: '',
-  T4: '', SBP: '', dehydration: '', acromegaly: '',
   LVform: [], SEC: '', thrombus: '', D2_IVSd: '', D2_LVPWd: '', LA_len: '', RA_RV_dilation: '', EM_scar: '', RWMA: '',
   LVOT_len: '', LVOT_turb: '', SAM: '',
   D2_LVwall: '', PM: '', M_IVSd: '', M_LVIDd: '', M_LVPWd: '', M_LVIDs: '', FS: '', EPSS: '',
