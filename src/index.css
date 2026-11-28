@@ -324,3 +324,67 @@ body {
     font-size: 1.2rem;
   }
 }
+
+/* --- 공통 드롭다운(select): 선택값과 목록을 모두 가운데 정렬 --- */
+.tool-page select {
+  text-align: center;
+  text-align-last: center;
+}
+.tool-page option {
+  text-align: center;
+}
+
+/* 커스터마이즈 가능한 select 지원 브라우저(Chrome·Edge·Android WebView):
+   기본 목록은 체크 표시 자리 때문에 항목이 오른쪽으로 치우치므로 목록을 직접 그린다. */
+@supports (appearance: base-select) {
+  .tool-page select,
+  .tool-page select::picker(select) {
+    appearance: base-select;
+  }
+  /* 각 도구의 select 스타일보다 우선하도록 html을 붙여 우선순위를 높임 */
+  html .tool-page select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 26px;
+    padding-right: 26px;
+    cursor: pointer;
+  }
+  .tool-page select::picker-icon {
+    position: absolute;
+    right: 10px;
+    color: #64748b;
+    transition: rotate 0.2s;
+  }
+  .tool-page select:open::picker-icon {
+    rotate: 180deg;
+  }
+  .tool-page select::picker(select) {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 4px;
+    margin-block: 4px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+  }
+  .tool-page option {
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #334155;
+  }
+  .tool-page option::checkmark {
+    display: none;
+  }
+  .tool-page option:hover,
+  .tool-page option:focus-visible {
+    background: #f1f5f9;
+  }
+  .tool-page option:checked {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+  }
+}

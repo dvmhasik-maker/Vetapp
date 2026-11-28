@@ -174,9 +174,6 @@ const EchoForm: React.FC<EchoFormProps> = ({
         }
         .pf input:focus, .pf select:focus { border-color: #3498db; }
 
-        .pf-horizontal select option {
-          text-align: center;
-        }
 
         .cat-title {
           font-size: .95rem;
