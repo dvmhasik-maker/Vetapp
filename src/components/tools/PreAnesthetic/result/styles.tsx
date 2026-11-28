@@ -2,7 +2,7 @@ import React from 'react';
 
 const PaResultStyles: React.FC = () => (
   <style>{`
-    .pa-result { display: flex; flex-direction: column; gap: 14px; }
+    .pa-result { display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem; }
     .pa-result > .tool-card-title { margin-bottom: 0; }
 
     .pa-patient {

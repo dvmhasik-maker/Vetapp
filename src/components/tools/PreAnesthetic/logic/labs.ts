@@ -1,4 +1,4 @@
-// 혈액검사·활력징후 평가 — 일반 참고범위 (검사기관마다 다르므로 참고용)
+// 혈액검사·활력징후 평가 (객체 순서 = 결과 표시 순서) — 일반 참고범위 (검사기관마다 다르므로 참고용)
 import type { LabFinding, PaInput, Species } from '../types';
 import { num } from './patient';
 
@@ -11,15 +11,15 @@ interface Ref {
 
 export const LAB_REFS: Record<string, Ref> = {
   PCV: { label: 'PCV', unit: '%', dog: [37, 55], cat: [30, 45] },
-  TP: { label: 'TP', unit: 'g/dL', dog: [5.5, 7.5], cat: [5.7, 8.9] },
+  PLT: { label: 'PLT', unit: '×10³/µL', dog: [148, 484], cat: [151, 600] },
+  Na: { label: 'Na⁺', unit: 'mmol/L', dog: [144, 160], cat: [150, 165] },
+  K: { label: 'K⁺', unit: 'mmol/L', dog: [3.5, 5.8], cat: [3.5, 5.8] },
   Alb: { label: 'Albumin', unit: 'g/dL', dog: [2.3, 4.0], cat: [2.2, 4.0] },
+  TP: { label: 'TP', unit: 'g/dL', dog: [5.5, 7.5], cat: [5.7, 8.9] },
   BUN: { label: 'BUN', unit: 'mg/dL', dog: [7, 27], cat: [16, 36] },
   Cre: { label: 'Creatinine', unit: 'mg/dL', dog: [0.5, 1.8], cat: [0.8, 2.4] },
-  Glu: { label: 'Glucose', unit: 'mg/dL', dog: [74, 143], cat: [71, 159] },
   ALT: { label: 'ALT', unit: 'U/L', dog: [10, 125], cat: [12, 130] },
-  K: { label: 'K⁺', unit: 'mmol/L', dog: [3.5, 5.8], cat: [3.5, 5.8] },
-  Na: { label: 'Na⁺', unit: 'mmol/L', dog: [144, 160], cat: [150, 165] },
-  PLT: { label: 'PLT', unit: '×10³/µL', dog: [148, 484], cat: [151, 600] },
+  Glu: { label: 'Glucose', unit: 'mg/dL', dog: [74, 143], cat: [71, 159] },
 };
 
 export const VITAL_REFS: Record<string, Ref> = {

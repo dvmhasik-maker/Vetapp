@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calculator } from 'lucide-react';
+import { Calculator, Camera, Pill } from 'lucide-react';
 import type { PaInput, Species } from '../types';
 import { AgeField, NumField, OnChange, SelectField, TextField, YesNoField } from './Fields';
 import PaFormStyles from './styles';
@@ -9,9 +9,12 @@ interface Props {
   setInput: (i: PaInput) => void;
   calculate: () => void;
   error: string;
+  hasResult: boolean;
+  saveImg: () => void;
+  saveDrugImg: () => void;
 }
 
-const PaForm: React.FC<Props> = ({ input, setInput, calculate, error }) => {
+const PaForm: React.FC<Props> = ({ input, setInput, calculate, error, hasResult, saveImg, saveDrugImg }) => {
   const onChange: OnChange = (id, value) => setInput({ ...input, [id]: value });
   const f = { input, onChange };
   const setSpecies = (species: Species) => setInput({ ...input, species });
@@ -69,15 +72,15 @@ const PaForm: React.FC<Props> = ({ input, setInput, calculate, error }) => {
         <div className="tool-card-title">🧪 혈액검사 <span className="pa-sub">입력한 항목만 평가</span></div>
         <div className="pa-grid">
           <NumField id="PCV" label="PCV" unit="%" {...f} />
-          <NumField id="TP" label="TP" unit="g/dL" {...f} />
+          <NumField id="PLT" label="PLT" unit="×10³/µL" {...f} />
+          <NumField id="Na" label="Na⁺" unit="mmol/L" {...f} />
+          <NumField id="K" label="K⁺" unit="mmol/L" {...f} />
           <NumField id="Alb" label="Albumin" unit="g/dL" {...f} />
+          <NumField id="TP" label="TP" unit="g/dL" {...f} />
           <NumField id="BUN" label="BUN" unit="mg/dL" {...f} />
           <NumField id="Cre" label="Creatinine" unit="mg/dL" {...f} />
-          <NumField id="Glu" label="Glucose" unit="mg/dL" {...f} />
           <NumField id="ALT" label="ALT" unit="U/L" {...f} />
-          <NumField id="K" label="K⁺" unit="mmol/L" {...f} />
-          <NumField id="Na" label="Na⁺" unit="mmol/L" {...f} />
-          <NumField id="PLT" label="PLT" unit="×10³/µL" {...f} />
+          <NumField id="Glu" label="Glucose" unit="mg/dL" {...f} />
         </div>
       </div>
 
@@ -97,6 +100,16 @@ const PaForm: React.FC<Props> = ({ input, setInput, calculate, error }) => {
         <button className="btn-primary-action" onClick={calculate}>
           <Calculator size={20} /> 마취 전 평가 실행
         </button>
+        {hasResult && (
+          <>
+            <button className="btn-secondary-action" onClick={saveImg}>
+              <Camera size={20} /> 평가 리포트 이미지 저장
+            </button>
+            <button className="btn-secondary-action" onClick={saveDrugImg}>
+              <Pill size={20} /> 응급약 용량만 이미지 저장
+            </button>
+          </>
+        )}
       </div>
 
       <PaFormStyles />

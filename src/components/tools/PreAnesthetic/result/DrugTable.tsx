@@ -5,6 +5,8 @@ interface Props {
   drugs: EmergencyDrugRow[];
   defib: string[];
   weight: number;
+  name: string;
+  drugRef: React.RefObject<HTMLDivElement>;
 }
 
 const Rows: React.FC<{ rows: EmergencyDrugRow[] }> = ({ rows }) => (
@@ -26,9 +28,9 @@ const Rows: React.FC<{ rows: EmergencyDrugRow[] }> = ({ rows }) => (
   </>
 );
 
-const DrugTable: React.FC<Props> = ({ drugs, defib, weight }) => (
-  <div className="pa-panel">
-    <h4>응급약 용량 <span className="pa-sub-inline">체중 {weight} kg</span></h4>
+const DrugTable: React.FC<Props> = ({ drugs, defib, weight, name, drugRef }) => (
+  <div className="pa-panel" ref={drugRef}>
+    <h4>응급약 용량 <span className="pa-sub-inline">{name ? `${name} · ` : ''}체중 {weight} kg</span></h4>
     <div className="pa-table-scroll">
       <table className="pa-drug-table">
         <thead>

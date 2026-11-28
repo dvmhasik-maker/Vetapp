@@ -11,6 +11,7 @@ export const usePreAnestheticLogic = () => {
   const [asaOverride, setAsaOverride] = useState<AsaGrade | null>(null);
   const [error, setError] = useState('');
   const resultRef = useRef<HTMLDivElement>(null);
+  const drugRef = useRef<HTMLDivElement>(null);
 
   const calculate = () => {
     if (!(parseFloat(input.weight) > 0)) {
@@ -23,12 +24,14 @@ export const usePreAnestheticLogic = () => {
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth' }), 100);
   };
 
-  const saveImg = () => {
-    if (!resultRef.current) return;
-    html2canvas(resultRef.current, { background: '#ffffff', scale: 2, useCORS: true, logging: false } as any).then(canvas => {
-      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename('마취전평가', input.name));
+  const capture = (el: HTMLElement | null, toolName: string) => {
+    if (!el) return;
+    html2canvas(el, { background: '#ffffff', scale: 2, useCORS: true, logging: false } as any).then(canvas => {
+      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(toolName, input.name));
     });
   };
+  const saveImg = () => capture(resultRef.current, '마취전평가');
+  const saveDrugImg = () => capture(drugRef.current, '응급약용량');
 
-  return { input, setInput, result, asaOverride, setAsaOverride, error, calculate, saveImg, resultRef };
+  return { input, setInput, result, asaOverride, setAsaOverride, error, calculate, saveImg, saveDrugImg, resultRef, drugRef };
 };

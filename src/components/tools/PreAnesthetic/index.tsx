@@ -12,7 +12,7 @@ import PreAnestheticGuide from './PreAnestheticGuide';
 
 const PreAnesthetic: React.FC = () => {
   useSEO('마취 전 평가', '강아지·고양이의 기저 질환과 혈액검사로 ASA 등급, 프로토콜 조정, 금식 기준(AAHA 2020), 체중별 응급약 용량을 정리합니다.');
-  const { input, setInput, result, asaOverride, setAsaOverride, error, calculate, saveImg, resultRef } = usePreAnestheticLogic();
+  const { input, setInput, result, asaOverride, setAsaOverride, error, calculate, saveImg, saveDrugImg, resultRef, drugRef } = usePreAnestheticLogic();
 
   return (
     <div className="tool-page">
@@ -36,7 +36,15 @@ const PreAnesthetic: React.FC = () => {
       />
 
       <div className="tool-content-standard">
-        <PaForm input={input} setInput={setInput} calculate={calculate} error={error} />
+        <PaForm
+          input={input}
+          setInput={setInput}
+          calculate={calculate}
+          error={error}
+          hasResult={Boolean(result)}
+          saveImg={saveImg}
+          saveDrugImg={saveDrugImg}
+        />
 
         {result && (
           <PaResultView
@@ -44,7 +52,7 @@ const PreAnesthetic: React.FC = () => {
             resultRef={resultRef}
             override={asaOverride}
             setOverride={setAsaOverride}
-            saveImg={saveImg}
+            drugRef={drugRef}
           />
         )}
 
