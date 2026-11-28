@@ -2,6 +2,7 @@ import React from 'react';
 import { EchoResult } from './types';
 import PulmonaryHTNReference from './PulmonaryHTNReference';
 import AcvimMmvdGuideline from './AcvimMmvdGuideline';
+import CatResultView from './cat/result/CatResultView';
 
 interface EchoResultViewProps {
   result: EchoResult;
@@ -121,111 +122,6 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
     });
   };
 
-  const renderCatResults = () => {
-    const dx = result.catDiagnosis!;
-    
-    const styledCat = (val: any, thresh: any) => {
-      if (val === undefined || val === null || val === '') return '-';
-      const n = parseFloat(val);
-      if (isNaN(n)) return '-';
-
-      let color = '#27ae60'; // 기본 초록색 (정상)
-      if (thresh) {
-        if (thresh.min !== undefined && n < thresh.min) {
-          color = '#2980b9'; // 낮음: 파란색
-        } else if (thresh.max !== undefined && n > thresh.max) {
-          color = '#c0392b'; // 높음: 빨간색
-        }
-      } else {
-        color = '#334155'; // 기준치 없는 경우 기본 텍스트 색상
-      }
-
-      return (
-        <span style={{ color, fontWeight: 'bold' }}>
-          {Math.abs(n) >= 100 ? n.toFixed(0) : n.toFixed(2)}
-        </span>
-      );
-    };
-
-    const threshLabel = (t: any) => {
-      if (!t) return '-';
-      const fmtVal = (val: number) => {
-        if (val === undefined || val === null || isNaN(val)) return '';
-        return Number.isInteger(val) ? val.toString() : (Math.round(val * 100) / 100).toString();
-      };
-      if (t.min !== undefined && t.max !== undefined) return `${fmtVal(t.min)} ~ ${fmtVal(t.max)}`;
-      if (t.min !== undefined) return `≥ ${fmtVal(t.min)}`;
-      if (t.max !== undefined) return `≤ ${fmtVal(t.max)}`;
-      return '-';
-    };
-
-    return (
-      <>
-        <div className="diagnosis-banner-echo">
-          <div className="dx-label-echo">{dx.label}</div>
-          {dx.thrombosisRisk && <div className="dx-sub-echo">{dx.thrombosisRisk}</div>}
-          {dx.lvotTurbulence && <div className="dx-sub-echo danger">{dx.lvotTurbulence}</div>}
-          {dx.samPresent && <div className="dx-sub-echo danger">{dx.samPresent}</div>}
-          {dx.pvTurbulence && <div className="dx-sub-echo danger">{dx.pvTurbulence}</div>}
-        </div>
-
-        <div className="result-group-echo" style={{ background: '#eff6ff' }}>
-          <h3 style={{ borderLeft: '5px solid #3b82f6' }}>ACVIM 단계 평가 (B1 / B2 / C)</h3>
-          <table className="result-table-echo cat-stage-table">
-            <thead>
-              <tr>
-                <th>항목</th>
-                <th>B1</th>
-                <th>B2</th>
-                <th>C</th>
-                <th>측정값</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.catStageRows?.map((r, idx) => (
-                <tr key={idx}>
-                  <td>{r.label}</td>
-                  <td className={`ref-val ${r.matched.includes('b1') ? 'matched-stage' : ''}`}>{r.b1}</td>
-                  <td className={`ref-val ${r.matched.includes('b2') ? 'matched-stage' : ''}`}>{r.b2}</td>
-                  <td className={`ref-val ${r.matched.includes('c') ? 'matched-stage' : ''}`}>{r.c}</td>
-                  <td>{styledCat(r.measured, r.thresh)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {dx.finalStage && (
-            <div className="final-stage-summary">
-              <span className="label">종합 ACVIM 단계 판정:</span>
-              <span className="value">Stage {dx.finalStage}</span>
-            </div>
-          )}
-        </div>
-
-        <div className="result-group-echo" style={{ background: '#f5f3ff' }}>
-          <h3 style={{ borderLeft: '5px solid #8b5cf6' }}>기타 측정값</h3>
-          <table className="result-table-echo">
-            <thead>
-              <tr>
-                <th>항목</th>
-                <th>정상 기준</th>
-                <th>측정값</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.catExtraRows?.map((r, idx) => (
-                <tr key={idx}>
-                  <td>{r.label}</td>
-                  <td>{threshLabel(r.thresh)}</td>
-                  <td>{styledCat(r.measured, r.thresh)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </>
-    );
-  };
-
   return (
     <div className="result-col-echo" ref={resultRef}>
       <div className="tool-card-container">
@@ -244,7 +140,7 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
           </div>
         </div>
 
-        {result.species === 'dog' ? renderDogResults() : renderCatResults()}
+        {result.species === 'dog' ? renderDogResults() : result.cat && <CatResultView analysis={result.cat} />}
 
         <div className="ref-label-echo">
           ※ 본 분석은 ACVIM 가이드라인을 기준으로 하며, 최종 진단은 수의사의 전문적 판단하에 결정되어야 합니다.
@@ -268,18 +164,6 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
           color: #475569;
         }
         .summary-grid .date { color: #94a3b8; }
-
-        .diagnosis-banner-echo {
-          text-align: center;
-          padding: 24px;
-          border-radius: 12px;
-          background: #f0f9ff;
-          border: 1px solid #bae6fd;
-          margin-bottom: 24px;
-        }
-        .dx-label-echo { font-size: 1.8rem; font-weight: 900; color: #0369a1; margin-bottom: 8px; }
-        .dx-sub-echo { font-size: 1rem; font-weight: 600; color: #0ea5e9; }
-        .dx-sub-echo.danger { color: #e11d48; }
 
         .result-group-echo {
           margin-bottom: 24px;
@@ -318,51 +202,12 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
           border-bottom: 1px solid #e2e8f0;
         }
         /* 일반 리포트 테이블 (항목, 정상범위, 측정값, 해석) */
-        .result-table-echo:not(.cat-stage-table) th:nth-child(1), .result-table-echo:not(.cat-stage-table) td:nth-child(1) { width: 22%; }
-        .result-table-echo:not(.cat-stage-table) th:nth-child(2), .result-table-echo:not(.cat-stage-table) td:nth-child(2) { width: 18%; }
-        .result-table-echo:not(.cat-stage-table) th:nth-child(3), .result-table-echo:not(.cat-stage-table) td:nth-child(3) { width: 15%; }
-        .result-table-echo:not(.cat-stage-table) th:nth-child(4), .result-table-echo:not(.cat-stage-table) td:nth-child(4) { width: 45%; text-align: left; padding-left: 10px; }
-
-        /* 고양이 ACVIM 단계 테이블 전용 너비 (항목, B1, B2, C, 측정값) */
-        .cat-stage-table th:nth-child(1), .cat-stage-table td:nth-child(1) { width: 25%; }
-        .cat-stage-table th:nth-child(2), .cat-stage-table td:nth-child(2),
-        .cat-stage-table th:nth-child(3), .cat-stage-table td:nth-child(3),
-        .cat-stage-table th:nth-child(4), .cat-stage-table td:nth-child(4) { width: 15%; }
-        .cat-stage-table th:nth-child(5), .cat-stage-table td:nth-child(5) { width: 30%; }
+        .result-table-echo th:nth-child(1), .result-table-echo td:nth-child(1) { width: 22%; }
+        .result-table-echo th:nth-child(2), .result-table-echo td:nth-child(2) { width: 18%; }
+        .result-table-echo th:nth-child(3), .result-table-echo td:nth-child(3) { width: 15%; }
+        .result-table-echo th:nth-child(4), .result-table-echo td:nth-child(4) { width: 45%; text-align: left; padding-left: 10px; }
 
         .result-table-echo tr:last-child td { border-bottom: none; }
-        .ref-val { font-size: 0.75rem !important; color: #94a3b8 !important; }
-        .matched-stage { 
-          background: #dbeafe !important; 
-          color: #1d4ed8 !important; 
-          font-weight: 800 !important;
-          border: 1.5px solid #3b82f6;
-        }
-
-        .final-stage-summary {
-          padding: 15px 20px;
-          background: #fff;
-          border-top: 2px solid #e2e8f0;
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          gap: 12px;
-        }
-        .final-stage-summary .label {
-          font-size: 0.9rem;
-          font-weight: 700;
-          color: #475569;
-        }
-        .final-stage-summary .value {
-          font-size: 1.1rem;
-          font-weight: 900;
-          color: #2563eb;
-          background: #eff6ff;
-          padding: 4px 12px;
-          border-radius: 6px;
-          border: 1px solid #bfdbfe;
-        }
-
         .ref-label-echo {
           margin-top: 2rem;
           font-size: 0.75rem;
@@ -374,7 +219,6 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
 
         @media (max-width: 640px) {
           .summary-grid { grid-template-columns: 1fr 1fr; }
-          .dx-label-echo { font-size: 1.4rem; }
         }
       `}</style>
     </div>

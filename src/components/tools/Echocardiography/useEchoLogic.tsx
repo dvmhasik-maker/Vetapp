@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import html2canvas from 'html2canvas';
 import { Species, PatientInfo, DogInput, CatInput, EchoResult, EchoResultItem } from './types';
+import { calculateCat } from './cat/calculateCat';
 import { saveImageFile, buildSaveFilename } from '../../common/saveImageFile';
 
 const initialPatientInfo: PatientInfo = {
@@ -19,11 +20,15 @@ const initialDogInput: DogInput = {
 };
 
 const initialCatInput: CatInput = {
-  weight: '', LVform: [], SEC: '', D2_IVSd: '', D2_LVPWd: '', LVOT_len: '', LVOT_turb: '',
-  SAM: '', D2_LVwall: '', PM: '', M_IVSd: '', M_LVIDd: '', M_LVPWd: '', M_LVIDs: '',
-  FS: '', EPSS: '', LA_len: '', LA_Ao: '', M_LAFS: '', PA_turb: '', PA_vel: '', PR_vel: '',
-  MV_E: '', MV_A: '', MV_Eprime: '', MV_Aprime: '', MV_Sprime: '', MR_vel: '',
-  MR_VTI: '', TR_vel: '', LVOT_VTI: '', HR: '', AV_vel: '', ET: '', PEP: ''
+  weight: '', HR: '',
+  predisposed: '', chfStatus: '', ateHistory: '', refractory: '', gallop: '', arrhythmia: '', syncope: '', RR: '',
+  T4: '', SBP: '', dehydration: '', acromegaly: '',
+  LVform: [], SEC: '', thrombus: '', D2_IVSd: '', D2_LVPWd: '', LA_len: '', RA_RV_dilation: '', EM_scar: '', RWMA: '',
+  LVOT_len: '', LVOT_turb: '', SAM: '',
+  D2_LVwall: '', PM: '', M_IVSd: '', M_LVIDd: '', M_LVPWd: '', M_LVIDs: '', FS: '', EPSS: '',
+  LA_Ao: '', M_LAFS: '', LAA_vel: '', PA_turb: '', PA_vel: '', PR_vel: '',
+  MV_E: '', MV_A: '', MV_Eprime: '', MV_Aprime: '', MV_Sprime: '', MR_vel: '', TR_vel: '',
+  LVOT_vel: '', LVOT_VTI: '', AV_vel: '', ET: '', PEP: ''
 };
 
 export const useEchoLogic = () => {
@@ -125,186 +130,19 @@ export const useEchoLogic = () => {
     });
   };
 
-  const calculateCat = () => {
-    const weight = v(catInput.weight);
-    const catThresh: any = {
-      D2_IVSd: { max: 6 }, D2_LVPWd: { max: 6 }, D2_LVwall: { max: 6 },
-      M_IVSd: { max: 0.6 }, M_LVPWd: { max: 0.6 }, M_LVIDd: { max: 1.8 }, M_LVIDs: { max: 0.9 },
-      FS: { min: 45 }, EPSS: { max: 0.4 }, LA_len: { max: 1.6 }, LA_Ao: { max: 1.5 }, M_LAFS: { min: 24 },
-      PA_vel: { max: 1.1 }, PR_vel: { max: 2.0 }, MV_E: { max: 0.8 }, MV_A: { max: 0.6 },
-      MV_EA: { min: 1.0, max: 2.0 }, MV_Eprime: { min: 7.2 }, MV_Aprime: { min: 2.9 },
-      MV_Sprime: { min: 4.4 }, MV_EAp: { min: 1.0 }, MV_EEp: { max: 8.07 },
-      MR_vel: { max: 1.5 }, TR_vel: { max: 2.5 }, AV_vel: { max: 1.3 },
-      ET: { min: 116 }, PEP: { min: 44 }, PEP_ET: { max: 0.41 },
-      SV: weight > 0 ? { min: 1 * weight, max: 2 * weight } : null,
-      CO: weight > 0 ? { min: (200 * weight) / 1000, max: (300 * weight) / 1000 } : null
-    };
-
-    // Auto-calcs
-    const mvE = v(catInput.MV_E);
-    const mvA = v(catInput.MV_A);
-    const mvEp = v(catInput.MV_Eprime);
-    const mvAp = v(catInput.MV_Aprime);
-    const lvotLen = v(catInput.LVOT_len);
-    const lvotVTI = v(catInput.LVOT_VTI);
-    const hr = v(catInput.HR);
-    const mrVTI = v(catInput.MR_VTI);
-    const pep = v(catInput.PEP);
-    const et = v(catInput.ET);
-
-    const mvEA = mvA > 0 ? mvE / mvA : 0;
-    const mvEEp = mvEp > 0 ? (mvE / mvEp) * 100 : 0;
-    const mvEAp = mvAp > 0 ? mvEp / mvAp : 0;
-    const pepET = et > 0 ? pep / et : 0;
-
-    const r = lvotLen * 10 / 2 * 0.1;
-    const SV = (lvotLen && lvotVTI) ? Math.PI * r * r * lvotVTI : 0;
-    const CO = (SV * hr) / 1000; // L/min 으로 변환
-    const mrFrac = (mrVTI && SV) ? (mrVTI / (mrVTI + SV)) * 100 : 0;
-
-    const currentValues: any = {
-      ...catInput,
-      weight,
-      MV_EA: mvEA,
-      MV_EEp: mvEEp,
-      MV_EAp: mvEAp,
-      PEP_ET: pepET,
-      SV,
-      CO,
-      MR_Frac: mrFrac
-    };
-
-    let diagnosis = 'Normal';
-    const hcmIds = ['D2_IVSd', 'D2_LVPWd', 'D2_LVwall', 'M_IVSd', 'M_LVPWd'];
-    for (const id of hcmIds) {
-      if (v(currentValues[id]) >= catThresh[id].max) { diagnosis = 'HCM'; break; }
-    }
-
-    if (diagnosis !== 'HCM') {
-      const wallNormal = hcmIds.every(id => !v(currentValues[id]) || v(currentValues[id]) <= catThresh[id].max);
-      const laAoVal = v(currentValues.LA_Ao);
-      const laAoHigh = laAoVal > catThresh.LA_Ao.max;
-      const eaHigh = mvEA >= 2;
-      if (laAoHigh || eaHigh) {
-        if (wallNormal && laAoHigh && eaHigh) diagnosis = 'RCM';
-        else diagnosis = 'RCM 의심';
-      }
-
-      const lvidSHigh = v(currentValues.M_LVIDs) > catThresh.M_LVIDs.max;
-      const epssHigh = v(currentValues.EPSS) > catThresh.EPSS.max;
-      if (lvidSHigh && epssHigh) diagnosis = 'DCM 의심 (burned-out HCM/RCM 감별 필요)';
-    }
-
-    const samPresent = catInput.SAM === '있음';
-    const mrVelHigh = v(catInput.MR_vel) >= 3;
-    const isHOCM = (diagnosis === 'HCM') && (samPresent || mrVelHigh);
-
-    let dxLabel = diagnosis;
-    if (diagnosis === 'HCM') {
-      const pmNote = (catInput.PM && catInput.PM !== 'Normal') ? `PM ${catInput.PM} ` : '';
-      const formPrefix = (catInput.LVform.length ? catInput.LVform.join(', ') + ' ' : '') + pmNote;
-      dxLabel = formPrefix + (isHOCM ? 'HOCM' : 'HCM');
-    }
-
-    const getRowStage = (id: string, val: number): string[] => {
-      if (isNaN(val) || val === 0) return [];
-      switch (id) {
-        case 'D2_IVSd': case 'D2_LVPWd': case 'D2_LVwall':
-          if (val >= 7) return ['b2', 'c'];
-          if (val >= 6) return ['b1'];
-          break;
-        case 'M_IVSd': case 'M_LVPWd':
-          if (val >= 0.7) return ['b2', 'c'];
-          if (val >= 0.6) return ['b1'];
-          break;
-        case 'LA_len':
-          return val >= 1.6 ? ['b2', 'c'] : ['b1'];
-        case 'LA_Ao':
-          return val >= 1.5 ? ['b2', 'c'] : ['b1'];
-        case 'M_LAFS':
-          return val <= 24 ? ['b2', 'c'] : ['b1'];
-        case 'MV_EA':
-          return val >= 1 ? ['b2', 'c'] : ['b1'];
-        case 'MV_Eprime':
-          if (val < 7.2) return ['b1', 'b2', 'c'];
-          break;
-        case 'MV_EEp':
-          return val >= 8.07 ? ['b2', 'c'] : ['b1'];
-      }
-      return [];
-    };
-
-    const stageRows = [
-      { id: 'D2_IVSd', label: '2D: IVSd', b1: '≥ 6', b2: '≥ 7', c: '≥ 7' },
-      { id: 'D2_LVPWd', label: '2D: LVPWd', b1: '≥ 6', b2: '≥ 7', c: '≥ 7' },
-      { id: 'D2_LVwall', label: '2D: LV wall', b1: '≥ 6', b2: '≥ 7', c: '≥ 7' },
-      { id: 'M_IVSd', label: 'M: IVSd', b1: '≥ 0.6', b2: '≥ 0.7', c: '≥ 0.7' },
-      { id: 'M_LVPWd', label: 'M: LVPWd', b1: '≥ 0.6', b2: '≥ 0.7', c: '≥ 0.7' },
-      { id: 'LA_len', label: 'LA 길이', b1: '< 1.6', b2: '≥ 1.6', c: '≥ 1.6' },
-      { id: 'LA_Ao', label: 'LA/Ao ratio', b1: '< 1.5', b2: '≥ 1.5', c: '≥ 1.5' },
-      { id: 'M_LAFS', label: 'M: LAFS', b1: '> 24', b2: '≤ 24', c: '≤ 24' },
-      { id: 'MV_EA', label: 'MV E/A ratio', b1: '< 1', b2: '≥ 1', c: '≥ 1' },
-      { id: 'MV_Eprime', label: "MV E' wave", b1: '< 7.2', b2: '< 7.2', c: '< 7.2' },
-      { id: 'MV_EEp', label: "MV E/E' ratio", b1: '< 8.07', b2: '≥ 8.07', c: '≥ 8.07' },
-    ].map(r => {
-      const val = v(currentValues[r.id]);
-      return { ...r, measured: currentValues[r.id], thresh: catThresh[r.id], matched: getRowStage(r.id, val) };
-    });
-
-    // Aggregate final stage
-    const counts = { b1: 0, b2: 0, c: 0 };
-    stageRows.forEach(r => {
-      r.matched.forEach(s => {
-        if (s === 'b1') counts.b1++;
-        if (s === 'b2') counts.b2++;
-        if (s === 'c') counts.c++;
-      });
-    });
-
-    let finalStage = '';
-    const maxCount = Math.max(counts.b1, counts.b2, counts.c);
-    if (maxCount > 0) {
-      const winners = [];
-      if (counts.b1 === maxCount) winners.push('B1');
-      if (counts.b2 === maxCount) winners.push('B2');
-      if (counts.c === maxCount) winners.push('C');
-      finalStage = winners.join(' / ');
-    }
-
-    const extraRows = [
-      { id: 'FS', label: 'FS (%)' }, { id: 'EPSS', label: 'EPSS' },
-      { id: 'M_LVIDd', label: 'M: LVIDd' }, { id: 'M_LVIDs', label: 'M: LVIDs' },
-      { id: 'MV_E', label: 'MV E wave' }, { id: 'MV_A', label: 'MV A wave' },
-      { id: 'MV_Sprime', label: "MV S' wave" }, { id: 'MV_Aprime', label: "MV A' wave" },
-      { id: 'MV_EAp', label: "MV E'/A' ratio" }, { id: 'MR_vel', label: 'MR 속도' },
-      { id: 'MR_Frac', label: 'MR Fraction(PISA)' }, { id: 'TR_vel', label: 'TR 속도' },
-      { id: 'PR_vel', label: 'PR 속도' }, { id: 'PA_vel', label: 'PV 속도' },
-      { id: 'AV_vel', label: 'AV 속도' }, { id: 'ET', label: 'ET' },
-      { id: 'PEP', label: 'PEP' }, { id: 'PEP_ET', label: 'PEP/ET' },
-      { id: 'SV', label: 'SV (mL)' }, { id: 'CO', label: 'CO (L/min)' },
-    ].map(r => ({ ...r, measured: currentValues[r.id], thresh: catThresh[r.id] }));
-
+  const runCatAnalysis = () => {
     setResult({
       species: 'cat',
       patientInfo,
       items: [],
-      catDiagnosis: {
-        label: dxLabel,
-        thrombosisRisk: catInput.SEC === '있음' ? '⚠️ 혈전 발생 가능성 높음' : catInput.SEC === '없음' ? '✅ 혈전 발생 가능성 낮음' : '',
-        lvotTurbulence: catInput.LVOT_turb === '있음' ? '⚠️ LVOT Turbulence 있음' : '',
-        samPresent: catInput.SAM === '있음' ? '⚠️ SAM (LVOT 폐쇄) 있음' : '',
-        pvTurbulence: catInput.PA_turb === '있음' ? '⚠️ PV Turbulence 있음' : '',
-        finalStage
-      },
-      catStageRows: stageRows,
-      catExtraRows: extraRows,
+      cat: calculateCat(catInput),
       date: new Date().toLocaleDateString('ko-KR')
     });
   };
 
   const calculateEcho = () => {
     if (species === 'dog') calculateDog();
-    else calculateCat();
+    else runCatAnalysis();
     
     setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: 'smooth' });

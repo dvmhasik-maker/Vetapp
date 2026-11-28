@@ -1,5 +1,6 @@
 import { Calculator, Camera } from 'lucide-react';
 import { Species, PatientInfo, DogInput, CatInput } from './types';
+import CatEchoForm from './cat/form/CatEchoForm';
 
 interface EchoFormProps {
   species: Species;
@@ -28,20 +29,6 @@ const EchoForm: React.FC<EchoFormProps> = ({
 
   const handleDogChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setDogInput({ ...dogInput, [e.target.id.replace('dog_', '')]: e.target.value });
-  };
-
-  const handleCatChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    if (e.target.type === 'checkbox') {
-      const checkbox = e.target as HTMLInputElement;
-      const currentForm = catInput.LVform;
-      if (checkbox.checked) {
-        setCatInput({ ...catInput, LVform: [...currentForm, checkbox.value] });
-      } else {
-        setCatInput({ ...catInput, LVform: currentForm.filter(v => v !== checkbox.value) });
-      }
-    } else {
-      setCatInput({ ...catInput, [e.target.id.replace('cat_', '')]: e.target.value });
-    }
   };
 
   return (
@@ -158,138 +145,7 @@ const EchoForm: React.FC<EchoFormProps> = ({
       )}
 
       {/* 고양이 입력 폼 */}
-      {species === 'cat' && (
-        <div className="cat-form">
-          <div className="tool-card-container">
-            <div className="tool-card-title">⚖️ 기본 정보</div>
-            <div className="pf-horizontal">
-              <label>체중 (kg)</label>
-              <input type="number" id="cat_weight" value={catInput.weight} onChange={handleCatChange} step="0.1" placeholder="예: 5.0" />
-            </div>
-          </div>
-
-          <div className="tool-card-container">
-            <div className="cat-title">RPLA4C</div>
-            <div className="pf">
-              <label>LV 형태</label>
-              <div className="lv-form-grid">
-                <div className="lv-col">
-                  {['Normal'].map(val => (
-                    <label key={val} className={`chk-label ${catInput.LVform.includes(val) ? 'checked' : ''}`}>
-                      <input type="checkbox" value={val} checked={catInput.LVform.includes(val)} onChange={handleCatChange} /> {val}
-                    </label>
-                  ))}
-                </div>
-                <div className="lv-col">
-                  {['Diffuse symmetric', 'Diffuse asymmetric IVS', 'Diffuse asymmetric LVFW'].map(val => (
-                    <label key={val} className={`chk-label ${catInput.LVform.includes(val) ? 'checked' : ''}`}>
-                      <input type="checkbox" value={val} checked={catInput.LVform.includes(val)} onChange={handleCatChange} /> {val}
-                    </label>
-                  ))}
-                </div>
-                <div className="lv-col">
-                  {['Segmental Basal IVS', 'Segmental Apical'].map(val => (
-                    <label key={val} className={`chk-label ${catInput.LVform.includes(val) ? 'checked' : ''}`}>
-                      <input type="checkbox" value={val} checked={catInput.LVform.includes(val)} onChange={handleCatChange} /> {val}
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="vertical-form" style={{ marginTop: '1.5rem' }}>
-              <div className="pf-horizontal">
-                <label>SEC (smoke)</label>
-                <select id="cat_SEC" value={catInput.SEC} onChange={handleCatChange}>
-                  <option value="">선택</option>
-                  <option value="있음">있음</option>
-                  <option value="없음">없음</option>
-                </select>
-              </div>
-              <div className="pf-horizontal"><label>2D: IVSd (mm)</label><input type="number" id="cat_D2_IVSd" value={catInput.D2_IVSd} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>2D: LVPWd (mm)</label><input type="number" id="cat_D2_LVPWd" value={catInput.D2_LVPWd} onChange={handleCatChange} step="any" /></div>
-            </div>
-
-            <div className="cat-title">RPLA5C</div>
-            <div className="vertical-form">
-              <div className="pf-horizontal"><label>LVOT 길이 (cm)</label><input type="number" id="cat_LVOT_len" value={catInput.LVOT_len} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal">
-                <label>LVOT Turbulence</label>
-                <select id="cat_LVOT_turb" value={catInput.LVOT_turb} onChange={handleCatChange}>
-                  <option value="">선택</option>
-                  <option value="있음">있음</option>
-                  <option value="없음">없음</option>
-                </select>
-              </div>
-              <div className="pf-horizontal">
-                <label>SAM (LVOT 폐쇄)</label>
-                <select id="cat_SAM" value={catInput.SAM} onChange={handleCatChange}>
-                  <option value="">선택</option>
-                  <option value="있음">있음</option>
-                  <option value="없음">없음</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="cat-title">RPSALV</div>
-            <div className="vertical-form">
-              <div className="pf-horizontal"><label>2D: LV wall (mm)</label><input type="number" id="cat_D2_LVwall" value={catInput.D2_LVwall} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal">
-                <label>PM</label>
-                <select id="cat_PM" value={catInput.PM} onChange={handleCatChange}>
-                  <option value="">선택</option>
-                  <option value="Normal">Normal</option>
-                  <option value="Thickness">Thickness</option>
-                  <option value="Hyperecho">Hyperecho</option>
-                </select>
-              </div>
-              <div className="pf-horizontal"><label>M: IVSd (cm)</label><input type="number" id="cat_M_IVSd" value={catInput.M_IVSd} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>M: LVIDd (cm)</label><input type="number" id="cat_M_LVIDd" value={catInput.M_LVIDd} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>M: LVPWd (cm)</label><input type="number" id="cat_M_LVPWd" value={catInput.M_LVPWd} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>M: LVIDs (cm)</label><input type="number" id="cat_M_LVIDs" value={catInput.M_LVIDs} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>FS (%)</label><input type="number" id="cat_FS" value={catInput.FS} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>EPSS (cm)</label><input type="number" id="cat_EPSS" value={catInput.EPSS} onChange={handleCatChange} step="any" /></div>
-            </div>
-
-            <div className="cat-title">RPSAAO</div>
-            <div className="vertical-form">
-              <div className="pf-horizontal"><label>LA 길이 (cm)</label><input type="number" id="cat_LA_len" value={catInput.LA_len} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>LA/Ao ratio</label><input type="number" id="cat_LA_Ao" value={catInput.LA_Ao} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>M: LAFS (%)</label><input type="number" id="cat_M_LAFS" value={catInput.M_LAFS} onChange={handleCatChange} step="any" /></div>
-            </div>
-
-            <div className="cat-title">LA4C</div>
-            <div className="vertical-form">
-              <div className="pf-horizontal">
-                <label>PV Turbulence</label>
-                <select id="cat_PA_turb" value={catInput.PA_turb} onChange={handleCatChange}>
-                  <option value="">선택</option>
-                  <option value="있음">있음</option>
-                  <option value="없음">없음</option>
-                </select>
-              </div>
-              <div className="pf-horizontal"><label>PV 속도 (m/s)</label><input type="number" id="cat_PA_vel" value={catInput.PA_vel} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>PR 속도 (m/s)</label><input type="number" id="cat_PR_vel" value={catInput.PR_vel} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MV E (m/s)</label><input type="number" id="cat_MV_E" value={catInput.MV_E} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MV A (m/s)</label><input type="number" id="cat_MV_A" value={catInput.MV_A} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MV E' (cm/s)</label><input type="number" id="cat_MV_Eprime" value={catInput.MV_Eprime} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MV A' (cm/s)</label><input type="number" id="cat_MV_Aprime" value={catInput.MV_Aprime} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MV S' (cm/s)</label><input type="number" id="cat_MV_Sprime" value={catInput.MV_Sprime} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MR 속도 (m/s)</label><input type="number" id="cat_MR_vel" value={catInput.MR_vel} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>MR VTI</label><input type="number" id="cat_MR_VTI" value={catInput.MR_VTI} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>TR 속도 (m/s)</label><input type="number" id="cat_TR_vel" value={catInput.TR_vel} onChange={handleCatChange} step="any" /></div>
-            </div>
-
-            <div className="cat-title">LA5C</div>
-            <div className="vertical-form">
-              <div className="pf-horizontal"><label>LVOT VTI (cm)</label><input type="number" id="cat_LVOT_VTI" value={catInput.LVOT_VTI} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>HR (bpm)</label><input type="number" id="cat_HR" value={catInput.HR} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>AV 속도 (m/s)</label><input type="number" id="cat_AV_vel" value={catInput.AV_vel} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>ET (ms)</label><input type="number" id="cat_ET" value={catInput.ET} onChange={handleCatChange} step="any" /></div>
-              <div className="pf-horizontal"><label>PEP (ms)</label><input type="number" id="cat_PEP" value={catInput.PEP} onChange={handleCatChange} step="any" /></div>
-            </div>
-          </div>
-        </div>
-      )}
+      {species === 'cat' && <CatEchoForm catInput={catInput} setCatInput={setCatInput} />}
 
       <div className="action-area-common">
         <button className="btn-primary-action" onClick={calculateEcho}>

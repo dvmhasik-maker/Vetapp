@@ -1,3 +1,5 @@
+import type { CatAnalysis } from './cat/types';
+
 export type Species = 'dog' | 'cat';
 
 export interface PatientInfo {
@@ -40,15 +42,40 @@ export interface DogInput {
   IVRT: string;
 }
 
+export type YesNo = '' | '있음' | '없음';
+
 export interface CatInput {
   weight: string;
+  HR: string;
+  // 임상 정보 (병기 C/D 판정)
+  predisposed: YesNo;   // HCM 소인 (호발 품종·가족력·유전자 변이)
+  chfStatus: '' | '없음' | '현재' | '과거';
+  ateHistory: YesNo;
+  refractory: YesNo;    // 표준 치료 불응
+  gallop: YesNo;
+  arrhythmia: YesNo;
+  syncope: YesNo;
+  RR: string;           // 안정/수면 시 호흡수
+  // HCM 유사 소견(phenocopy) 배제
+  T4: '' | '정상' | '상승' | '미검사';
+  SBP: string;
+  dehydration: YesNo;
+  acromegaly: YesNo;
+  // RPLA4C
   LVform: string[];
   SEC: string;
+  thrombus: YesNo;
   D2_IVSd: string;
   D2_LVPWd: string;
+  LA_len: string;
+  RA_RV_dilation: YesNo;
+  EM_scar: YesNo;
+  RWMA: YesNo;          // 국소 벽 얇아짐/운동 저하
+  // RPLA5C
   LVOT_len: string;
   LVOT_turb: string;
   SAM: string;
+  // RPSALV
   D2_LVwall: string;
   PM: string;
   M_IVSd: string;
@@ -57,22 +84,24 @@ export interface CatInput {
   M_LVIDs: string;
   FS: string;
   EPSS: string;
-  LA_len: string;
+  // RPSAAO
   LA_Ao: string;
   M_LAFS: string;
+  LAA_vel: string;
   PA_turb: string;
   PA_vel: string;
   PR_vel: string;
+  // LA4C
   MV_E: string;
   MV_A: string;
   MV_Eprime: string;
   MV_Aprime: string;
   MV_Sprime: string;
   MR_vel: string;
-  MR_VTI: string;
   TR_vel: string;
+  // LA5C
+  LVOT_vel: string;
   LVOT_VTI: string;
-  HR: string;
   AV_vel: string;
   ET: string;
   PEP: string;
@@ -100,21 +129,10 @@ export interface EchoResultItem {
   hiColor?: string;
 }
 
-export interface CatDiagnosis {
-  label: string;
-  thrombosisRisk?: string;
-  lvotTurbulence?: string;
-  samPresent?: string;
-  pvTurbulence?: string;
-  finalStage?: string;
-}
-
 export interface EchoResult {
   species: Species;
   patientInfo: PatientInfo;
   items: EchoResultItem[]; // For Dog
-  catDiagnosis?: CatDiagnosis; // For Cat
-  catStageRows?: any[];
-  catExtraRows?: any[];
+  cat?: CatAnalysis; // For Cat
   date: string;
 }
