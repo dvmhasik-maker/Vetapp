@@ -5,8 +5,8 @@ const PreAnestheticArticle: React.FC = () => (
   <ArticleLayout
     title="마취 전 검사와 위험도 평가 가이드"
     description="ASA 신체상태 분류, 마취 전 최소 검사 항목, 금식 기준, 고위험 환자에서의 프로토콜 조정 원칙"
-    toolPath="/fluid-therapy"
-    toolName="수액 요법 계산기"
+    toolPath="/pre-anesthetic"
+    toolName="마취 전 평가"
   >
     <h2>1. 마취 전 평가의 목적</h2>
     <p>
@@ -45,11 +45,15 @@ const PreAnestheticArticle: React.FC = () => (
       과도하게 긴 금식은 저혈당·탈수 위험을 높이고, 반대로 금식이 불충분하면 마취 중 역류·흡인성 폐렴 위험이
       커집니다. 최신 가이드라인은 과거보다 짧은 금식 시간을 권장하는 추세입니다.
     </p>
+    <p>AAHA 2020 마취·모니터링 가이드라인의 금식표는 환자 상태별로 다음과 같이 권장합니다.</p>
     <ul>
-      <li><strong>고형식:</strong> 마취 6~8시간 전까지 금식 (그 이상 장시간 금식은 권장되지 않음)</li>
-      <li><strong>음수:</strong> 마취 유도 1~2시간 전까지는 자유급수 허용</li>
-      <li><strong>어린 동물, 당뇨 환자:</strong> 저혈당 위험이 크므로 금식 시간을 짧게 조정하고 혈당을 모니터링</li>
+      <li><strong>건강한 환자:</strong> 음식 4~6시간 금식, 물은 마취 직전까지 자유 급수</li>
+      <li><strong>8주 미만 또는 2 kg 미만:</strong> 금식은 1~2시간 이내로만, 수술 전 습식 사료 급여, 마취 전·중·후 혈당 모니터링, 당일 첫 번째 수술로 예약</li>
+      <li><strong>당뇨 환자:</strong> 음식 2~4시간 금식(마취 2~4시간 전 평소 식사의 1/2 급여), 인슐린은 1/2 용량을 같은 시점에 투여, 혈당 모니터링, 당일 첫 번째 수술로 예약</li>
+      <li><strong>역류 병력 또는 위험(단두종 등):</strong> 물과 음식 6~12시간 제한, 유도 4~6시간 전 평소 양의 10~25% 급여 고려, 항구토제·제산제·위장관 운동 촉진제 투여</li>
+      <li><strong>응급:</strong> 가능한 한 빨리 진행하되 유도 전 환자 안정화</li>
     </ul>
+    <p>평소 복용하는 약은 소량(1~2큰술)의 습식 사료나 페이스트에 섞어 투여할 수 있습니다.</p>
 
     <h2>5. 고위험 환자에서의 프로토콜 조정</h2>
     <h3>심장 질환 환자</h3>
@@ -78,7 +82,7 @@ const PreAnestheticArticle: React.FC = () => (
 
     <div className="article-reference">
       <p>※ 참고 문헌</p>
-      <p>· AAHA Anesthesia and Monitoring Guidelines for Dogs and Cats. American Animal Hospital Association.</p>
+      <p>· Grubb T, et al. 2020 AAHA Anesthesia and Monitoring Guidelines for Dogs and Cats. J Am Anim Hosp Assoc. 2020.</p>
       <p>· Grimm KA, et al., eds. Veterinary Anesthesia and Analgesia: The Fifth Edition of Lumb and Jones.</p>
     </div>
   </ArticleLayout>
