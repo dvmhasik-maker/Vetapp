@@ -6,7 +6,8 @@ const KIND_LABEL = { ate: 'ATE', chf: 'CHF', sudden: '급사' };
 
 /** 위험 인자 + 권고 사항 */
 const RiskPanel: React.FC<{ a: CatAnalysis }> = ({ a }) => (
-  <div className="cat-two">
+  // 이미지 저장(html2canvas) 시 제외
+  <div className="cat-two" data-html2canvas-ignore="true">
     <div className="cat-panel">
       <h4>위험 인자 <span className="cat-count">{a.riskFactors.length}</span></h4>
       {a.ateHighRisk && (
