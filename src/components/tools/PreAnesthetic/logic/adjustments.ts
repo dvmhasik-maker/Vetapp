@@ -26,8 +26,6 @@ export const protocolAdjustments = (input: PaInput, labs: LabFinding[]): Adjustm
     if (input.cardiacType === 'DCM') items.push('DCM: 심근 억제 약물 최소화, 수축력 지원 준비');
     if (input.cardiacStage === 'CHF') items.unshift('현재 심부전 — 선택적 수술은 안정화 후로 연기');
     add('cardiac', '심장 질환', items);
-  } else if (input.newMurmur === 'yes') {
-    add('cardiac', '새로 발견된 심잡음', ['마취 전 심초음파 등 심장 평가 권장', '평가 전까지 심장 질환 환자에 준해 수액·약물 선택']);
   }
 
   if (input.respiratory && input.respiratory !== 'none') {

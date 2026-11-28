@@ -51,10 +51,8 @@ const PaForm: React.FC<Props> = ({ input, setInput, calculate, error, hasResult,
           <SelectField id="cardiacStage" label="심장 질환 병기" hint="ACVIM" options={[
             ['none', '없음'], ['B1', 'B1'], ['B2', 'B2'], ['C', 'C (조절 중)'], ['CHF', '현재 심부전 / D'],
           ]} {...f} />
-          {hasCardiac ? (
+          {hasCardiac && (
             <SelectField id="cardiacType" label="심장 질환 종류" options={[['MMVD', 'MMVD'], ['HCM', 'HCM'], ['DCM', 'DCM'], ['other', '기타']]} {...f} />
-          ) : (
-            <YesNoField id="newMurmur" label="새로 발견된 심잡음" {...f} />
           )}
           <SelectField id="respiratory" label="호흡기 질환" options={[['none', '없음'], ['mild', '경도'], ['moderate', '중등도'], ['severe', '호흡곤란']]} {...f} />
           <SelectField id="renal" label="만성 신장 질환" hint="IRIS" options={[['none', '없음'], ['1', 'Stage 1'], ['2', 'Stage 2'], ['3', 'Stage 3'], ['4', 'Stage 4']]} {...f} />

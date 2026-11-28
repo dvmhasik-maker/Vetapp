@@ -23,8 +23,8 @@ export const recommendedTests = (input: PaInput, labs: LabFinding[], asaGrade: n
     if (input.species === 'cat') add('T4', '노령 고양이');
   }
 
-  if ((input.cardiacStage && input.cardiacStage !== 'none') || input.newMurmur === 'yes') {
-    add('심초음파', input.newMurmur === 'yes' ? '새로 발견된 심잡음' : '심장 질환 상태 재평가');
+  if (input.cardiacStage && input.cardiacStage !== 'none') {
+    add('심초음파', '심장 질환 상태 재평가');
     add('ECG', '심장 질환');
     add('흉부 방사선', '심장 질환');
     add('혈압 측정', '심장 질환');

@@ -17,7 +17,6 @@ export interface PaInput {
   // 기저 질환
   cardiacType: '' | 'MMVD' | 'HCM' | 'DCM' | 'other';
   cardiacStage: '' | 'none' | 'B1' | 'B2' | 'C' | 'CHF';
-  newMurmur: YesNo;
   respiratory: '' | 'none' | 'mild' | 'moderate' | 'severe';
   renal: '' | 'none' | '1' | '2' | '3' | '4';
   hepatic: '' | 'none' | 'mild' | 'moderate' | 'failure';
