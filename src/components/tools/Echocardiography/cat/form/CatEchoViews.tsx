@@ -43,7 +43,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
           ))}
         </div>
       </div>
-      <div className="cat-grid" style={{ marginTop: '1rem' }}>
+      <div className="echo-field-grid" style={{ marginTop: '1rem' }}>
         <NumField id="D2_IVSd" label="2D: IVSd (mm)" hint="이완기말, 가장 두꺼운 부위" {...f} />
         <NumField id="D2_LVPWd" label="2D: LVPWd (mm)" {...f} />
         <NumField id="LA_len" label="LA 지름 (cm)" hint="수축기말" {...f} />
@@ -55,14 +55,14 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
       </div>
 
       <div className="cat-title">RPLA5C</div>
-      <div className="cat-grid">
+      <div className="echo-field-grid">
         <NumField id="LVOT_len" label="LVOT 지름 (cm)" {...f} />
         <YesNoField id="LVOT_turb" label="LVOT Turbulence" {...f} />
         <YesNoField id="SAM" label="SAM" hint="승모판 수축기 전방운동" {...f} />
       </div>
 
       <div className="cat-title">RPSALV</div>
-      <div className="cat-grid">
+      <div className="echo-field-grid">
         <NumField id="D2_LVwall" label="2D: LV wall (mm)" {...f} />
         <SelectField id="PM" label="PM (유두근)" options={['Normal', 'Thickness', 'Hyperecho']} {...f} />
         <NumField id="M_IVSd" label="M: IVSd (cm)" {...f} />
@@ -74,7 +74,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
       </div>
 
       <div className="cat-title">RPSAAO · PA</div>
-      <div className="cat-grid">
+      <div className="echo-field-grid">
         <NumField id="LA_Ao" label="LA/Ao ratio" hint="2D" {...f} />
         <NumField id="M_LAFS" label="LA FS (%)" {...f} />
         <NumField id="LAA_vel" label="LAA 박출 속도 (m/s)" {...f} />
@@ -84,7 +84,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
       </div>
 
       <div className="cat-title">LA4C</div>
-      <div className="cat-grid">
+      <div className="echo-field-grid">
         <NumField id="MV_E" label="MV E (m/s)" {...f} />
         <NumField id="MV_A" label="MV A (m/s)" hint="E/A 융합 시 비워두기" {...f} />
         <NumField id="MV_Eprime" label="MV E′ (cm/s)" {...f} />
@@ -95,7 +95,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
       </div>
 
       <div className="cat-title">LA5C</div>
-      <div className="cat-grid">
+      <div className="echo-field-grid">
         <NumField id="LVOT_vel" label="LVOT 최고속도 (m/s)" hint="CW · DLVOTO 판정" {...f} />
         <NumField id="LVOT_VTI" label="LVOT VTI (cm)" {...f} />
         <NumField id="AV_vel" label="AV 속도 (m/s)" {...f} />
@@ -103,7 +103,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
 
       <details className="cat-advanced">
         <summary>고급 측정 (선택) — ET · PEP</summary>
-        <div className="cat-grid">
+        <div className="echo-field-grid">
           <NumField id="ET" label="ET (ms)" {...f} />
           <NumField id="PEP" label="PEP (ms)" {...f} />
         </div>

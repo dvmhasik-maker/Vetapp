@@ -24,12 +24,6 @@ const CatEchoForm: React.FC<Props> = ({ catInput, setCatInput }) => {
       <CatEchoViews input={catInput} onChange={onChange} onToggleForm={onToggleForm} />
 
       <style>{`
-        .cat-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          column-gap: 28px;
-        }
-        .cat-grid .pf-horizontal:last-child { border-bottom: 1px solid #f1f5f9; }
         .cat-field-hint {
           display: block;
           font-size: 0.72rem;
@@ -56,11 +50,6 @@ const CatEchoForm: React.FC<Props> = ({ catInput, setCatInput }) => {
           color: #64748b;
         }
         .cat-advanced[open] summary { margin-bottom: 8px; }
-
-        @media (max-width: 640px) {
-          .cat-grid { grid-template-columns: 1fr; }
-          .cat-form .pf-horizontal input, .cat-form .pf-horizontal select { width: 120px; }
-        }
       `}</style>
     </div>
   );
