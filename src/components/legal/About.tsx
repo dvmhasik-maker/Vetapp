@@ -40,7 +40,7 @@ const About: React.FC = () => {
               <div className="author-info">
                 <p className="author-name">윤하식 원장</p>
                 <p className="author-credentials">수의사면허 제14393호</p>
-                <p className="author-credentials">2013년부터 여의도 동물병원 운영 (임상 경력 13년+)</p>
+                <p className="author-credentials">2013년부터 여의도 동물병원 운영</p>
               </div>
             </div>
             <p>

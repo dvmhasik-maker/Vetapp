@@ -15,7 +15,7 @@ const ToolGuideSection: React.FC<ToolGuideSectionProps> = ({ children, reviewedD
     {children}
     <div className="guide-reviewer-credit">
       <BadgeCheck size={14} />
-      <span>감수: 윤하식 원장 (수의사면허 제14393호 · 여의도 동물병원) · 최종 검토일 {reviewedDate}</span>
+      <span>최종 검토일 {reviewedDate}</span>
     </div>
     <style>{`
       .guide-reviewer-credit {
