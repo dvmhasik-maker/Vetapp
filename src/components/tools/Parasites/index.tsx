@@ -15,15 +15,15 @@ import ParasiteGuide from './ParasiteGuide';
 const TEXT = {
   ko: {
     seo: ['기생충', '반려동물의 생활 환경과 기생충 노출 위험을 분석하여 적절한 구충제 처방과 관리 가이드를 확인하세요.'],
-    title: '기생충 치료법 가이드', subtitle: 'CAPC 가이드라인 종합 프로토콜', select: '📋 대상 기생충 선택',
+    title: '기생충 치료법 가이드', subtitle: 'CAPC·AHS·WAVD 가이드라인 종합 프로토콜', select: '📋 대상 기생충 선택',
     video: '현미경 영상 (Video)', micro: '현미경 소견', loading: '이미지 최적화 중...', error: '이미지를 불러올 수 없습니다.',
     blocked: '네트워크 환경에 의해 차단되었을 수 있습니다.', retry: '다시 시도', original: '원본 보기',
     sci: '학명:', dog: '🐶 개 (Canine)', cat: '🐱 고양이 (Feline)', site: '부위', treatment: '치료법',
     notice: '임상 위험성 관리 (Clinical Notice)', notices: ['고양이에게 개 전용 외부기생충약(퍼메트린 함유) 절대 금기.', '인수공통감염 유의: 접촉 시 위생 장갑 착용 권장.'],
   },
   en: {
-    seo: ['Parasite Treatment Guide', 'Veterinary parasite treatment protocols for dogs and cats based on CAPC guidelines — Giardia, Tritrichomonas, whipworms, hookworms, roundworms, tapeworms, mites and ticks.'],
-    title: 'Parasite Treatment Guide', subtitle: 'Treatment protocols based on CAPC guidelines', select: '📋 Select a parasite',
+    seo: ['Parasite Treatment Guide', 'Veterinary parasite treatment protocols for dogs and cats based on CAPC guidelines — Giardia, Tritrichomonas, whipworms, hookworms, roundworms, tapeworms, Demodex, Sarcoptes, ear mites, fleas, heartworm and ticks.'],
+    title: 'Parasite Treatment Guide', subtitle: 'Treatment protocols based on CAPC, AHS and WAVD guidelines', select: '📋 Select a parasite',
     video: 'Microscopy video', micro: 'Microscopy', loading: 'Loading image...', error: 'The image could not be loaded.',
     blocked: 'It may be blocked by your network.', retry: 'Retry', original: 'Open original',
     sci: 'Scientific name:', dog: '🐶 Dog (Canine)', cat: '🐱 Cat (Feline)', site: 'Site', treatment: 'Treatment',
@@ -201,7 +201,7 @@ const Parasites: React.FC = () => {
             </div>
             
             <div className="footer-ref">
-              <Info size={12} /> CAPC Official Guideline & Plumb's Handbook Reference.
+              <Info size={12} /> CAPC · AHS (2024) · WAVD (2020) Guidelines & Plumb's Handbook Reference.
             </div>
           </div>
         )}

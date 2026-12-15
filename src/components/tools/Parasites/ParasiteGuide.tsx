@@ -58,7 +58,7 @@ const ParasiteGuide: React.FC = () => {
       />
 
       <div className="guide-reference">
-        <p>※ 참고 문헌: Companion Animal Parasite Council (CAPC) Official Guidelines. 2024.</p>
+        <p>※ 참고 문헌: Companion Animal Parasite Council (CAPC) Official Guidelines. 2024. / American Heartworm Society (AHS) Canine &amp; Feline Heartworm Guidelines. 2024. / Mueller RS, et al. Diagnosis and treatment of demodicosis in dogs and cats (WAVD). Vet Dermatol. 2020.</p>
       </div>
 
       <style>{`
