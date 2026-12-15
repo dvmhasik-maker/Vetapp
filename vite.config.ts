@@ -17,6 +17,7 @@ const routes = [
   '/cat-obesity',
   '/pre-anesthetic',
   '/cri',
+  '/obesity-dosing',
   '/about',
   '/privacy',
   '/terms',

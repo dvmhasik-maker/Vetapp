@@ -17,7 +17,8 @@ import {
   Ruler,
   Cat,
   Syringe,
-  FlaskConical
+  FlaskConical,
+  Scale
 } from 'lucide-react';
 import { useState } from 'react';
 import AdSlot from './common/AdSlot';
@@ -122,6 +123,13 @@ const tools: Tool[] = [
     description: 'TLK 수액 첨가·시린지 펌프 희석·DKA 인슐린 CRI 계산',
     icon: <FlaskConical size={28} />,
     path: '/cri'
+  },
+  {
+    id: 'obesity-dosing',
+    name: '비만보정용량',
+    description: 'BCS 이상체중 기준 보정 BSA(mg/m²)·보정 체중(mg/kg) 약물 용량',
+    icon: <Scale size={28} />,
+    path: '/obesity-dosing'
   },
 ];
 
