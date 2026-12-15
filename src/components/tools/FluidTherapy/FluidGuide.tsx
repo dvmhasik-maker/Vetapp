@@ -17,11 +17,11 @@ const FluidGuide: React.FC = () => {
       <section className="guide-section">
         <div className="section-title"><ClipboardList size={20} /> <h4>2. 수액량 계산의 세 요소 (Three Pillars)</h4></div>
         <ul className="guide-list">
-          <li><strong>Deficit (탈수량):</strong> 체중(kg) × 탈수 정도(%) × 1000 = 교정량(mL). <br/>
+          <li><strong>Deficit (탈수량):</strong> 체중(kg) × 탈수율(%) × 10 = 교정량(mL) (= 체중 × 탈수 비율 × 1000). <br/>
               <span className="text-sm text-slate-500">※ 일반적으로 12-24시간에 걸쳐 나누어 보충하며, 환자의 혈역학적 상태에 따라 속도를 조절합니다.</span>
           </li>
           <li><strong>Maintenance (유지량):</strong> 대사 유지에 필요한 기초 요구량. <br/>
-              <span className="text-sm text-slate-500">※ 공식: 70 × 체중(kg)^0.75 (또는 종/상태에 따른 40-60ml/kg/day 등 적용 가능)</span>
+              <span className="text-sm text-slate-500">※ 공식 (2024 AAHA/AAFP): 개 132 × 체중(kg)^0.75, 고양이 80 × 체중(kg)^0.75 mL/일</span>
           </li>
           <li><strong>Ongoing Loss (지속 소실량):</strong> 구토, 설사, 다뇨 등으로 인한 추가 소실량. <br/>
               <span className="text-sm text-slate-500">※ 측정되거나 추정된 값을 반드시 합산하여 보충해야 합니다.</span>
