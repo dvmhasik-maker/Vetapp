@@ -1,11 +1,14 @@
 import React from 'react';
 import type { AdjustmentGroup, LabFinding, RecommendedTest } from '../types';
+import { useTr } from '../ui';
 
-export const LabPanel: React.FC<{ labs: LabFinding[] }> = ({ labs }) => (
+export const LabPanel: React.FC<{ labs: LabFinding[] }> = ({ labs }) => {
+  const tr = useTr();
+  return (
   <div className="pa-panel">
-    <h4>검사 · 활력 이상</h4>
+    <h4>{tr('검사 · 활력 이상')}</h4>
     {labs.length === 0 ? (
-      <p className="pa-empty">입력한 값 중 참고범위를 벗어난 항목이 없습니다.</p>
+      <p className="pa-empty">{tr('입력한 값 중 참고범위를 벗어난 항목이 없습니다.')}</p>
     ) : (
       <ul className="pa-lab-list">
         {labs.map(l => (
@@ -13,22 +16,25 @@ export const LabPanel: React.FC<{ labs: LabFinding[] }> = ({ labs }) => (
             <div className="pa-lab-top">
               <strong>{l.label}</strong>
               <span className={`pa-lab-val ${l.status}`}>{l.value} {l.unit} {l.status === 'hi' ? '▲' : '▼'}</span>
-              <span className="pa-lab-ref">참고 {l.range[0]}–{l.range[1]}</span>
+              <span className="pa-lab-ref">{tr('참고')} {l.range[0]}–{l.range[1]}</span>
             </div>
             {l.concern && <div className="pa-lab-concern">{l.concern}</div>}
           </li>
         ))}
       </ul>
     )}
-    <p className="pa-small">참고범위는 일반값이며 검사기관마다 다를 수 있습니다.</p>
+    <p className="pa-small">{tr('참고범위는 일반값이며 검사기관마다 다를 수 있습니다.')}</p>
   </div>
-);
+  );
+};
 
-export const AdjustmentPanel: React.FC<{ groups: AdjustmentGroup[] }> = ({ groups }) => (
+export const AdjustmentPanel: React.FC<{ groups: AdjustmentGroup[] }> = ({ groups }) => {
+  const tr = useTr();
+  return (
   <div className="pa-panel">
-    <h4>프로토콜 조정</h4>
+    <h4>{tr('프로토콜 조정')}</h4>
     {groups.length === 0 ? (
-      <p className="pa-empty">특별한 조정 사항이 없습니다. 표준 프로토콜과 모니터링을 적용합니다.</p>
+      <p className="pa-empty">{tr('특별한 조정 사항이 없습니다. 표준 프로토콜과 모니터링을 적용합니다.')}</p>
     ) : (
       <div className="pa-adj-grid">
         {groups.map(g => (
@@ -40,11 +46,14 @@ export const AdjustmentPanel: React.FC<{ groups: AdjustmentGroup[] }> = ({ group
       </div>
     )}
   </div>
-);
+  );
+};
 
-export const TestPanel: React.FC<{ tests: RecommendedTest[] }> = ({ tests }) => (
+export const TestPanel: React.FC<{ tests: RecommendedTest[] }> = ({ tests }) => {
+  const tr = useTr();
+  return (
   <div className="pa-panel">
-    <h4>권장 검사</h4>
+    <h4>{tr('권장 검사')}</h4>
     <ul className="pa-test-list">
       {tests.map(t => (
         <li key={t.test}>
@@ -54,4 +63,5 @@ export const TestPanel: React.FC<{ tests: RecommendedTest[] }> = ({ tests }) => 
       ))}
     </ul>
   </div>
-);
+  );
+};

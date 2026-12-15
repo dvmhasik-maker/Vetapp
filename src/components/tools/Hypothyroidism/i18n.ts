@@ -1,0 +1,86 @@
+// 갑상선기능저하증 분석기 문구 (ko / en)
+export type ScenarioKey =
+  | 'confirmed' | 'asymptomaticAbnormal' | 'equivocal' | 'ess' | 'earlyCompensated' | 'asymptomaticCompensated' | 'euthyroid'
+  | 'goodControl' | 'overdose' | 'stable' | 'underdose' | 'toxicMisdiagnosis' | 'discordant';
+
+interface Scenario { cls: 'danger' | 'warning' | 'success'; title: string; action: string; body: string; bullets?: [string, string][] }
+
+const ko = {
+  seo: ['갑기저', '갑상선 호르몬 검사 수치와 임상 증상을 바탕으로 강아지 갑상선 기능 저하증 가능성을 체계적으로 평가하세요.'],
+  title: '반려견 갑상선기능저하증 진단 및 관리 분석기',
+  subtitle: 'Canine Hypothyroidism Diagnosis & Management Analyzer',
+  tabDiag: '1단계 초기 진단', tabManage: '2단계 치료 관리',
+  needValues: 'Total T4 수치와 TSH 수치를 입력해 주세요.',
+  noScreen: '저장할 화면이 활성화되지 않았습니다.',
+  modeLabel: { diag: '초기 진단 평가', manage: '투약 모니터링 관리' },
+  fileMode: { diag: '진단', manage: '모니터링' }, fileResult: '결과화면', fileInput: '입력화면', fileTool: '갑상선기능저하증',
+  patient: '🐾 환자 정보', name: '이름', breed: '품종', sex: '성별', age: '나이',
+  namePh: '예: 대박이', breedPh: '예: 리트리버', agePh: '예: 7세', select: '선택',
+  sexes: { '남': '남', '중성화 남': '중성화 남', '여': '여', '중성화 여': '중성화 여' } as Record<string, string>,
+  inputDiag: '📋 검사 수치 및 상태 입력 (초기 진단)', inputManage: '📋 호르몬 수치 및 치료 반응 입력 (투약 모니터링)',
+  sec1: '1. 호르몬 검사 결과 수치', t4Ref: '(참조치: 1.0 ~ 4.0 μg/dL)', tshRef: '(참조치: 0.05 ~ 0.5 ng/mL)', t4Ph: '예: 0.6', tshPh: '예: 0.35',
+  sec2Diag: '2. 임상 증상 유무 (대사 저하, 비대칭 탈모, 비만 등)', symYes: '관련 임상 증상 있음', symNo: '관련 임상 증상 없음',
+  sec2Manage: '2. 치료 후 임상 증상 개선 상태', improved: '임상 증상 개선됨 (양호)', notImproved: '임상 증상 개선 안 됨',
+  analyze: '상태 분석하기', saveImg: '분석 결과 리포트 이미지 저장',
+  resultTitle: '📊 종합 분석 결과', patientLabel: '🐾 환자',
+  summary: (diag: boolean) => `${diag ? '초기 진단' : '투약 관리'} 데이터 요약:`, testResult: '• 검사 결과:',
+  symptomRow: '• 임상 증상 유무:', improvedRow: '• 증상 개선 상태:',
+  symValue: { '있음': '있음', '없음': '없음', '개선됨': '개선됨', '개선안됨': '개선안됨' } as Record<string, string>,
+  disclaimer: '※ 본 프로그램 결과는 제공된 호르몬 데이터 매뉴얼을 매칭한 결과입니다. 최종적인 환자 정밀 처방 권한은 담당 주치의 수의사의 소견을 전적으로 따릅니다.',
+  scenarios: {
+    confirmed: { cls: 'danger', title: '📢 [확진] 분석 판정:', action: '👉 갑상선기능저하증 확진 후 Levothyroxine 투약 개시.', body: '임상 증상이 명확하며, 검사상 Low T4 및 High TSH 기준을 만족하므로 갑상선기능저하증으로 확진됩니다.', bullets: [['투약 안내', '처방 지침에 따른 Levothyroxine 약물 처방을 시작하십시오.'], ['재평가 시점', '투약 시작 후 약 4~8주 사이에 모니터링 검사(Post-pill test)를 설계하십시오.']] },
+    asymptomaticAbnormal: { cls: 'warning', title: '📢 [무증상성 이상] 분석 판정:', action: '👉 임상증상 불일치로 즉각적인 투약 유보 및 2~4주 후 재검사 고려.', body: '호르몬 수치는 저하증 지표를 나타내나 명확한 임상 외관 증상이 식별되지 않는 상태입니다.', bullets: [['권장 조치', '즉각적인 약물 처방보다는 약 2~4주 후에 호르몬 재검사를 시행하거나, Free T4 검사를 추가하는 것이 권장됩니다.']] },
+    equivocal: { cls: 'warning', title: '📢 [진단 불분명 소견] 분석 판정:', action: '👉 추가 검사(Free T4, TgAA) 권장.', body: 'T4는 낮고 상응하는 임상 증상이 확인되나, TSH 상승이 수반되지 않은 불일치 상태입니다. 약 20~30%의 갑상선기능저하증 환자견은 초기 TSH가 상승하지 않을 수 있으며, 전신 기저 질환(ESS) 가능성도 존재합니다.', bullets: [['권장 조치', '진단의 정확성을 확보하기 위해 전신 질환 스크리닝과 병행하여 Free T4 검사 및 갑상선 글로불린 자가항체(TgAA) 검사를 즉시 추가 시행할 것을 강력히 권장합니다.']] },
+    ess: { cls: 'warning', title: '📢 [Euthyroid Sick Syndrome] 분석 판정:', action: '👉 갑상선 외 질환(ESS) 부전 상태 의심으로 기저 질환 선행 치료 필요.', body: '증상이 없고 T4는 낮으나 TSH가 정상 범위에 머물러 있습니다. 이는 쿠싱, 만성 염증, 대사성 기저 질환 또는 약물 노출에 의해 갑상선 축이 억제되었을 가능성이 매우 지배적입니다.', bullets: [['권장 조치', '갑상선 호르몬제를 투여하지 마시고, 종합 스크리닝을 통해 원인이 되는 기저 질환을 먼저 감별 및 치료하십시오.']] },
+    earlyCompensated: { cls: 'warning', title: '📢 [초기/보상성 상태] 분석 판정:', action: '👉 추가 검사(Free T4, TgAA) 권장.', body: '임상 증상이 뚜렷하게 관찰되나 말초 Total T4 농도는 정상 범주이며, 뇌하수체 자극 호르몬(TSH) 유행 유도 신호만 상승해 있는 상태입니다. 초기 혹은 보상성(Compensatory) 갑상선기능저하증일 수 있습니다.', bullets: [['권장 조치', '초기 결정을 유보하고 Free T4 검사 및 갑상선 글로불린 자가항체(TgAA) 검사를 추가 진행하여 확진 단계를 밟을 것을 강력히 권장합니다.']] },
+    asymptomaticCompensated: { cls: 'warning', title: '📢 [무증상성 보상 상태] 분석 판정:', action: '👉 초기 또는 보상성 저하증 소견으로 투약 없이 1~3개월간 추적 모니터링.', body: '임상 증상이 동반되지 않은 상태에서 말초 T4 농도는 정상이지만 TSH 신호가 상승되어 있는 단계입니다.', bullets: [['권장 조치', '즉시 투약하지 않고 대사 흐름 및 임상 변화 관찰과 함께 1~3개월 후 재검사를 실시하여 호르몬 추이를 관찰하십시오.']] },
+    euthyroid: { cls: 'success', title: '📢 [정상 정상] 분석 판정:', action: '👉 갑상선 기능정상(Euthyroid) 확인. 타 질환(쿠싱 등) 감별 필요.', body: '호르몬 피드백 시스템이 모두 건강한 정상 범주 안에 안정적으로 위치하고 있습니다.', bullets: [['권장 조치', '현재 보이는 피부 질환이나 대사성 소견의 원인이 갑상선이 아닌 쿠싱증후군(HAC), 알레르기성 피부염, 면역 매개성 원인 등 다른 기저 원인에 기인한 것인지 광범위하게 감별 진단하십시오.']] },
+    goodControl: { cls: 'success', title: '📢 [치료 양호] 분석 판정:', action: '👉 임상 증상 개선 및 호르몬 균형 안정화로 현재 약물 투여량 유지 및 정기 모니터링.', body: '임상 증상의 뚜렷한 완화와 함께 피드백 지표(T4, TSH)가 모두 이상적인 모니터링 타겟 범위 내에 머무르고 있습니다.', bullets: [['권장 조치', '현재의 Levothyroxine 복용 용량을 변경 없이 그대로 유지하십시오.'], ['검사 주기', '임상적 이상 소견이 없다면 향후 3~6개월 주기로 정기 혈액 검사를 실시하십시오.']] },
+    overdose: { cls: 'warning', title: '📢 [용량 과다 위험] 분석 판정:', action: '👉 호르몬 목표치 상한 초과로 Levothyroxine 투여량 10~25% 감량 고려.', body: '임상 증상은 개선되었으나, 약물 유효 농도가 타겟 범위를 과도하게 상회하여 의원성 갑상선기능항진증(빈맥, 헐떡임, 다음다뇨) 유발 위험이 있습니다.', bullets: [['권장 조치', '환자의 생체 대사 상태에 맞추어 현재 처방 용량의 약 10~25% 감량을 고려하고, 약 4주 후 투약 후 검사로 재평가하십시오.']] },
+    stable: { cls: 'success', title: '📢 [수치 안정 유지] 분석 판정:', action: '👉 안정적 대사 수치 유지 상태로 현재 가이드 유지.', body: '환자의 컨디션 반전 및 수치 분포가 준수합니다. 현재 처방 가이드라인을 유지하며 관리하십시오.' },
+    underdose: { cls: 'danger', title: '📢 [용량 부족 소견] 분석 판정:', action: '👉 호르몬 반응성 부족 확인으로 Levothyroxine 투여량 10~25% 증량 고려.', body: '지속 투약 중임에도 불구하고 임상 징후 개선이 없고, 검사 결과 역시 호르몬 부족(Low T4) 및 자극호르몬 상승(High TSH)을 보입니다.', bullets: [['권장 조치', 'Levothyroxine 용량의 10~25% 단계적 증량이 필요합니다. 단, 증량 조치 전에 보호자가 공복 투약 수칙 및 급여 스케줄을 철저히 준수했는지 먼저 점검하십시오.']] },
+    toxicMisdiagnosis: { cls: 'danger', title: '📢 [독성 및 오진 의심] 분석 판정:', action: '👉 호르몬 과다 상태이나 증상 미개선으로 즉시 10~25% 감량 조치 및 타 질환 전면 감별 재실시.', body: '외관 증상은 개선되지 않았는데 체내 호르몬 수치만 과량 공급된 불일치 상태입니다. 약물 투여 과부하이거나 본 기저 증상의 본질이 갑상선 기능 문제가 아닐 확률이 지배적입니다.', bullets: [['권장 조치', '약물 용량을 즉시 10~25% 감량하거나 일시 중단하고, 탈모 및 대사 저하의 실질적 원인이 쿠싱증후군, 피부 사상균증 등인지 전면 재진단하십시오.']] },
+    discordant: { cls: 'warning', title: '📢 [불일치 반응] 분석 판정:', action: '👉 호르몬 정상 범위 도달 상태이나 증상 지속으로 동반 질환 평가 및 경과 관찰.', body: '호르몬 정량 수치는 투약 관리에 의해 이상적인 타겟 영역에 진입했으나, 실제 모질 개선이나 피부 재생 등 임상적 발현 속도가 지연되는 상황입니다.', bullets: [['권장 조치', '수치가 정상이므로 약물을 추가 증량하지 마십시오. 피부 조직이 재생되는 데는 보통 최소 2~3개월 이상의 긴 시간이 필요하므로 조금 더 유지하며 지켜보거나 동반 질환 유무를 점검하십시오.']] },
+  } as Record<ScenarioKey, Scenario>,
+};
+
+const en: typeof ko = {
+  seo: ['Canine Hypothyroidism Analyzer', 'Canine hypothyroidism diagnosis and levothyroxine monitoring tool — interpret total T4 and TSH with clinical signs, including euthyroid sick syndrome and dose adjustment.'],
+  title: 'Canine Hypothyroidism Diagnosis & Management Analyzer',
+  subtitle: 'Interpret total T4 and TSH for diagnosis and treatment monitoring',
+  tabDiag: 'Step 1 · Diagnosis', tabManage: 'Step 2 · Monitoring',
+  needValues: 'Please enter total T4 and TSH.',
+  noScreen: 'There is nothing to save yet.',
+  modeLabel: { diag: 'Initial diagnosis', manage: 'Treatment monitoring' },
+  fileMode: { diag: 'Diagnosis', manage: 'Monitoring' }, fileResult: 'Result', fileInput: 'Input', fileTool: 'Hypothyroidism',
+  patient: '🐾 Patient', name: 'Name', breed: 'Breed', sex: 'Sex', age: 'Age',
+  namePh: 'e.g. Max', breedPh: 'e.g. Retriever', agePh: 'e.g. 7 y', select: 'Select',
+  sexes: { '남': 'Male', '중성화 남': 'Male (neutered)', '여': 'Female', '중성화 여': 'Female (spayed)' },
+  inputDiag: '📋 Test results and clinical status (diagnosis)', inputManage: '📋 Hormone levels and treatment response (monitoring)',
+  sec1: '1. Hormone test results', t4Ref: '(ref: 1.0–4.0 μg/dL)', tshRef: '(ref: 0.05–0.5 ng/mL)', t4Ph: 'e.g. 0.6', tshPh: 'e.g. 0.35',
+  sec2Diag: '2. Compatible clinical signs (lethargy, symmetric alopecia, weight gain, etc.)', symYes: 'Compatible signs present', symNo: 'No compatible signs',
+  sec2Manage: '2. Clinical response to treatment', improved: 'Signs improved', notImproved: 'Signs not improved',
+  analyze: 'Analyze', saveImg: 'Save result report image',
+  resultTitle: '📊 Analysis result', patientLabel: '🐾 Patient',
+  summary: diag => `${diag ? 'Diagnosis' : 'Monitoring'} data summary:`, testResult: '• Results:',
+  symptomRow: '• Clinical signs:', improvedRow: '• Response:',
+  symValue: { '있음': 'Present', '없음': 'Absent', '개선됨': 'Improved', '개선안됨': 'Not improved' },
+  disclaimer: '※ Results are matched to the hormone interpretation rules provided. Final prescribing decisions rest entirely with the attending veterinarian.',
+  scenarios: {
+    confirmed: { cls: 'danger', title: '📢 [Confirmed] Interpretation:', action: '👉 Hypothyroidism confirmed — start levothyroxine.', body: 'Clinical signs are evident and the low T4 / high TSH criteria are met, confirming hypothyroidism.', bullets: [['Treatment', 'Start levothyroxine according to prescribing guidelines.'], ['Recheck', 'Plan a post-pill monitoring test 4–8 weeks after starting treatment.']] },
+    asymptomaticAbnormal: { cls: 'warning', title: '📢 [Abnormal without signs] Interpretation:', action: '👉 Hormones and clinical signs disagree — withhold treatment and consider retesting in 2–4 weeks.', body: 'Hormone results suggest hypothyroidism, but no clear compatible clinical signs are identified.', bullets: [['Recommendation', 'Rather than treating immediately, retest in 2–4 weeks or add a free T4 test.']] },
+    equivocal: { cls: 'warning', title: '📢 [Equivocal] Interpretation:', action: '👉 Further testing (free T4, TgAA) recommended.', body: 'T4 is low with compatible signs, but TSH is not elevated. About 20–30% of hypothyroid dogs have a normal TSH, and non-thyroidal illness (euthyroid sick syndrome) is also possible.', bullets: [['Recommendation', 'Strongly recommend free T4 and thyroglobulin autoantibody (TgAA) testing, together with screening for systemic illness.']] },
+    ess: { cls: 'warning', title: '📢 [Euthyroid sick syndrome] Interpretation:', action: '👉 Non-thyroidal illness suspected — investigate and treat the underlying disease first.', body: 'No signs, low T4 and normal TSH. Suppression of the thyroid axis by hyperadrenocorticism, chronic inflammation, metabolic disease or drugs is most likely.', bullets: [['Recommendation', 'Do not start thyroid hormone. Screen for and treat the underlying disease first.']] },
+    earlyCompensated: { cls: 'warning', title: '📢 [Early / compensated] Interpretation:', action: '👉 Further testing (free T4, TgAA) recommended.', body: 'Clear clinical signs with a normal total T4 but elevated TSH. This may be early or compensated hypothyroidism.', bullets: [['Recommendation', 'Defer the decision and strongly consider free T4 and thyroglobulin autoantibody (TgAA) testing to confirm.']] },
+    asymptomaticCompensated: { cls: 'warning', title: '📢 [Compensated, no signs] Interpretation:', action: '👉 Possible early/compensated hypothyroidism — monitor without treatment for 1–3 months.', body: 'No clinical signs, normal T4 and elevated TSH.', bullets: [['Recommendation', 'Do not treat yet; monitor clinically and retest in 1–3 months to follow the trend.']] },
+    euthyroid: { cls: 'success', title: '📢 [Normal] Interpretation:', action: '👉 Euthyroid — investigate other causes (e.g. hyperadrenocorticism).', body: 'The hypothalamic–pituitary–thyroid axis is within normal limits.', bullets: [['Recommendation', 'Investigate other causes of the skin or metabolic findings, such as hyperadrenocorticism, allergic dermatitis or immune-mediated disease.']] },
+    goodControl: { cls: 'success', title: '📢 [Well controlled] Interpretation:', action: '👉 Signs improved and hormones in target — continue current dose with regular monitoring.', body: 'Clinical signs have clearly improved and both T4 and TSH are within the monitoring target range.', bullets: [['Recommendation', 'Continue the current levothyroxine dose unchanged.'], ['Monitoring', 'If clinically stable, recheck bloodwork every 3–6 months.']] },
+    overdose: { cls: 'warning', title: '📢 [Possible overdose] Interpretation:', action: '👉 T4 above target — consider reducing levothyroxine by 10–25%.', body: 'Signs have improved, but T4 is well above the target range, with a risk of iatrogenic hyperthyroidism (tachycardia, panting, PU/PD).', bullets: [['Recommendation', 'Consider reducing the current dose by about 10–25% and re-evaluate with a post-pill test in about 4 weeks.']] },
+    stable: { cls: 'success', title: '📢 [Stable] Interpretation:', action: '👉 Values stable — continue the current plan.', body: 'The patient’s condition and values are satisfactory. Continue the current treatment plan.' },
+    underdose: { cls: 'danger', title: '📢 [Underdosed] Interpretation:', action: '👉 Inadequate response — consider increasing levothyroxine by 10–25%.', body: 'Despite ongoing treatment, signs have not improved and results show low T4 and/or high TSH.', bullets: [['Recommendation', 'Increase the levothyroxine dose stepwise by 10–25%. Before increasing, confirm that the owner is giving the medication consistently and as instructed.']] },
+    toxicMisdiagnosis: { cls: 'danger', title: '📢 [Overdose or misdiagnosis suspected] Interpretation:', action: '👉 T4 high without clinical improvement — reduce the dose by 10–25% now and re-evaluate the diagnosis.', body: 'Signs have not improved, yet hormone levels are excessive. Either the dose is too high or the underlying problem is probably not thyroid-related.', bullets: [['Recommendation', 'Reduce the dose by 10–25% or pause treatment, and fully re-investigate the cause of alopecia and lethargy (e.g. hyperadrenocorticism, dermatophytosis).']] },
+    discordant: { cls: 'warning', title: '📢 [Discordant response] Interpretation:', action: '👉 Hormones in target but signs persist — evaluate concurrent disease and continue monitoring.', body: 'Hormone values have reached the target range, but clinical improvement such as hair regrowth is lagging.', bullets: [['Recommendation', 'Do not increase the dose further. Skin and coat recovery usually takes at least 2–3 months — continue and monitor, and check for concurrent disease.']] },
+  },
+};
+
+export const HYPO_TEXT = { ko, en };

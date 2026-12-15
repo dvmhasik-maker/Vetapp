@@ -3,6 +3,10 @@ import { EchoResult } from './types';
 import PulmonaryHTNReference from './PulmonaryHTNReference';
 import AcvimMmvdGuideline from './AcvimMmvdGuideline';
 import CatResultView from './cat/result/CatResultView';
+import { useTr } from './ui';
+
+// 판정 라벨이 '정상'(영어 'Normal')으로 시작하면 정상 쪽
+const isNormalLabel = (s: string) => s.startsWith('정상') || s.startsWith('Normal');
 
 interface EchoResultViewProps {
   result: EchoResult;
@@ -10,6 +14,7 @@ interface EchoResultViewProps {
 }
 
 const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) => {
+  const tr = useTr();
   const fmt = (n: number | null | undefined) => {
     if (n === null || n === undefined) return '-';
     if (isNaN(n) || !isFinite(n) || n === 0) return '-';
@@ -36,10 +41,10 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
             <table className="result-table-echo">
               <thead>
                 <tr>
-                  <th>항목</th>
-                  <th>정상범위</th>
-                  <th>측정값</th>
-                  <th>해석</th>
+                  <th>{tr('항목')}</th>
+                  <th>{tr('정상범위')}</th>
+                  <th>{tr('측정값')}</th>
+                  <th>{tr('해석')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -61,7 +66,7 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
                     : it.range
                     ? `${fmtVal(it.range[0])} ~ ${fmtVal(it.range[1])}`
                     : it.normal !== null
-                    ? (it.lo.startsWith('정상') ? `< ${fmt(it.normal)}` : it.hi.startsWith('정상') ? `> ${fmt(it.normal)}` : fmt(it.normal))
+                    ? (isNormalLabel(it.lo) ? `< ${fmt(it.normal)}` : isNormalLabel(it.hi) ? `> ${fmt(it.normal)}` : fmt(it.normal))
                     : '-';
 
                   let color = '#64748b', txt = '-';
@@ -75,17 +80,17 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
                         const splits = it.splits ?? [];
                         let idx = splits.findIndex(s => n <= s);
                         if (idx === -1) idx = splits.length;
-                        txt = it.midLabels[idx] ?? '정상';
-                      } else txt = it.mid ?? '정상';
+                        txt = it.midLabels[idx] ?? tr('정상');
+                      } else txt = it.mid ?? tr('정상');
                     } else if (it.normal !== null) {
                       if (n < it.normal) txt = it.lo;
                       else if (n > it.normal) txt = it.hi;
-                      else txt = '정상';
+                      else txt = tr('정상');
                     }
 
                     // 2. 색상 결정: 숫자가 낮은지/높은지가 아니라 중증도로 결정 (초록=정상 → 호박/주황=경증~중등도 → 빨강=중증).
                     // '정상'으로 시작하는 라벨은 항상 초록 (예: '정상 이상', '정상 (배제 가능)'도 포함).
-                    if (txt.startsWith('정상')) {
+                    if (isNormalLabel(txt)) {
                       color = '#27ae60';
                     } else if (txt !== '-') {
                       if (it.range) {
@@ -125,25 +130,25 @@ const EchoResultView: React.FC<EchoResultViewProps> = ({ result, resultRef }) =>
   return (
     <div className="result-col-echo" ref={resultRef}>
       <div className="tool-card-container">
-        <div className="tool-card-title">📊 분석 결과 리포트</div>
+        <div className="tool-card-title">{tr('📊 분석 결과 리포트')}</div>
 
         {/* 환자 요약 */}
         <div className="patient-summary-echo">
-          <div className="summary-title">🐾 환자 정보 요약</div>
+          <div className="summary-title">{tr('🐾 환자 정보 요약')}</div>
           <div className="summary-grid">
-            <span>이름: <strong>{result.patientInfo.name || '-'}</strong></span>
-            <span>품종: {result.patientInfo.breed || '-'}</span>
-            <span>종: {result.species === 'dog' ? '강아지' : '고양이'}</span>
-            <span>성별: {result.patientInfo.sex || '-'}</span>
-            <span>나이: {result.patientInfo.age || '-'}</span>
-            <span className="date">진단일: {result.date}</span>
+            <span>{tr('이름')}: <strong>{result.patientInfo.name || '-'}</strong></span>
+            <span>{tr('품종')}: {result.patientInfo.breed || '-'}</span>
+            <span>{tr('종')}: {tr(result.species === 'dog' ? '강아지' : '고양이')}</span>
+            <span>{tr('성별')}: {result.patientInfo.sex ? tr(result.patientInfo.sex) : '-'}</span>
+            <span>{tr('나이')}: {result.patientInfo.age || '-'}</span>
+            <span className="date">{tr('진단일')}: {result.date}</span>
           </div>
         </div>
 
         {result.species === 'dog' ? renderDogResults() : result.cat && <CatResultView analysis={result.cat} />}
 
         <div className="ref-label-echo">
-          ※ 본 분석은 ACVIM 가이드라인을 기준으로 하며, 최종 진단은 수의사의 전문적 판단하에 결정되어야 합니다.
+          {tr('※ 본 분석은 ACVIM 가이드라인을 기준으로 하며, 최종 진단은 수의사의 전문적 판단하에 결정되어야 합니다.')}
         </div>
       </div>
 

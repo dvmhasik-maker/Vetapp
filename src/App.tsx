@@ -69,6 +69,17 @@ function App() {
         <Route path="/en/obesity-dosing" element={<ObesityDosing />} />
         <Route path="/en/privacy" element={<Privacy />} />
         <Route path="/en/terms" element={<Terms />} />
+        <Route path="/en/hypothyroidism" element={<Hypothyroidism />} />
+        <Route path="/en/parasites" element={<Parasites />} />
+        <Route path="/en/food-amount" element={<FoodAmount />} />
+        <Route path="/en/neurological" element={<Neurological />} />
+        <Route path="/en/echocardiography" element={<Echocardiography />} />
+        <Route path="/en/heart-size-xray" element={<HeartSizeXray />} />
+        <Route path="/en/poisoning" element={<Poisoning />} />
+        <Route path="/en/cushing" element={<Cushing />} />
+        <Route path="/en/atopy" element={<Atopy />} />
+        <Route path="/en/cat-obesity" element={<CatObesity />} />
+        <Route path="/en/pre-anesthetic" element={<PreAnesthetic />} />
 
         {/* Legal & Static Routes */}
         <Route path="/about" element={<About />} />

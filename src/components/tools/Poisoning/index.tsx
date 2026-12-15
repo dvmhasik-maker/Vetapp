@@ -1,6 +1,4 @@
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { usePoisoningLogic } from './usePoisoningLogic';
 import { toxinDatabase } from './data';
 import ToolArticleLink from '../../common/ToolArticleLink';
@@ -8,9 +6,35 @@ import ToolGuideSection from '../../common/ToolGuideSection';
 import AdSlot from '../../common/AdSlot';
 import { useSEO } from '../../common/useSEO';
 import PoisoningGuide from './PoisoningGuide';
+import PoisoningGuideEn from './PoisoningGuideEn';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { localizeToxin } from './data.en';
+
+const TEXT = {
+  ko: {
+    seo: ['중독', '섭취한 물질과 반려동물 체중에 따른 중독 위험성을 평가하고, 신속한 초기 대처 및 치료 가이드를 제공합니다.'],
+    title: '반려동물 중독 물질 분석기', subtitle: '주요 중독 물질별 진단 및 치료 프로토콜',
+    dog: '🐶 강아지', cat: '🐱 고양이', select: '🔍 중독 물질 선택 (가나다순)', date: '진단일:',
+    organ: '🧠 손상 부위', dose: '⚖️ 중독 용량 (Tox Dose)', symptoms: '🤮 주요 임상 증상', tests: '🧪 권장 진단 검사',
+    treatment: '🏥 추천 치료 프로토콜', prognosis: '🔮 임상 예후 (Prognosis)', duration: '⏱️ 중독 반응 및 지속 기간',
+    disclaimer: '{t.disclaimer}',
+  },
+  en: {
+    seo: ['Pet Toxicology Reference', 'Veterinary toxicology reference for dogs and cats — toxic doses, clinical signs, diagnostics, treatment protocols and prognosis for chocolate, grapes, xylitol, lilies, NSAIDs and more.'],
+    title: 'Pet Toxicology Reference', subtitle: 'Diagnosis and treatment protocols for common toxins',
+    dog: '🐶 Dog', cat: '🐱 Cat', select: '🔍 Select a toxin (A–Z)', date: 'Date:',
+    organ: '🧠 Target organs', dose: '⚖️ Toxic dose', symptoms: '🤮 Clinical signs', tests: '🧪 Recommended diagnostics',
+    treatment: '🏥 Treatment protocol', prognosis: '🔮 Prognosis', duration: '⏱️ Onset and duration',
+    disclaimer: '※ For reference only. Final treatment decisions rest with the attending veterinarian.',
+  },
+};
 
 const Poisoning: React.FC = () => {
-  useSEO('중독', '섭취한 물질과 반려동물 체중에 따른 중독 위험성을 평가하고, 신속한 초기 대처 및 치료 가이드를 제공합니다.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     species,
     setSpecies,
@@ -21,28 +45,25 @@ const Poisoning: React.FC = () => {
   } = usePoisoningLogic();
 
   // 가나다 순 정렬
-  const sortedToxins = [...toxinDatabase].sort((a, b) => a.ko.localeCompare(b.ko, 'ko'));
+  const sortedToxins = [...toxinDatabase].sort((a, b) => (en ? a.en.localeCompare(b.en, 'en') : a.ko.localeCompare(b.ko, 'ko')));
+  const tx = result ? localizeToxin(result.toxin, lang) : null;
 
   return (
     <div className={`tool-page poison-theme-${species}`}>
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <header className="page-header-tool-white">
         <div className="icon">🧪</div>
         <div>
-          <h1>반려동물 중독 물질 분석기</h1>
-          <p>주요 중독 물질별 진단 및 치료 프로토콜</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </header>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/poisoning"
         description="구토 유발 금기 상황과 주요 독성 물질(초콜릿·포도·자일리톨 등)별 위험성·응급 처치를 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -52,19 +73,19 @@ const Poisoning: React.FC = () => {
             className={`tab-btn-tool ${species === 'dog' ? 'active' : ''}`}
             onClick={() => setSpecies('dog')}
           >
-            🐶 강아지
+            {t.dog}
           </button>
           <button 
             className={`tab-btn-tool ${species === 'cat' ? 'active' : ''}`}
             onClick={() => setSpecies('cat')}
           >
-            🐱 고양이
+            {t.cat}
           </button>
         </div>
 
         {/* 물질 선택 그리드 */}
         <div className="tool-card-container">
-          <div className="tool-card-title">🔍 중독 물질 선택 (가나다순)</div>
+          <div className="tool-card-title">{t.select}</div>
           <div className="toxin-grid">
             {sortedToxins.map((toxin) => (
               <button
@@ -72,66 +93,66 @@ const Poisoning: React.FC = () => {
                 className={`toxin-item-btn ${selectedToxin?.id === toxin.id ? 'active' : ''}`}
                 onClick={() => selectToxin(toxin.id)}
               >
-                <span className="ko-name">{toxin.emoji} {toxin.ko}</span>
-                <span className="en-name">{toxin.en}</span>
+                <span className="ko-name">{toxin.emoji} {en ? toxin.en : toxin.ko}</span>
+                {!en && <span className="en-name">{toxin.en}</span>}
               </button>
             ))}
           </div>
         </div>
 
         {/* 결과 영역 */}
-        {result && (
+        {result && tx && (
           <div className="poison-result-section" ref={resultRef}>
             <div className="tool-card-container result-card">
               <div className="result-header-poison">
                 <div className="header-main-info">
-                  <span className="result-emoji">{result.toxin.emoji}</span>
+                  <span className="result-emoji">{tx.emoji}</span>
                   <div>
-                    <h2>{result.toxin.ko} <span className="en-sub">{result.toxin.en}</span></h2>
+                    <h2>{en ? tx.en : <>{tx.ko} <span className="en-sub">{tx.en}</span></>}</h2>
                     <span className={`species-badge-${result.species}`}>
-                      {result.species === 'dog' ? '🐶 강아지' : '🐱 고양이'}
+                      {result.species === 'dog' ? t.dog : t.cat}
                     </span>
                   </div>
                 </div>
-                <div className="result-date-poison">진단일: {result.date}</div>
+                <div className="result-date-poison">{t.date} {result.date}</div>
               </div>
 
               <div className="poison-info-grid">
                 <div className="info-box-poison">
-                  <div className="info-title organ">🧠 손상 부위</div>
-                  <div className="info-content">{result.toxin.organ}</div>
+                  <div className="info-title organ">{t.organ}</div>
+                  <div className="info-content">{tx.organ}</div>
                 </div>
                 <div className="info-box-poison">
-                  <div className="info-title dose">⚖️ 중독 용량 (Tox Dose)</div>
-                  <div className="info-content">{result.toxin.dose}</div>
+                  <div className="info-title dose">{t.dose}</div>
+                  <div className="info-content">{tx.dose}</div>
                 </div>
                 <div className="info-box-poison">
-                  <div className="info-title symptoms">🤮 주요 임상 증상</div>
-                  <div className="info-content">{result.toxin.symptoms}</div>
+                  <div className="info-title symptoms">{t.symptoms}</div>
+                  <div className="info-content">{tx.symptoms}</div>
                 </div>
                 <div className="info-box-poison">
-                  <div className="info-title tests">🧪 권장 진단 검사</div>
-                  <div className="info-content">{result.toxin.tests}</div>
+                  <div className="info-title tests">{t.tests}</div>
+                  <div className="info-content">{tx.tests}</div>
                 </div>
                 <div className="info-box-poison full-width">
-                  <div className="info-title treatment">🏥 추천 치료 프로토콜</div>
-                  <div className="info-content treatment-text">{result.toxin.treatment}</div>
+                  <div className="info-title treatment">{t.treatment}</div>
+                  <div className="info-content treatment-text">{tx.treatment}</div>
                 </div>
               </div>
 
               <div className="prognosis-duration-grid">
                 <div className="extra-info-box prognosis">
-                  <span className="extra-label">🔮 임상 예후 (Prognosis)</span>
-                  <span className="extra-content">{result.toxin.prognosis}</span>
+                  <span className="extra-label">{t.prognosis}</span>
+                  <span className="extra-content">{tx.prognosis}</span>
                 </div>
                 <div className="extra-info-box duration">
-                  <span className="extra-label">⏱️ 중독 반응 및 지속 기간</span>
-                  <span className="extra-content">{result.toxin.duration}</span>
+                  <span className="extra-label">{t.duration}</span>
+                  <span className="extra-content">{tx.duration}</span>
                 </div>
               </div>
 
               <div className="ref-label-poison">
-                ※ 본 정보는 참고용이며, 최종 처방과 치료는 수의사의 임상적 판단하에 결정되어야 합니다.
+                {t.disclaimer}
               </div>
             </div>
           </div>
@@ -140,7 +161,7 @@ const Poisoning: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <PoisoningGuide />
+          {en ? <PoisoningGuideEn /> : <PoisoningGuide />}
         </ToolGuideSection>
       </div>
 

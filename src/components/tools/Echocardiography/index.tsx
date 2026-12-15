@@ -1,6 +1,7 @@
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import EchoGuideEn from './EchoGuideEn';
 import { useEchoLogic } from './useEchoLogic';
 import EchoForm from './EchoForm';
 import EchoResultView from './EchoResultView';
@@ -11,7 +12,13 @@ import { useSEO } from '../../common/useSEO';
 import EchoGuide from './EchoGuide';
 
 const Echocardiography: React.FC = () => {
-  useSEO('심초음파', '강아지와 고양이 심장초음파 데이터를 입력하여 좌심방/대동맥 비율(LA/Ao) 및 주요 심장 지표를 분석합니다.');
+  const en = useLang() === 'en';
+  useSEO(
+    en ? 'Echocardiography Calculator' : '심초음파',
+    en
+      ? 'Veterinary echocardiography calculator for dogs and cats — LA/Ao, LVIDDN, FS, EPSS, diastolic and PH indices with ACVIM MMVD staging, and ACVIM 2020 feline cardiomyopathy phenotype and stage.'
+      : '강아지와 고양이 심장초음파 데이터를 입력하여 좌심방/대동맥 비율(LA/Ao) 및 주요 심장 지표를 분석합니다.',
+  );
   const {
     species,
     setSpecies,
@@ -29,24 +36,20 @@ const Echocardiography: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">❤️</div>
         <div>
-          <h1>반려동물 심초음파 분석기</h1>
-          <p>심장 초음파 지표 계산 및 해석</p>
+          <h1>{en ? 'Echocardiography Analyzer for Dogs & Cats' : '반려동물 심초음파 분석기'}</h1>
+          <p>{en ? 'Calculate and interpret echocardiographic indices' : '심장 초음파 지표 계산 및 해석'}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/echocardiography"
         description="LA/Ao·LVIDd·FS·EPSS 정상 범위와 ACVIM MMVD·HCM 병기 결정 기준을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -74,7 +77,7 @@ const Echocardiography: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <EchoGuide />
+          {en ? <EchoGuideEn /> : <EchoGuide />}
         </ToolGuideSection>
       </div>
 

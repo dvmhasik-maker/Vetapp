@@ -1,8 +1,11 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import { Species, PatientInfo, DogInput, CatInput, EchoResult, EchoResultItem } from './types';
 import { calculateCat } from './cat/calculateCat';
 import { saveImageFile, buildSaveFilename } from '../../common/saveImageFile';
+import { useLang } from '../../../i18n/lang';
+import { dogItemsToEnglish } from './dogEn';
+import { catToEnglish } from './cat/en';
 
 const initialPatientInfo: PatientInfo = {
   name: '',
@@ -31,6 +34,9 @@ const initialCatInput: CatInput = {
 };
 
 export const useEchoLogic = () => {
+  const lang = useLang();
+  const en = lang === 'en';
+  const locale = en ? 'en-US' : 'ko-KR';
   const [species, setSpecies] = useState<Species>('dog');
   const [patientInfo, setPatientInfo] = useState<PatientInfo>(initialPatientInfo);
   const [dogInput, setDogInput] = useState<DogInput>(initialDogInput);
@@ -39,6 +45,9 @@ export const useEchoLogic = () => {
   
   const resultRef = useRef<HTMLDivElement>(null);
   const captureRef = useRef<HTMLDivElement>(null);
+
+  // 결과 문구는 분석 시점 언어로 만들어지므로 언어가 바뀌면 지운다
+  useEffect(() => { setResult(null); }, [lang]);
 
   const v = (val: string) => {
     const n = parseFloat(val);
@@ -124,8 +133,8 @@ export const useEchoLogic = () => {
     setResult({
       species: 'dog',
       patientInfo,
-      items,
-      date: new Date().toLocaleDateString('ko-KR')
+      items: en ? dogItemsToEnglish(items) : items,
+      date: new Date().toLocaleDateString(locale)
     });
   };
 
@@ -134,8 +143,8 @@ export const useEchoLogic = () => {
       species: 'cat',
       patientInfo,
       items: [],
-      cat: calculateCat(catInput),
-      date: new Date().toLocaleDateString('ko-KR')
+      cat: en ? catToEnglish(calculateCat(catInput)) : calculateCat(catInput),
+      date: new Date().toLocaleDateString(locale)
     });
   };
 
@@ -153,7 +162,7 @@ export const useEchoLogic = () => {
 
     html2canvas(resultRef.current, { background: '#ffffff', scale: 2, useCORS: true, logging: false } as any)
       .then((canvas) => {
-        saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename('심초음파분석', patientInfo.name));
+        saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(en ? 'Echocardiography' : '심초음파분석', patientInfo.name));
       });
   };
 

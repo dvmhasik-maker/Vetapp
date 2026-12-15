@@ -1,6 +1,9 @@
 import React from 'react';
-import { ChevronLeft, Dog, Cat, Calculator, Camera, Info } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Dog, Cat, Calculator, Camera, Info } from 'lucide-react';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { FOOD_TEXT } from './i18n';
+import FoodGuideEn from './FoodGuideEn';
 import { useFoodAmountLogic } from './useFoodAmountLogic';
 import { statusConfig } from './data';
 import ProductSearchSelect from './ProductSearchSelect';
@@ -11,7 +14,10 @@ import { useSEO } from '../../common/useSEO';
 import FoodGuide from './FoodGuide';
 
 const FoodAmount: React.FC = () => {
-  useSEO('사료량', '환자의 RER과 DER을 산출하고, 사료의 칼로리 함량을 기반으로 최적의 하루 급여량을 정확하게 계산합니다.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = FOOD_TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     species,
     setSpecies,
@@ -37,24 +43,20 @@ const FoodAmount: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🥣</div>
         <div>
-          <h1>사료량 계산기</h1>
-          <p>임상 영양학 기반 정밀 급여 시뮬레이터</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/food-amount"
         description="RER·DER 공식, 생애 단계별 에너지 계수, BCS 기반 급여량 조정 원칙을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -62,47 +64,47 @@ const FoodAmount: React.FC = () => {
           {/* Input Column */}
           <div className="input-col">
             <div className="tool-card-container">
-              <div className="tool-card-title">1. 반려동물 프로필</div>
+              <div className="tool-card-title">{t.profile}</div>
 
               <div className="species-tabs-food">
                 <button 
                   className={`species-tab ${species === 'dog' ? 'active' : ''}`}
                   onClick={() => setSpecies('dog')}
                 >
-                  <Dog size={20} /> <span>강아지</span>
+                  <Dog size={20} /> <span>{t.dog}</span>
                 </button>
                 <button 
                   className={`species-tab ${species === 'cat' ? 'active' : ''}`}
                   onClick={() => setSpecies('cat')}
                 >
-                  <Cat size={20} /> <span>고양이</span>
+                  <Cat size={20} /> <span>{t.cat}</span>
                 </button>
               </div>
 
               <div className="input-group-food">
-                <label className="input-label-food">이름</label>
+                <label className="input-label-food">{t.name}</label>
                 <input 
                   type="text" 
                   value={petName} 
                   onChange={(e) => setPetName(e.target.value)}
-                  placeholder="예: 보리, 나비" 
+                  placeholder={t.namePh} 
                   className="input-field-food"
                 />
               </div>
 
               <div className="patient-grid-food">
                 <div className="input-group-food no-margin">
-                  <label className="input-label-food">나이</label>
+                  <label className="input-label-food">{t.age}</label>
                   <input 
                     type="text" 
                     value={petAge} 
                     onChange={(e) => setPetAge(e.target.value)}
-                    placeholder="예: 2세" 
+                    placeholder={t.agePh} 
                     className="input-field-food"
                   />
                 </div>
                 <div className="input-group-food no-margin">
-                  <label className="input-label-food">체중 (kg)</label>
+                  <label className="input-label-food">{t.weight}</label>
                   <input 
                     type="number" 
                     value={petWeight} 
@@ -115,48 +117,44 @@ const FoodAmount: React.FC = () => {
             </div>
 
             <div className="tool-card-container">
-              <div className="tool-card-title">2. 임상 상태 및 사료 정보</div>
+              <div className="tool-card-title">{t.clinical}</div>
 
               <div className="input-group-food">
-                <label className="input-label-food">임상 상태 (Status Factor)</label>
+                <label className="input-label-food">{t.status}</label>
                 <select 
                   className="select-field-food"
                   value={petStatus}
                   onChange={(e) => setPetStatus(parseInt(e.target.value, 10))}
                 >
                   {statusConfig[species].map((s, idx) => (
-                    <option key={idx} value={idx}>{s.text} ({s.val})</option>
+                    <option key={idx} value={idx}>{t.statuses[species][idx] ?? s.text} ({s.val})</option>
                   ))}
                 </select>
               </div>
 
               <div className="input-group-food">
-                <label className="input-label-food">사료 제조사</label>
+                <label className="input-label-food">{t.brand}</label>
                 <select 
                   className="select-field-food"
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
                 >
-                  <option value="natural_balance">내추럴발란스 (Natural Balance)</option>
-                  <option value="healmedix">닥터 힐메딕스 (Dr. Healmedix)</option>
-                  <option value="royal_canin">로얄캐닌 (Royal Canin)</option>
-                  <option value="velixer">벨릭서 (Velixer)</option>
-                  <option value="hills">힐스 (Hill's)</option>
+                  {t.brandIds.map(id => <option key={id} value={id}>{t.brands[id]}</option>)}
                 </select>
               </div>
 
               <div className="input-group-food">
-                <label className="input-label-food">사료 제품명</label>
+                <label className="input-label-food">{t.product}</label>
                 <ProductSearchSelect
                   products={visibleProducts}
                   value={selectedProduct}
                   onChange={setSelectedProduct}
-                  placeholder="제품명을 검색하세요 (한글/영문)"
+                  placeholder={t.productPh}
                 />
               </div>
 
               <button onClick={calculateNutrition} className="btn-calculate-food">
-                <Calculator size={20} /> 급여 가이드라인 생성하기
+                <Calculator size={20} /> {t.calc}
               </button>
             </div>
           </div>
@@ -166,8 +164,8 @@ const FoodAmount: React.FC = () => {
             {!result ? (
               <div className="result-placeholder-food">
                 <div className="placeholder-icon">📋</div>
-                <h3>급여 설계 준비 완료</h3>
-                <p>환자 정보를 입력하고 버튼을 누르면<br/>정밀 급여량이 산출됩니다.</p>
+                <h3>{t.readyTitle}</h3>
+                <p>{t.readyDesc[0]}<br/>{t.readyDesc[1]}</p>
               </div>
             ) : (
               <div className="result-content-food">
@@ -177,24 +175,24 @@ const FoodAmount: React.FC = () => {
                   <div className="result-header-food">
                     <div className="header-left">
                       <span className="prescription-badge">Dietary Guideline</span>
-                      <h2><span className="pet-name-highlight">{result.name}</span> 맞춤 급여 솔루션</h2>
+                      <h2><span className="pet-name-highlight">{result.name}</span> {t.solution}</h2>
                     </div>
                     <span className="result-date">{result.date}</span>
                   </div>
 
                   <div className="metrics-grid-food">
                     <div className="metric-box-food">
-                      <span className="box-label">일일 필요 열량<br/>(DER)</span>
+                      <span className="box-label">{t.der[0]}<br/>{t.der[1]}</span>
                       <span className="box-value">{result.der}</span>
                       <span className="box-unit">kcal</span>
                     </div>
                     <div className="metric-box-food">
-                      <span className="box-label">사료 에너지<br/>밀도</span>
+                      <span className="box-label">{t.density[0]}<br/>{t.density[1]}</span>
                       <span className="box-value">{result.kcalPerG}</span>
                       <span className="box-unit">kcal/g</span>
                     </div>
                     <div className="metric-box-food highlight">
-                      <span className="box-label highlight">일일 권장<br/>급여량</span>
+                      <span className="box-label highlight">{t.daily[0]}<br/>{t.daily[1]}</span>
                       <span className="box-value highlight">{result.foodG}</span>
                       <span className="box-unit highlight">g / day</span>
                     </div>
@@ -202,19 +200,19 @@ const FoodAmount: React.FC = () => {
 
                   <div className="details-list-food">
                     <div className="detail-item-food">
-                      <span className="detail-label">프로필 요약</span>
+                      <span className="detail-label">{t.profileSum}</span>
                       <span className="detail-value">{result.profile}</span>
                     </div>
                     <div className="detail-item-food">
-                      <span className="detail-label">적용 계수</span>
+                      <span className="detail-label">{t.factor}</span>
                       <span className="detail-value">{result.status}</span>
                     </div>
                     <div className="detail-item-food">
-                      <span className="detail-label">RER (기초대사량)</span>
+                      <span className="detail-label">{t.rer}</span>
                       <span className="detail-value">{result.rer} kcal</span>
                     </div>
                     <div className="detail-item-food">
-                      <span className="detail-label">선택 제품</span>
+                      <span className="detail-label">{t.selected}</span>
                       <span className="detail-value">{result.foodInfo}</span>
                     </div>
                     <div className="detail-item-food highlight-row">
@@ -228,12 +226,12 @@ const FoodAmount: React.FC = () => {
 
                   <div className="nutrition-warning-food">
                     <Info size={16} style={{ flexShrink: 0 }} />
-                    <p>본 결과는 참고 수치입니다. 반려동물의 실제 체중 변화에 따라 급여량을 조절해 주세요.</p>
+                    <p>{t.warning}</p>
                   </div>
                 </div>
 
                 <button onClick={exportToImage} className="btn-save-food">
-                  <Camera size={18} /> 설계표 이미지로 저장
+                  <Camera size={18} /> {t.save}
                 </button>
               </div>
             )}
@@ -243,7 +241,7 @@ const FoodAmount: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <FoodGuide />
+          {en ? <FoodGuideEn /> : <FoodGuide />}
         </ToolGuideSection>
       </div>
 

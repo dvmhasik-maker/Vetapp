@@ -8,7 +8,10 @@ export type Lang = 'ko' | 'en';
 export const SITE_URL = 'https://vetapp-b1i.pages.dev';
 
 /** 영어 버전이 있는 한국어 경로 — 언어 전환 링크·hreflang·사이트맵의 기준 */
-export const EN_PATHS = ['/', '/fluid-therapy', '/cri', '/obesity-dosing', '/privacy', '/terms'] as const;
+export const EN_PATHS = [
+  '/', '/fluid-therapy', '/cri', '/obesity-dosing', '/privacy', '/terms',
+  '/hypothyroidism', '/parasites', '/food-amount', '/neurological', '/echocardiography', '/heart-size-xray', '/poisoning', '/cushing', '/atopy', '/cat-obesity', '/pre-anesthetic',
+] as const;
 
 export const langFromPath = (pathname: string): Lang => (pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ko');
 

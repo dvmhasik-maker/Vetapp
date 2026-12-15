@@ -2,6 +2,9 @@ import React from 'react';
 import { ClipboardList, Camera } from 'lucide-react';
 import { PatientData } from './types';
 import { symptomData } from './data';
+import { useLang } from '../../../i18n/lang';
+import { NEURO_TEXT } from './i18n';
+import { symptomText } from './data.en';
 
 interface NeuroFormProps {
   patient: PatientData;
@@ -23,135 +26,134 @@ const NeuroForm: React.FC<NeuroFormProps> = ({
   saveImg,
   result
 }) => {
+  const lang = useLang();
+  const t = NEURO_TEXT[lang];
   return (
     <div className="input-col">
       {/* Patient Info */}
       <div className="tool-card-container">
-        <div className="tool-card-title">🐾 환자 정보</div>
+        <div className="tool-card-title">{t.patient}</div>
         <div className="patient-grid">
-          <div className="pf"><label>이름</label><input type="text" id="pt_name" value={patient.name} onChange={(e) => setPatient({...patient, name: e.target.value})} placeholder="예: 대박이" /></div>
-          <div className="pf"><label>품종</label><input type="text" id="pt_breed" value={patient.breed} onChange={(e) => setPatient({...patient, breed: e.target.value})} placeholder="예: 리트리버" /></div>
+          <div className="pf"><label>{t.name}</label><input type="text" id="pt_name" value={patient.name} onChange={(e) => setPatient({...patient, name: e.target.value})} placeholder={t.namePh} /></div>
+          <div className="pf"><label>{t.breed}</label><input type="text" id="pt_breed" value={patient.breed} onChange={(e) => setPatient({...patient, breed: e.target.value})} placeholder={t.breedPh} /></div>
           <div className="pf">
-            <label>성별</label>
+            <label>{t.sex}</label>
             <select id="pt_sex" value={patient.sex} onChange={(e) => setPatient({...patient, sex: e.target.value})}>
-              <option value="">선택</option>
-              <option value="남">남</option>
-              <option value="중성화 남">중성화 남</option>
-              <option value="여">여</option>
-              <option value="중성화 여">중성화 여</option>
+              <option value="">{t.select}</option>
+              {Object.entries(t.sexes).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
             </select>
           </div>
-          <div className="pf"><label>나이</label><input type="text" id="pt_age" value={patient.age} onChange={(e) => setPatient({...patient, age: e.target.value})} placeholder="예: 7세" /></div>
+          <div className="pf"><label>{t.age}</label><input type="text" id="pt_age" value={patient.age} onChange={(e) => setPatient({...patient, age: e.target.value})} placeholder={t.agePh} /></div>
         </div>
       </div>
 
       {/* Symptoms Checklist */}
       <div className="tool-card-container">
-        <div className="tool-card-title">📋 관찰되는 신경학적 증상 선택</div>
+        <div className="tool-card-title">{t.checklist}</div>
 
-        <div className="cat-title">1. 의식 상태 (Consciousness)</div>
+        <div className="cat-title">{t.cats[0]}</div>
         <div className="single-grid">
           {symptomData.consciousness.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
-        <div className="cat-title">2. 눈 (Eye)</div>
+        <div className="cat-title">{t.cats[1]}</div>
         <div className="pair-grid">
           {symptomData.eyeMenace.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="pair-grid" style={{ marginTop: '10px' }}>
           {symptomData.eyePLR.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="single-grid" style={{ marginTop: '10px' }}>
           {symptomData.eyeNystagmusCentral.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="pair-grid" style={{ marginTop: '10px' }}>
           {symptomData.eyeNystagmusLateral.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
-        <div className="cat-title">3. 자세 (Posture)</div>
+        <div className="cat-title">{t.cats[2]}</div>
         <div className="pair-grid">
           {symptomData.postureDirectional.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="single-grid" style={{ marginTop: '10px' }}>
           {symptomData.postureSymmetric.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
-        <div className="cat-title">4. 걸음걸이 (Gait)</div>
+        <div className="cat-title">{t.cats[3]}</div>
         <div className="pair-grid">
           {symptomData.gaitDirectional.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="single-grid" style={{ marginTop: '10px' }}>
           {symptomData.gaitSymmetric.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
-        <div className="cat-title">5. 자세반응 (Postural Reactions)</div>
+        <div className="cat-title">{t.cats[4]}</div>
         <div className="pair-grid">
           {symptomData.posturalReactionDirectional.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
         <div className="single-grid" style={{ marginTop: '10px' }}>
           {symptomData.posturalReactionGeneral.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
-        <div className="cat-title">6. 기타 신경증상 (Miscellaneous)</div>
+        <div className="cat-title">{t.cats[5]}</div>
         <div className="single-grid">
           {symptomData.misc.map(s => (
             <label key={s.id} className={`chk-label ${selectedSymptomIds.includes(s.id) ? 'checked' : ''}`}>
-              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{s.text}</span>
+              <input type="checkbox" checked={selectedSymptomIds.includes(s.id)} onChange={() => toggleSymptom(s.id)} /> <span>{symptomText(s.id, s.text, lang)}</span>
             </label>
           ))}
         </div>
 
         <div className="action-area-common">
           <button className="btn-primary-action" onClick={localizeLesion}>
-            <ClipboardList size={22} /> 병변 위치 분석하기
+            <ClipboardList size={22} /> {t.analyze}
           </button>
           {result && saveImg && (
             <button className="btn-secondary-action" onClick={saveImg}>
-              <Camera size={20} /> 분석 결과 리포트 이미지 저장
+              <Camera size={20} /> {t.saveImg}
             </button>
           )}
         </div>

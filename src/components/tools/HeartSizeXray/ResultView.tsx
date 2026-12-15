@@ -1,30 +1,34 @@
 import React from 'react';
 import { HeartSizeResult } from './types';
 import { interpretVHS, interpretVLAS } from './calc';
+import { useLang } from '../../../i18n/lang';
+import { HSX_TEXT } from './i18n';
 
 interface ResultViewProps {
   result: HeartSizeResult;
 }
 
 const ResultView: React.FC<ResultViewProps> = ({ result }) => {
-  const vhsVerdict = interpretVHS(result.species, result.vhs);
-  const vlasVerdict = result.vlas !== null ? interpretVLAS(result.species, result.vlas) : null;
+  const lang = useLang();
+  const t = HSX_TEXT[lang];
+  const vhsVerdict = interpretVHS(result.species, result.vhs, lang);
+  const vlasVerdict = result.vlas !== null ? interpretVLAS(result.species, result.vlas, lang) : null;
 
   return (
     <div className="tool-card-container hsx-result">
-      <div className="tool-card-title">📊 심장 크기 측정 결과</div>
+      <div className="tool-card-title">{t.resultTitle}</div>
 
       <div className="hsx-patient-summary">
-        <span>종: <strong>{result.species === 'dog' ? '강아지' : '고양이'}</strong></span>
-        <span className="date">측정일: {result.date}</span>
+        <span>{t.species} <strong>{t.speciesName[result.species]}</strong></span>
+        <span className="date">{t.date} {result.date}</span>
       </div>
 
       <table className="result-table-echo hsx-table">
         <thead>
           <tr>
-            <th>항목</th>
-            <th>측정값 (척추 단위)</th>
-            <th>해석</th>
+            <th>{t.colItem}</th>
+            <th>{t.colValue}</th>
+            <th>{t.colInterp}</th>
           </tr>
         </thead>
         <tbody>
@@ -44,13 +48,11 @@ const ResultView: React.FC<ResultViewProps> = ({ result }) => {
       </table>
 
       <div className="hsx-detail">
-        장축(L) 환산: {result.lVertebrae.toFixed(1)}개 척추 · 단축(S) 환산: {result.sVertebrae.toFixed(1)}개 척추 ·
-        척추 기준점 {result.vertebraCount}개 사용
+        {t.detail(result.lVertebrae.toFixed(1), result.sVertebrae.toFixed(1), result.vertebraCount)}
       </div>
 
       <div className="ref-label-echo">
-        ※ 본 측정값은 참고용 스크리닝 도구이며, 견종별 정상범위 편차가 존재할 수 있습니다.
-        최종 진단은 수의사의 전문적 판단하에 결정되어야 합니다.
+        {t.disclaimer}
       </div>
 
       <style>{`

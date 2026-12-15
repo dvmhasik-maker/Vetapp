@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import AtopyGuideEn from './components/AtopyGuideEn';
 import { useAtopyLogic } from './useAtopyLogic';
 import AtopyForm from './components/AtopyForm';
 import AtopyResultView from './components/AtopyResultView';
@@ -11,9 +12,12 @@ import { useSEO } from '../../common/useSEO';
 import AtopyGuide from './components/AtopyGuide';
 
 const Atopy: React.FC = () => {
+  const en = useLang() === 'en';
   useSEO(
-    '아토피',
-    '수의사를 위한 견종별 개 아토피성 피부염(CAD) 호발부위 분석기. 임상 진단 시 감별 진단 및 보호자 교육용 자료.'
+    en ? 'Canine Atopic Dermatitis Predilection Sites by Breed' : '아토피',
+    en
+      ? 'Breed-specific lesion distribution of canine atopic dermatitis (cAD) — predilection sites, clinical features and management tips for Maltese, Shih Tzu, Poodle, French Bulldog, Dachshund and more.'
+      : '수의사를 위한 견종별 개 아토피성 피부염(CAD) 호발부위 분석기. 임상 진단 시 감별 진단 및 보호자 교육용 자료.'
   );
 
   const {
@@ -32,24 +36,20 @@ const Atopy: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🐾</div>
         <div>
-          <h1>견종별 아토피 호발부위 분석기</h1>
+          <h1>{en ? 'Atopic Dermatitis Sites by Breed' : '견종별 아토피 호발부위 분석기'}</h1>
           <p>Breed-Specific Canine Atopic Dermatitis (CAD) Predilection Sites</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/atopy"
         description="Favrot 기준, 제외 진단 프로토콜, 아포퀠·사이토포인트·면역요법 선택 전략을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content">
 
@@ -69,7 +69,7 @@ const Atopy: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <AtopyGuide />
+          {en ? <AtopyGuideEn /> : <AtopyGuide />}
         </ToolGuideSection>
       </div>
 

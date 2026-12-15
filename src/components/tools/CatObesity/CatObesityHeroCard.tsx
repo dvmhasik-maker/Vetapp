@@ -1,18 +1,21 @@
 import React from 'react';
 import { Cat as CatIcon } from 'lucide-react';
 import { CatObesityResult } from './types';
+import { useText } from '../../../i18n/lang';
+import { CAT_OBESITY_TEXT } from './i18n';
 
 interface CatObesityHeroCardProps {
   result: CatObesityResult | null;
 }
 
 const CatObesityHeroCard: React.FC<CatObesityHeroCardProps> = ({ result }) => {
+  const t = useText(CAT_OBESITY_TEXT);
   return (
     <div className="cat-hero-slot">
       {result ? (
         <div className={`cat-hero-card theme-${result.category}`}>
           <div className="hero-icon-bg"><CatIcon size={100} /></div>
-          <p className="hero-label">FBMI (체지방률)</p>
+          <p className="hero-label">{t.heroLabel}</p>
           <div className="hero-main-value">
             <span className="value">{result.fbmi.toFixed(1)}</span>
             <span className="unit">%</span>
@@ -24,7 +27,7 @@ const CatObesityHeroCard: React.FC<CatObesityHeroCardProps> = ({ result }) => {
       ) : (
         <div className="cat-hero-empty">
           <div className="empty-icon">🐾</div>
-          <p>몸통 둘레와 뒷다리 길이를 입력하면<br />결과가 이곳에 바로 표시됩니다.</p>
+          <p>{t.heroEmpty[0]}<br />{t.heroEmpty[1]}</p>
         </div>
       )}
 

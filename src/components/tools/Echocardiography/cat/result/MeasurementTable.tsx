@@ -1,6 +1,7 @@
 import React from 'react';
 import type { MeasurementRow } from '../types';
 import SourceTag from './SourceTag';
+import { useTr } from '../../ui';
 
 const fmt = (n: number) => {
   if (!isFinite(n)) return '-';
@@ -25,17 +26,18 @@ const status = (r: MeasurementRow): 'lo' | 'hi' | 'ok' | 'na' => {
 
 /** 입력된 측정값만 그룹별로 표시 */
 const MeasurementTable: React.FC<{ rows: MeasurementRow[] }> = ({ rows }) => {
+  const tr = useTr();
   const filled = rows.filter(r => r.measured !== null);
   if (!filled.length) return null;
   const groups = Array.from(new Set(filled.map(r => r.group)));
 
   return (
     <div className="cat-panel">
-      <h4>측정값</h4>
+      <h4>{tr('측정값')}</h4>
       <div className="cat-table-scroll">
         <table className="cat-table">
           <thead>
-            <tr><th>항목</th><th>정상 기준</th><th>측정값</th></tr>
+            <tr><th>{tr('항목')}</th><th>{tr('정상 기준')}</th><th>{tr('측정값')}</th></tr>
           </thead>
           <tbody>
             {groups.map(g => (
@@ -53,7 +55,7 @@ const MeasurementTable: React.FC<{ rows: MeasurementRow[] }> = ({ rows }) => {
           </tbody>
         </table>
       </div>
-      <p className="cat-small">파랑 = 기준 미만 · 빨강 = 기준 초과 · 회색 = 참고값 없음</p>
+      <p className="cat-small">{tr('파랑 = 기준 미만 · 빨강 = 기준 초과 · 회색 = 참고값 없음')}</p>
     </div>
   );
 };

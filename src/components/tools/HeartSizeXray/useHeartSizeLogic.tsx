@@ -1,6 +1,7 @@
 import { useState, useRef, useMemo, useCallback, useEffect } from 'react';
 import { Species, Point, MainPoints, MainPointKey, Step, HeartSizeResult } from './types';
 import { dist, cumulativeDistances, vertebraCount, round1 } from './calc';
+import { useLang } from '../../../i18n/lang';
 
 const initialMainPoints: MainPoints = {
   carina: null,
@@ -19,6 +20,7 @@ const stepSequence = (skipVLAS: boolean): Step[] => [
 ];
 
 export const useHeartSizeLogic = () => {
+  const locale = useLang() === 'en' ? 'en-US' : 'ko-KR';
   const [species, setSpecies] = useState<Species>('dog');
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [skipVLAS, setSkipVLAS] = useState(false);
@@ -178,7 +180,7 @@ export const useHeartSizeLogic = () => {
       lVertebrae: round1(lVertebrae),
       sVertebrae: round1(sVertebrae),
       vertebraCount: vertebrae.length,
-      date: new Date().toLocaleDateString('ko-KR')
+      date: new Date().toLocaleDateString(locale)
     });
     setStep('done');
   }, [L, S, LA, requiredDistance, cumulative, species, vertebrae.length]);

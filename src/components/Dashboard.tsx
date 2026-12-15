@@ -42,21 +42,24 @@ const tools: Tool[] = [
     name: '갑기저',
     description: '갑상선기능저하증 진단 및 관리 지원',
     icon: <Layers size={28} />,
-    path: '/hypothyroidism'
+    path: '/hypothyroidism',
+    en: { name: 'Hypothyroidism', description: 'Canine hypothyroidism diagnosis and levothyroxine monitoring' }
   },
   {
     id: 'parasites',
     name: '기생충',
     description: '내외부 기생충 감염 치료 프로토콜',
     icon: <Bug size={28} />,
-    path: '/parasites'
+    path: '/parasites',
+    en: { name: 'Parasites', description: 'CAPC-based treatment protocols for internal and external parasites' }
   },
   {
     id: 'food-amount',
     name: '사료량',
     description: '반려동물의 체중 및 상태별 권장 사료량 계산',
     icon: <Utensils size={28} />,
-    path: '/food-amount'
+    path: '/food-amount',
+    en: { name: 'Food Amount', description: 'Daily feeding amount from RER/DER for Royal Canin, Hill\'s and Natural Balance' }
   },
   {
     id: 'fluid-therapy',
@@ -71,56 +74,64 @@ const tools: Tool[] = [
     name: '신경증상',
     description: '신경계 이상 부위 확인 및 감별 진단 보조',
     icon: <Activity size={28} />,
-    path: '/neurological'
+    path: '/neurological',
+    en: { name: 'Neurolocalization', description: 'Rank likely lesion location from neurologic exam findings' }
   },
   {
     id: 'echocardiography',
     name: '심초음파',
     description: '심장 크기 및 기능을 평가하기 위한 지표 계산',
     icon: <Heart size={28} />,
-    path: '/echocardiography'
+    path: '/echocardiography',
+    en: { name: 'Echocardiography', description: 'Echo indices with ACVIM MMVD staging and feline cardiomyopathy' }
   },
   {
     id: 'poisoning',
     name: '중독',
     description: '섭취한 독성 물질별 위험성 및 응급 처치 가이드',
     icon: <AlertTriangle size={28} />,
-    path: '/poisoning'
+    path: '/poisoning',
+    en: { name: 'Toxicology', description: 'Toxic doses, signs and treatment for common toxins' }
   },
   {
     id: 'cushing',
     name: '쿠싱',
     description: '부신피질기능항진증 진단 점수 및 관리 모니터링',
     icon: <Stethoscope size={28} />,
-    path: '/cushing'
+    path: '/cushing',
+    en: { name: 'Cushing\'s', description: 'Trilostane monitoring with ACTH stimulation and pre-pill cortisol' }
   },
   {
     id: 'atopy',
     name: '아토피',
     description: '견종별 아토피 호발 부위 및 임상 특징 정보',
     icon: <ShieldAlert size={28} />,
-    path: '/atopy'
+    path: '/atopy',
+    en: { name: 'Atopic Dermatitis', description: 'Breed-specific predilection sites of canine atopic dermatitis' }
   },
   {
     id: 'heart-size-xray',
     name: '심장크기평가',
     description: '흉부 방사선 사진 랜드마크 클릭으로 VHS·VLAS 자동 측정',
     icon: <Ruler size={28} />,
-    path: '/heart-size-xray'
+    path: '/heart-size-xray',
+    en: { name: 'VHS · VLAS', description: 'Measure VHS and VLAS by clicking landmarks on radiographs' }
   },
   {
     id: 'cat-obesity',
     name: '고양이비만도',
     description: '몸통 둘레·뒷다리 길이로 계산하는 고양이 체지방률(FBMI)',
     icon: <Cat size={28} />,
-    path: '/cat-obesity'
+    path: '/cat-obesity',
+    en: { name: 'Cat Body Fat', description: 'Feline body fat percentage (FBMI) from simple measurements' }
   },
   {
     id: 'pre-anesthetic',
     name: '마취전평가',
     description: 'ASA 등급·프로토콜 조정·금식 기준·응급약 용량 정리',
     icon: <Syringe size={28} />,
-    path: '/pre-anesthetic'
+    path: '/pre-anesthetic',
+    en: { name: 'Pre-Anesthetic', description: 'ASA grade, protocol adjustments, fasting and emergency drug doses' }
   },
   {
     id: 'cri',
@@ -146,11 +157,11 @@ const Dashboard: React.FC = () => {
   useSEO(
     en ? 'Veterinary Clinical Calculators' : '스마트 수의 임상',
     en
-      ? 'VETAPP provides free clinical calculators for veterinarians — fluid therapy, CRI and obesity-corrected drug dosing for dogs and cats, based on current guidelines.'
+      ? 'VETAPP provides free clinical calculators for veterinarians — fluid therapy, CRI, echocardiography, pre-anesthetic assessment, toxicology, drug dosing and more for dogs and cats, based on current guidelines.'
       : 'VETAPP은 수의사를 위한 정밀 수액 계산, 쿠싱 증후군 진단 보조, 심초음파 지표 산출 등 임상 현장에 최적화된 스마트 도구를 제공합니다. 최신 학술 가이드라인을 기반으로 진료의 효율성을 높이세요.',
   );
   const toolList = en
-    ? tools.filter(t => t.en).map(t => ({ ...t, name: t.en!.name, description: t.en!.description, path: toLangPath(t.path, 'en') }))
+    ? tools.filter(t => t.en).map(t => ({ ...t, name: t.en!.name, description: t.en!.description, path: toLangPath(t.path, 'en') })).sort((a, b) => a.name.localeCompare(b.name, 'en'))
     : [...tools].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 
   return (

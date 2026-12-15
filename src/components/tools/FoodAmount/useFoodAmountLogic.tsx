@@ -3,8 +3,10 @@ import html2canvas from 'html2canvas';
 import { ResultData, Product } from './types';
 import { statusConfig, brandProductPreset } from './data';
 import { saveImageFile, buildSaveFilename } from '../../common/saveImageFile';
+import { useLang } from '../../../i18n/lang';
+import { FOOD_TEXT } from './i18n';
 
-const formatFeedingUnitCount = (count: number, unit: string): string => {
+const formatFeedingUnitCount = (count: number, unit: string, and: string): string => {
   const quarters = Math.round(count * 4);
   if (quarters <= 0) return `0${unit}`;
   const whole = Math.floor(quarters / 4);
@@ -12,10 +14,12 @@ const formatFeedingUnitCount = (count: number, unit: string): string => {
   const fractionText: Record<number, string> = { 1: '1/4', 2: '1/2', 3: '3/4' };
   if (remainder === 0) return `${whole}${unit}`;
   if (whole === 0) return `${fractionText[remainder]}${unit}`;
-  return `${whole}과 ${fractionText[remainder]}${unit}`;
+  return `${whole}${and}${fractionText[remainder]}${unit}`;
 };
 
 export const useFoodAmountLogic = () => {
+  const lang = useLang();
+  const t = FOOD_TEXT[lang];
   const [species, setSpecies] = useState<'dog' | 'cat'>('dog');
   const [petName, setPetName] = useState('');
   const [petAge, setPetAge] = useState('');
@@ -35,6 +39,12 @@ export const useFoodAmountLogic = () => {
     setPetStatus(2);
   }, [species]);
 
+  // 언어가 바뀌면 결과를 지우고, 해당 언어에 없는 제조사는 기본값으로
+  useEffect(() => {
+    setResult(null);
+    if (!t.brandIds.includes(brand)) setBrand('royal_canin');
+  }, [lang]);
+
   useEffect(() => {
     const products = brandProductPreset[species][brand] || [];
     setSelectedProduct(products[0] || null);
@@ -43,12 +53,12 @@ export const useFoodAmountLogic = () => {
   const calculateNutrition = () => {
     const weight = parseFloat(petWeight);
     if (isNaN(weight) || weight <= 0) {
-      alert("반려동물의 체중을 정확하게 입력해 주십시오.");
+      alert(t.needWeight);
       return;
     }
 
     if (!selectedProduct) {
-      alert("유효한 사료 제품을 선택해 주십시오.");
+      alert(t.needProduct);
       return;
     }
 
@@ -59,46 +69,40 @@ export const useFoodAmountLogic = () => {
     const der = rer * statusFactor;
     const totalFoodG = der / productKcal;
 
-    const activeStatusText = activeStatus.text;
-    const activeProductName = selectedProduct.name;
-    const brandNameMap: Record<string, string> = {
-      natural_balance: "내추럴발란스",
-      healmedix: "닥터 힐메딕스",
-      royal_canin: "로얄캐닌",
-      velixer: "벨릭서",
-      hills: "힐스"
-    };
+    const activeStatusText = t.statuses[species][petStatus] ?? activeStatus.text;
+    const activeProductName = lang === 'en' ? (selectedProduct.englishName ?? selectedProduct.name) : selectedProduct.name;
+    const brandNameMap = t.brandShort;
 
     let feedingUnitLabel: string;
     let feedingUnitSub: string;
     let feedingUnitValue: string;
 
     if (selectedProduct.form === 'wet' && selectedProduct.packageSizeG) {
-      const unit = selectedProduct.unit || '캔';
+      const unit = t.unit[selectedProduct.unit || '캔'];
       const unitCount = totalFoodG / selectedProduct.packageSizeG;
-      feedingUnitLabel = `${unit} 환산`;
-      feedingUnitSub = `1${unit} ${selectedProduct.packageSizeG}g 기준`;
-      feedingUnitValue = formatFeedingUnitCount(unitCount, unit);
+      feedingUnitLabel = t.unitLabel(unit);
+      feedingUnitSub = t.unitSub(unit, selectedProduct.packageSizeG);
+      feedingUnitValue = formatFeedingUnitCount(unitCount, lang === 'en' ? ` ${unit}` : unit, t.and);
     } else {
       const paperCupConvert = totalFoodG / 75;
-      feedingUnitLabel = "계량컵 환산";
-      feedingUnitSub = "종이컵(약 75g) 기준";
-      feedingUnitValue = `약 ${paperCupConvert.toFixed(1)} 컵`;
+      feedingUnitLabel = t.cupLabel;
+      feedingUnitSub = t.cupSub;
+      feedingUnitValue = t.cupValue(paperCupConvert.toFixed(1));
     }
 
     setResult({
-      name: petName || "반려동물",
+      name: petName || t.petDefault,
       der: Math.round(der),
       kcalPerG: productKcal.toFixed(2),
       foodG: Math.round(totalFoodG),
-      profile: `${species === 'dog' ? '개(Canine)' : '고양이(Feline)'} / ${petAge || '미입력'} / ${weight.toFixed(2)} kg`,
+      profile: `${t.speciesLabel[species]} / ${petAge || t.ageNone} / ${weight.toFixed(2)} kg`,
       status: `${activeStatusText} [Factor: ${statusFactor.toFixed(1)}]`,
       rer: Math.round(rer),
       foodInfo: `[${brandNameMap[brand]}] ${activeProductName}`,
       feedingUnitLabel,
       feedingUnitSub,
       feedingUnitValue,
-      date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+      date: new Date().toLocaleDateString(t.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })
     });
 
     if (window.innerWidth < 1024) {
@@ -112,9 +116,9 @@ export const useFoodAmountLogic = () => {
     if (!captureZoneRef.current) return;
     html2canvas(captureZoneRef.current, { scale: 2.5, useCORS: true, backgroundColor: '#ffffff' } as any)
       .then((canvas: HTMLCanvasElement) => {
-        saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename('정밀급여설계', petName));
+        saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(t.saveName, petName));
       })
-      .catch(() => alert("리포트 이미지 저장 중 시스템 오류가 발생했습니다."));
+      .catch(() => alert(t.saveError));
   };
 
   return {

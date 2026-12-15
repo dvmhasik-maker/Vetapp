@@ -1,4 +1,6 @@
 import { Point, Species } from './types';
+import type { Lang } from '../../../i18n/lang';
+import { HSX_TEXT } from './i18n';
 
 export const dist = (a: Point, b: Point): number =>
   Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
@@ -123,20 +125,24 @@ export const snapToLine = (
 
 export interface RangeVerdict {
   label: string;
+  /** 배지·저장 이미지처럼 좁은 곳에 쓰는 축약 문구 */
+  short: string;
   color: string;
 }
 
-export const interpretVHS = (species: Species, vhs: number): RangeVerdict => {
+export const interpretVHS = (species: Species, vhs: number, lang: Lang = 'ko'): RangeVerdict => {
+  const v = HSX_TEXT[lang].verdict;
   const cutoff = species === 'dog' ? 10.5 : 8.1;
-  if (vhs <= cutoff) return { label: '정상', color: '#27ae60' };
-  return { label: '심장비대', color: '#c0392b' };
+  if (vhs <= cutoff) return { label: v.normal, short: v.normal, color: '#27ae60' };
+  return { label: v.cardiomegaly, short: v.cardiomegaly, color: '#c0392b' };
 };
 
-export const interpretVLAS = (species: Species, vlas: number): RangeVerdict => {
+export const interpretVLAS = (species: Species, vlas: number, lang: Lang = 'ko'): RangeVerdict => {
+  const v = HSX_TEXT[lang].verdict;
   if (species === 'cat') {
-    return { label: '참고용 (표준 기준 제한적)', color: '#64748b' };
+    return { label: v.catRef, short: v.catRefShort, color: '#64748b' };
   }
-  if (vlas <= 2.3) return { label: '정상', color: '#27ae60' };
-  if (vlas <= 3.0) return { label: '경도 확장 의심', color: '#d97706' };
-  return { label: '좌심방 확장 의심', color: '#c0392b' };
+  if (vlas <= 2.3) return { label: v.normal, short: v.normal, color: '#27ae60' };
+  if (vlas <= 3.0) return { label: v.mild, short: v.mildShort, color: '#d97706' };
+  return { label: v.laEnlarged, short: v.laShort, color: '#c0392b' };
 };

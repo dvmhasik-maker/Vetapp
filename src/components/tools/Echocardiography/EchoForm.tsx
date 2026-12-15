@@ -2,6 +2,7 @@ import { Calculator, Camera } from 'lucide-react';
 import { Species, PatientInfo, DogInput, CatInput } from './types';
 import CatEchoForm from './cat/form/CatEchoForm';
 import DogEchoForm from './dog/DogEchoForm';
+import { useTr } from './ui';
 
 interface EchoFormProps {
   species: Species;
@@ -24,6 +25,7 @@ const EchoForm: React.FC<EchoFormProps> = ({
   catInput, setCatInput,
   calculateEcho, saveImg, result
 }) => {
+  const tr = useTr();
   const handlePatientChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setPatientInfo({ ...patientInfo, [e.target.id.replace('pt_', '')]: e.target.value });
   };
@@ -36,41 +38,41 @@ const EchoForm: React.FC<EchoFormProps> = ({
           className={`tab-btn-tool ${species === 'dog' ? 'active' : ''}`}
           onClick={() => setSpecies('dog')}
         >
-          🐶 강아지
+          {tr('🐶 강아지')}
         </button>
         <button 
           className={`tab-btn-tool ${species === 'cat' ? 'active' : ''}`}
           onClick={() => setSpecies('cat')}
         >
-          🐱 고양이
+          {tr('🐱 고양이')}
         </button>
       </div>
 
       {/* 환자 정보 - 갑기저와 동일하게 수정 */}
       <div className="tool-card-container">
-        <div className="tool-card-title">🐾 환자 정보</div>
+        <div className="tool-card-title">{tr('🐾 환자 정보')}</div>
         <div className="patient-grid">
           <div className="pf">
-            <label>이름</label>
-            <input type="text" id="pt_name" value={patientInfo.name} onChange={handlePatientChange} placeholder="예: 초코" />
+            <label>{tr('이름')}</label>
+            <input type="text" id="pt_name" value={patientInfo.name} onChange={handlePatientChange} placeholder={tr('예: 초코')} />
           </div>
           <div className="pf">
-            <label>품종</label>
-            <input type="text" id="pt_breed" value={patientInfo.breed} onChange={handlePatientChange} placeholder="예: 말티즈" />
+            <label>{tr('품종')}</label>
+            <input type="text" id="pt_breed" value={patientInfo.breed} onChange={handlePatientChange} placeholder={tr('예: 말티즈')} />
           </div>
           <div className="pf">
-            <label>성별</label>
+            <label>{tr('성별')}</label>
             <select id="pt_sex" value={patientInfo.sex} onChange={handlePatientChange}>
-              <option value="">선택</option>
-              <option value="남">남</option>
-              <option value="중성화 남">중성화 남</option>
-              <option value="여">여</option>
-              <option value="중성화 여">중성화 여</option>
+              <option value="">{tr('선택')}</option>
+              <option value="남">{tr('남')}</option>
+              <option value="중성화 남">{tr('중성화 남')}</option>
+              <option value="여">{tr('여')}</option>
+              <option value="중성화 여">{tr('중성화 여')}</option>
             </select>
           </div>
           <div className="pf">
-            <label>나이</label>
-            <input type="text" id="pt_age" value={patientInfo.age} onChange={handlePatientChange} placeholder="예: 5세" />
+            <label>{tr('나이')}</label>
+            <input type="text" id="pt_age" value={patientInfo.age} onChange={handlePatientChange} placeholder={tr('예: 5세')} />
           </div>
         </div>
       </div>
@@ -83,11 +85,11 @@ const EchoForm: React.FC<EchoFormProps> = ({
 
       <div className="action-area-common">
         <button className="btn-primary-action" onClick={calculateEcho}>
-          <Calculator size={20} /> 심장 초음파 분석 실행
+          <Calculator size={20} /> {tr('심장 초음파 분석 실행')}
         </button>
         {result && (
           <button className="btn-secondary-action" onClick={saveImg}>
-            <Camera size={20} /> 분석 결과 리포트 이미지 저장
+            <Camera size={20} /> {tr('분석 결과 리포트 이미지 저장')}
           </button>
         )}
       </div>

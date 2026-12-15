@@ -1,5 +1,6 @@
 import React from 'react';
 import type { DogInput } from '../types';
+import { useTr } from '../ui';
 
 interface Props {
   dogInput: DogInput;
@@ -31,20 +32,21 @@ const SECTIONS: { title: string; fields: Field[] }[] = [
 ];
 
 const DogEchoForm: React.FC<Props> = ({ dogInput, setDogInput }) => {
+  const tr = useTr();
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) =>
     setDogInput({ ...dogInput, [e.target.id.replace('dog_', '')]: e.target.value });
 
   const field = ([id, label]: Field, placeholder?: string) => (
     <div className="pf-horizontal" key={id}>
-      <label>{label}</label>
-      <input type="number" inputMode="decimal" id={`dog_${id}`} value={dogInput[id]} onChange={onChange} step="any" placeholder={placeholder} />
+      <label>{tr(label)}</label>
+      <input type="number" inputMode="decimal" id={`dog_${id}`} value={dogInput[id]} onChange={onChange} step="any" placeholder={placeholder && tr(placeholder)} />
     </div>
   );
 
   return (
     <div className="dog-form">
       <div className="tool-card-container">
-        <div className="tool-card-title">⚖️ 기본 정보</div>
+        <div className="tool-card-title">{tr('⚖️ 기본 정보')}</div>
         <div className="echo-field-grid">{field(['weight', '체중 (kg)'], '예: 5.0')}</div>
       </div>
 

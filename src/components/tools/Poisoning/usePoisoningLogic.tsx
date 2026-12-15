@@ -2,8 +2,11 @@ import { useState, useRef } from 'react';
 import { Species, Toxin, PoisonResult } from './types';
 import { toxinDatabase } from './data';
 import html2canvas from 'html2canvas';
+import { useLang } from '../../../i18n/lang';
 
 export const usePoisoningLogic = () => {
+  const lang = useLang();
+  const locale = lang === 'en' ? 'en-US' : 'ko-KR';
   const [species, setSpecies] = useState<Species>('dog');
   const [selectedToxin, setSelectedToxin] = useState<Toxin | null>(null);
   const [result, setResult] = useState<PoisonResult | null>(null);
@@ -19,7 +22,7 @@ export const usePoisoningLogic = () => {
     const newResult: PoisonResult = {
       toxin,
       species,
-      date: new Date().toLocaleDateString('ko-KR')
+      date: new Date().toLocaleDateString(locale)
     };
     setResult(newResult);
 
@@ -35,7 +38,7 @@ export const usePoisoningLogic = () => {
       setResult({
         toxin: selectedToxin,
         species: newSpecies,
-        date: new Date().toLocaleDateString('ko-KR')
+        date: new Date().toLocaleDateString(locale)
       });
     }
   };
@@ -50,8 +53,10 @@ export const usePoisoningLogic = () => {
       logging: false
     } as any).then((canvas) => {
       const link = document.createElement('a');
-      const speciesName = species === 'dog' ? '개' : '고양이';
-      link.download = `VETAPP_중독분석_${selectedToxin.ko}_(${speciesName})_${new Date().getTime()}.jpg`;
+      const speciesName = lang === 'en' ? species : species === 'dog' ? '개' : '고양이';
+      link.download = lang === 'en'
+        ? `VETAPP_Toxicology_${selectedToxin.en.replace(/\s+/g, '-')}_(${speciesName})_${new Date().getTime()}.jpg`
+        : `VETAPP_중독분석_${selectedToxin.ko}_(${speciesName})_${new Date().getTime()}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.9);
       link.click();
     });

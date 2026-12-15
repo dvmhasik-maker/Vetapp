@@ -20,7 +20,7 @@ const HypoGuide: React.FC = () => {
           <li><strong>Total T4 (TT4):</strong> 선별 검사로 활용되나, 비갑상선 질환(ESS)에 의해 낮게 측정될 수 있습니다.</li>
           <li><strong>Free T4 (by ED):</strong> TT4보다 진단적 가치가 높으며, ESS의 영향을 비교적 적게 받습니다.</li>
           <li><strong>TSH (Thyrotropin):</strong> T4가 낮으면서 TSH가 높은 경우 진단적 가치가 매우 높으나, 약 25-30% 환자에서는 정상일 수 있습니다.</li>
-          <li><strong>K-Value 활용:</strong> 0.7 * fT4 - TSH 공식을 통해 비갑상선 질환과 진성 갑상선기능저하증을 감별하는 도구로 활용합니다.</li>
+          <li><strong>K-Value 활용:</strong> K = 0.7 × fT4(pmol/L) − 콜레스테롤(mmol/L). K값이 낮을수록 비갑상선 질환보다 진성 갑상선기능저하증 쪽을 지지합니다.</li>
         </ul>
       </section>
 

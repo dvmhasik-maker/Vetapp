@@ -3,6 +3,8 @@ import { ZoomIn, ZoomOut, Maximize2, Lock, Unlock } from 'lucide-react';
 import { MainPointKey, MainPoints, Point, Step, HeartSizeResult } from './types';
 import { snapToPerpendicular, snapToLine, interpretVHS, interpretVLAS, dist, angleOf, cumulativeDistances } from './calc';
 import { saveImageFile, buildSaveFilename } from '../../common/saveImageFile';
+import { useLang } from '../../../i18n/lang';
+import { HSX_TEXT } from './i18n';
 
 interface ImageCanvasProps {
   imageSrc: string;
@@ -27,12 +29,8 @@ const MIN_ZOOM = 0.2;
 const MAX_ZOOM = 12;
 const TAP_THRESHOLD = 6;
 
-const POINT_META: Record<MainPointKey, { label: string; color: string }> = {
-  carina: { label: 'Carina', color: '#ef4444' },
-  apex: { label: '심첨', color: '#ef4444' },
-  saStart: { label: '단축 시작', color: '#2563eb' },
-  saEnd: { label: '단축 끝', color: '#2563eb' },
-  laBorder: { label: 'LA 후벽', color: '#8b5cf6' }
+const POINT_COLOR: Record<MainPointKey, string> = {
+  carina: '#ef4444', apex: '#ef4444', saStart: '#2563eb', saEnd: '#2563eb', laBorder: '#8b5cf6'
 };
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -47,9 +45,8 @@ const OWNER_STEP: Record<MainPointKey, Step> = {
   carina: 'carina', apex: 'apex', saStart: 'shortAxis', saEnd: 'shortAxis', laBorder: 'laBorder'
 };
 
-// 결과 배지(화면 표시 + 저장 이미지)는 공간이 좁아 "의심" 없이 축약해서 보여준다.
-// ResultView 패널의 전체 판정 문구는 그대로 유지된다.
-const shortVerdict = (label: string) => label.replace(/의심/g, '').trim();
+// 결과 배지(화면 표시 + 저장 이미지)는 공간이 좁아 판정 문구의 축약형(short)을 쓴다.
+// ResultView 패널은 전체 판정 문구를 그대로 보여준다.
 
 const roundRect = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
   ctx.beginPath();
@@ -131,6 +128,8 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
   imageSrc, step, mainPoints, vertebrae, result, canFinishVertebrae, locked, onToggleLock,
   onAddPoint, onDrawShortAxis, onUpdateMainPoint, onUpdateVertebra
 }, ref) => {
+  const lang = useLang();
+  const t = HSX_TEXT[lang];
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -494,7 +493,7 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
     (Object.keys(mainPoints) as MainPointKey[]).forEach(key => {
       const p = mainPoints[key];
       if (!p) return;
-      const meta = POINT_META[key];
+      const meta = { label: t.points[key], color: POINT_COLOR[key] };
       drawPoint(p, meta.color, 6, meta.label, meta.color, key === 'saStart' || key === 'saEnd');
     });
 
@@ -505,13 +504,13 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
     }
 
     if (result) {
-      const vhsV = interpretVHS(result.species, result.vhs);
-      const vlasV = result.vlas !== null ? interpretVLAS(result.species, result.vlas) : null;
+      const vhsV = interpretVHS(result.species, result.vhs, lang);
+      const vlasV = result.vlas !== null ? interpretVLAS(result.species, result.vlas, lang) : null;
       const rows: { label: string; value: string; verdict: string; color: string }[] = [
-        { label: 'VHS', value: result.vhs.toFixed(1), verdict: shortVerdict(vhsV.label), color: vhsV.color }
+        { label: 'VHS', value: result.vhs.toFixed(1), verdict: vhsV.short, color: vhsV.color }
       ];
       if (result.vlas !== null && vlasV) {
-        rows.push({ label: 'VLAS', value: result.vlas.toFixed(1), verdict: shortVerdict(vlasV.label), color: vlasV.color });
+        rows.push({ label: 'VLAS', value: result.vlas.toFixed(1), verdict: vlasV.short, color: vlasV.color });
       }
 
       const labelFont = `700 ${11 * k}px sans-serif`;
@@ -585,8 +584,8 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
       ctx.restore();
     }
 
-    saveImageFile(canvas.toDataURL('image/jpeg', 0.92), buildSaveFilename('분석방사선사진'));
-  }, [naturalSize, mainPoints, vertebrae, result]);
+    saveImageFile(canvas.toDataURL('image/jpeg', 0.92), buildSaveFilename(t.saveName));
+  }, [naturalSize, mainPoints, vertebrae, result, t, lang]);
 
   useImperativeHandle(ref, () => ({ exportImage }), [exportImage]);
 
@@ -594,8 +593,8 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
   const previewScreen = previewLine ? { start: toScreen(previewLine.start), end: toScreen(previewLine.end) } : null;
   const vertebraPreviewScreen = vertebraPreview ? toScreen(vertebraPreview.point) : null;
 
-  const vhsVerdict = result ? interpretVHS(result.species, result.vhs) : null;
-  const vlasVerdict = result && result.vlas !== null ? interpretVLAS(result.species, result.vlas) : null;
+  const vhsVerdict = result ? interpretVHS(result.species, result.vhs, lang) : null;
+  const vlasVerdict = result && result.vlas !== null ? interpretVLAS(result.species, result.vlas, lang) : null;
 
   // 배지는 뷰포트 모서리가 아니라 실제 원본 사진의 오른쪽 상단 모서리를 따라간다
   const imageTopRight = naturalSize ? toScreen({ x: naturalSize.width, y: 0 }) : null;
@@ -624,7 +623,7 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
           className="hsx-content"
           style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
         >
-          <img ref={imgRef} src={imageSrc} onLoad={handleImgLoad} draggable={false} alt="흉부 방사선" />
+          <img ref={imgRef} src={imageSrc} onLoad={handleImgLoad} draggable={false} alt={t.imgAlt} />
         </div>
 
         <svg className="hsx-overlay">
@@ -696,7 +695,7 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
                   y={(previewScreen.start.y + previewScreen.end.y) / 2 - 10}
                   textAnchor="middle" fontSize={13} fontWeight={800} fill="#16a34a"
                 >
-                  ✓ 수직
+                  {t.perpendicular}
                 </text>
               )}
             </g>
@@ -718,7 +717,7 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
                   x={vertebraPreviewScreen.x} y={vertebraPreviewScreen.y - 12}
                   textAnchor="middle" fontSize={12} fontWeight={800} fill="#16a34a"
                 >
-                  ✓ 일직선
+                  {t.aligned}
                 </text>
               )}
             </g>
@@ -728,7 +727,7 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
             const p = mainPoints[key];
             if (!p) return null;
             const sp2 = toScreen(p);
-            const meta = POINT_META[key];
+            const meta = { label: t.points[key], color: POINT_COLOR[key] };
             const labelBelow = key === 'saStart' || key === 'saEnd';
             const pointLocked = isPointLocked({ type: 'main', key });
             return (
@@ -779,13 +778,13 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
           >
             <span className="hsx-badge-k">VHS</span>
             <span className="hsx-badge-v" style={{ color: vhsVerdict.color }}>{result.vhs.toFixed(1)}</span>
-            <span className="hsx-badge-verdict" style={{ color: vhsVerdict.color }}>{shortVerdict(vhsVerdict.label)}</span>
+            <span className="hsx-badge-verdict" style={{ color: vhsVerdict.color }}>{vhsVerdict.short}</span>
             {result.vlas !== null && vlasVerdict && (
               <>
                 <span className="hsx-badge-hr" />
                 <span className="hsx-badge-k">VLAS</span>
                 <span className="hsx-badge-v" style={{ color: vlasVerdict.color }}>{result.vlas.toFixed(1)}</span>
-                <span className="hsx-badge-verdict" style={{ color: vlasVerdict.color }}>{shortVerdict(vlasVerdict.label)}</span>
+                <span className="hsx-badge-verdict" style={{ color: vlasVerdict.color }}>{vlasVerdict.short}</span>
               </>
             )}
           </div>
@@ -796,16 +795,16 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, ImageCanvasProps>(({
             type="button"
             className={`hsx-lock-btn ${locked ? 'active' : ''}`}
             onClick={onToggleLock}
-            aria-label={locked ? '화면 고정 해제' : '화면 고정'}
+            aria-label={locked ? t.unlock : t.lock}
           >
             {locked ? <Lock size={18} /> : <Unlock size={18} />}
           </button>
-          <button type="button" onClick={() => zoomBy(1.2)} aria-label="확대" disabled={locked}><ZoomIn size={18} /></button>
-          <button type="button" onClick={() => zoomBy(0.8)} aria-label="축소" disabled={locked}><ZoomOut size={18} /></button>
+          <button type="button" onClick={() => zoomBy(1.2)} aria-label={t.zoomIn} disabled={locked}><ZoomIn size={18} /></button>
+          <button type="button" onClick={() => zoomBy(0.8)} aria-label={t.zoomOut} disabled={locked}><ZoomOut size={18} /></button>
           <button
             type="button"
             onClick={() => naturalSize && !locked && fitToView(naturalSize)}
-            aria-label="화면에 맞추기"
+            aria-label={t.fit}
             disabled={locked}
           >
             <Maximize2 size={18} />

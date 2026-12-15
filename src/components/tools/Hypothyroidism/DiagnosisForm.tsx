@@ -1,6 +1,8 @@
 import React from 'react';
 import { Search, Camera } from 'lucide-react';
 import { Mode, PatientData, ValueData } from './types';
+import { useText } from '../../../i18n/lang';
+import { HYPO_TEXT } from './i18n';
 
 interface DiagnosisFormProps {
   mode: Mode;
@@ -27,65 +29,63 @@ const DiagnosisForm: React.FC<DiagnosisFormProps> = ({
   inputPanelRef,
   result
 }) => {
+  const t = useText(HYPO_TEXT);
   return (
     <>
       <div className="tool-card-container" ref={patientCardRef}>
-        <div className="tool-card-title">🐾 환자 정보</div>
+        <div className="tool-card-title">{t.patient}</div>
         <div className="patient-grid">
-          <div className="pf"><label>이름</label><input type="text" id="pt_name" value={patient.name} onChange={handlePatientChange} placeholder="예: 대박이" /></div>
-          <div className="pf"><label>품종</label><input type="text" id="pt_breed" value={patient.breed} onChange={handlePatientChange} placeholder="예: 리트리버" /></div>
+          <div className="pf"><label>{t.name}</label><input type="text" id="pt_name" value={patient.name} onChange={handlePatientChange} placeholder={t.namePh} /></div>
+          <div className="pf"><label>{t.breed}</label><input type="text" id="pt_breed" value={patient.breed} onChange={handlePatientChange} placeholder={t.breedPh} /></div>
           <div className="pf">
-            <label>성별</label>
+            <label>{t.sex}</label>
             <select id="pt_sex" value={patient.sex} onChange={handlePatientChange}>
-              <option value="">선택</option>
-              <option value="남">남</option>
-              <option value="중성화 남">중성화 남</option>
-              <option value="여">여</option>
-              <option value="중성화 여">중성화 여</option>
+              <option value="">{t.select}</option>
+              {Object.entries(t.sexes).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
             </select>
           </div>
-          <div className="pf"><label>나이</label><input type="text" id="pt_age" value={patient.age} onChange={handlePatientChange} placeholder="예: 7세" /></div>
+          <div className="pf"><label>{t.age}</label><input type="text" id="pt_age" value={patient.age} onChange={handlePatientChange} placeholder={t.agePh} /></div>
         </div>
       </div>
 
       <div className="tool-card-container" ref={inputPanelRef}>
         <div className="tool-card-title">
-          {mode === 'diag' ? '📋 검사 수치 및 상태 입력 (초기 진단)' : '📋 호르몬 수치 및 치료 반응 입력 (투약 모니터링)'}
+          {mode === 'diag' ? t.inputDiag : t.inputManage}
         </div>
 
-        <div className="cat-title">1. 호르몬 검사 결과 수치</div>
+        <div className="cat-title">{t.sec1}</div>
         <div className="patient-grid" style={{ marginBottom: '15px' }}>
           <div className="pf">
-            <label>Total T4 <span className="unit-text">(참조치: 1.0 ~ 4.0 μg/dL)</span></label>
-            <input type="number" id="val_t4" step="0.1" inputMode="decimal" value={values.t4} onChange={handleValueChange} placeholder="예: 0.6" />
+            <label>Total T4 <span className="unit-text">{t.t4Ref}</span></label>
+            <input type="number" id="val_t4" step="0.1" inputMode="decimal" value={values.t4} onChange={handleValueChange} placeholder={t.t4Ph} />
           </div>
           <div className="pf">
-            <label>TSH <span className="unit-text">(참조치: 0.05 ~ 0.5 ng/mL)</span></label>
-            <input type="number" id="val_tsh" step="0.01" inputMode="decimal" value={values.tsh} onChange={handleValueChange} placeholder="예: 0.35" />
+            <label>TSH <span className="unit-text">{t.tshRef}</span></label>
+            <input type="number" id="val_tsh" step="0.01" inputMode="decimal" value={values.tsh} onChange={handleValueChange} placeholder={t.tshPh} />
           </div>
         </div>
 
         {mode === 'diag' ? (
           <div id="section-symptom-diag">
-            <div className="cat-title">2. 임상 증상 유무 (대사 저하, 비대칭 탈모, 비만 등)</div>
+            <div className="cat-title">{t.sec2Diag}</div>
             <div className="pair-grid">
               <label className={`chk-label ${values.diagSymptom === '있음' ? 'checked' : ''}`}>
-                <input type="radio" name="diag_symptom" value="있음" checked={values.diagSymptom === '있음'} onChange={handleValueChange} /> 관련 임상 증상 있음
+                <input type="radio" name="diag_symptom" value="있음" checked={values.diagSymptom === '있음'} onChange={handleValueChange} /> {t.symYes}
               </label>
               <label className={`chk-label ${values.diagSymptom === '없음' ? 'checked' : ''}`}>
-                <input type="radio" name="diag_symptom" value="없음" checked={values.diagSymptom === '없음'} onChange={handleValueChange} /> 관련 임상 증상 없음
+                <input type="radio" name="diag_symptom" value="없음" checked={values.diagSymptom === '없음'} onChange={handleValueChange} /> {t.symNo}
               </label>
             </div>
           </div>
         ) : (
           <div id="section-symptom-manage">
-            <div className="cat-title">2. 치료 후 임상 증상 개선 상태</div>
+            <div className="cat-title">{t.sec2Manage}</div>
             <div className="pair-grid">
               <label className={`chk-label ${values.manageSymptom === '개선됨' ? 'checked' : ''}`}>
-                <input type="radio" name="manage_symptom" value="개선됨" checked={values.manageSymptom === '개선됨'} onChange={handleValueChange} /> 임상 증상 개선됨 (양호)
+                <input type="radio" name="manage_symptom" value="개선됨" checked={values.manageSymptom === '개선됨'} onChange={handleValueChange} /> {t.improved}
               </label>
               <label className={`chk-label ${values.manageSymptom === '개선안됨' ? 'checked' : ''}`}>
-                <input type="radio" name="manage_symptom" value="개선안됨" checked={values.manageSymptom === '개선안됨'} onChange={handleValueChange} /> 임상 증상 개선 안 됨
+                <input type="radio" name="manage_symptom" value="개선안됨" checked={values.manageSymptom === '개선안됨'} onChange={handleValueChange} /> {t.notImproved}
               </label>
             </div>
           </div>
@@ -93,11 +93,11 @@ const DiagnosisForm: React.FC<DiagnosisFormProps> = ({
 
         <div className="action-area-common">
           <button className="btn-primary-action" onClick={executeAnalysis}>
-            <Search size={20} /> 상태 분석하기
+            <Search size={20} /> {t.analyze}
           </button>
           {result && (
             <button className="btn-secondary-action" onClick={() => saveImg('result')}>
-              <Camera size={20} /> 분석 결과 리포트 이미지 저장
+              <Camera size={20} /> {t.saveImg}
             </button>
           )}
         </div>

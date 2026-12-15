@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import { Product } from './types';
+import { useLang } from '../../../i18n/lang';
 
 interface ProductSearchSelectProps {
   products: Product[];
@@ -10,24 +11,26 @@ interface ProductSearchSelectProps {
 }
 
 const ProductSearchSelect: React.FC<ProductSearchSelectProps> = ({ products, value, onChange, placeholder }) => {
-  const [query, setQuery] = useState(value?.name || '');
+  const en = useLang() === 'en';
+  const label = (p: Product | null) => (p ? (en ? p.englishName ?? p.name : p.name) : '');
+  const [query, setQuery] = useState(label(value));
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setQuery(value?.name || '');
-  }, [value]);
+    setQuery(label(value));
+  }, [value, en]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
-        setQuery(value?.name || '');
+        setQuery(label(value));
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [value]);
+  }, [value, en]);
 
   const filtered = query.trim()
     ? products.filter(p => {
@@ -38,7 +41,7 @@ const ProductSearchSelect: React.FC<ProductSearchSelectProps> = ({ products, val
 
   const handleSelect = (product: Product) => {
     onChange(product);
-    setQuery(product.name);
+    setQuery(label(product));
     setIsOpen(false);
   };
 
@@ -65,11 +68,11 @@ const ProductSearchSelect: React.FC<ProductSearchSelectProps> = ({ products, val
                 className={`product-search-option ${value?.name === p.name ? 'active' : ''}`}
                 onMouseDown={(e) => { e.preventDefault(); handleSelect(p); }}
               >
-                {p.name}
+                {label(p)}
               </button>
             ))
           ) : (
-            <div className="product-search-empty">검색 결과가 없습니다.</div>
+            <div className="product-search-empty">{en ? 'No matching products.' : '검색 결과가 없습니다.'}</div>
           )}
         </div>
       )}

@@ -1,34 +1,37 @@
 import React from 'react';
 import { BookMarked, ChevronDown } from 'lucide-react';
+import { useLang } from '../../../i18n/lang';
 
 const PulmonaryHTNReference: React.FC = () => {
+  const en = useLang() === 'en';
+  const L = (ko: React.ReactNode, eng: React.ReactNode) => (en ? eng : ko);
   return (
     <details className="ph-ref-accordion" data-html2canvas-ignore="true">
       <summary className="ph-ref-summary">
         <span className="ph-ref-summary-left">
           <BookMarked size={16} />
-          폐성고혈압(PH) 평가 기준표 참고자료
+{L('          폐성고혈압(PH) 평가 기준표 참고자료', 'Pulmonary hypertension (PH) assessment reference')}
         </span>
         <ChevronDown size={18} className="ph-ref-chevron" />
       </summary>
 
       <div className="ph-ref-body">
-        <p className="ph-ref-desc">TR 최대속도 + 해부학적 변화 기반 폐성고혈압 가능성 평가 (ACVIM 기준)</p>
+        <p className="ph-ref-desc">{L('TR 최대속도 + 해부학적 변화 기반 폐성고혈압 가능성 평가 (ACVIM 기준)', 'Probability of PH from peak TR velocity and the number of anatomic sites with echocardiographic signs (ACVIM)')}</p>
 
         <div className="ph-ref-section">
-          <h4>표 1. TR 최대속도 &amp; 해부학적 변화 수에 따른 폐성고혈압 가능성</h4>
+          <h4>{L(<>표 1. TR 최대속도 &amp; 해부학적 변화 수에 따른 폐성고혈압 가능성</>, 'Table 1. Probability of PH by peak TR velocity and number of anatomic sites with signs')}</h4>
           <div className="ph-ref-scroll">
             <div className="ph-matrix">
               <div className="ph-corner">
-                <span className="lbl-tr">변화 수</span>
-                <span className="lbl-bl">TR 속도</span>
+                <span className="lbl-tr">{L('변화 수', 'Sites')}</span>
+                <span className="lbl-bl">{L('TR 속도', 'TR velocity')}</span>
               </div>
               <div className="ph-col-head">0</div>
               <div className="ph-col-head">1</div>
               <div className="ph-col-head">2</div>
               <div className="ph-col-head">3</div>
 
-              <div className="ph-row-head">3.0 이하</div>
+              <div className="ph-row-head">{L('3.0 이하', '≤ 3.0')}</div>
               <div className="ph-cell low">Low</div>
               <div className="ph-cell low">Low</div>
               <div className="ph-cell mid">Intermediate</div>
@@ -40,7 +43,7 @@ const PulmonaryHTNReference: React.FC = () => {
               <div className="ph-cell high">High</div>
               <div className="ph-cell high">High</div>
 
-              <div className="ph-row-head">3.4 초과</div>
+              <div className="ph-row-head">{L('3.4 초과', '> 3.4')}</div>
               <div className="ph-cell mid">Intermediate</div>
               <div className="ph-cell high">High</div>
               <div className="ph-cell high">High</div>
@@ -55,36 +58,36 @@ const PulmonaryHTNReference: React.FC = () => {
         </div>
 
         <div className="ph-ref-section">
-          <h4>표 2. 해부학적 위치별 폐성고혈압 시사 소견</h4>
+          <h4>{L('표 2. 해부학적 위치별 폐성고혈압 시사 소견', 'Table 2. Echocardiographic signs of PH by anatomic site')}</h4>
           <div className="ph-ref-scroll">
             <div className="ph-grid2">
-              <div className="ph-g2-head">해부학 위치 1</div>
-              <div className="ph-g2-head">해부학 위치 2</div>
-              <div className="ph-g2-head">해부학 위치 3</div>
+              <div className="ph-g2-head">{L('해부학 위치 1', 'Site 1: ventricles')}</div>
+              <div className="ph-g2-head">{L('해부학 위치 2', 'Site 2: pulmonary artery')}</div>
+              <div className="ph-g2-head">{L('해부학 위치 3', 'Site 3: RA and caudal vena cava')}</div>
 
-              <div className="ph-g2-cell c1">심실중격 편평화<br />(특히 수축기)</div>
-              <div className="ph-g2-cell c2">폐동맥 확장 (PA/Ao &gt; 1.0)</div>
-              <div className="ph-g2-cell c3">우심방 확장</div>
+              <div className="ph-g2-cell c1">{L(<>심실중격 편평화<br />(특히 수축기)</>, <>Flattening of the interventricular septum<br />(especially systolic)</>)}</div>
+              <div className="ph-g2-cell c2">{L(<>폐동맥 확장 (PA/Ao &gt; 1.0)</>, <>Pulmonary artery enlargement (PA/Ao &gt; 1.0)</>)}</div>
+              <div className="ph-g2-cell c3">{L('우심방 확장', 'Right atrial enlargement')}</div>
 
-              <div className="ph-g2-cell c1">좌심실 충만량 감소<br />또는 크기 감소</div>
-              <div className="ph-g2-cell c2">PR 속도 &gt; 2.5m/s</div>
-              <div className="ph-g2-cell c3">CVC 확장</div>
+              <div className="ph-g2-cell c1">{L(<>좌심실 충만량 감소<br />또는 크기 감소</>, <>Underfilled or small<br />left ventricle</>)}</div>
+              <div className="ph-g2-cell c2">{L(<>PR 속도 &gt; 2.5m/s</>, <>PR velocity &gt; 2.5 m/s</>)}</div>
+              <div className="ph-g2-cell c3">{L('CVC 확장', 'Enlarged caudal vena cava')}</div>
 
-              <div className="ph-g2-cell c1">우심실 비대<br />(벽 비후, 심실 확장, 둘다)</div>
+              <div className="ph-g2-cell c1">{L(<>우심실 비대<br />(벽 비후, 심실 확장, 둘다)</>, <>Right ventricular hypertrophy<br />(wall thickening, dilation, or both)</>)}</div>
               <div className="ph-g2-cell c2">RPAD index &lt; 30%</div>
               <div className="ph-g2-cell empty" />
 
-              <div className="ph-g2-cell c1">우심실 수축 기능장애</div>
-              <div className="ph-g2-cell c2">RVOT(=PV 속도) AT &lt; 52~58ms<br />or AT:ET ratio &lt; 0.30</div>
+              <div className="ph-g2-cell c1">{L('우심실 수축 기능장애', 'Right ventricular systolic dysfunction')}</div>
+              <div className="ph-g2-cell c2">{L(<>RVOT(=PV 속도) AT &lt; 52~58ms<br />or AT:ET ratio &lt; 0.30</>, <>RVOT (PV flow) AT &lt; 52–58 ms<br />or AT:ET ratio &lt; 0.30</>)}</div>
               <div className="ph-g2-cell empty" />
 
               <div className="ph-g2-cell empty" />
-              <div className="ph-g2-cell c2">PV 파형에 Systolic notching</div>
+              <div className="ph-g2-cell c2">{L('PV 파형에 Systolic notching', 'Systolic notching of the PV flow profile')}</div>
               <div className="ph-g2-cell empty" />
             </div>
           </div>
           <div className="ph-note">
-            ※ 표 1의 "해부학적 변화 수"는 위 표 2의 세 위치(좌심 / 폐동맥·우심실 / 우심방·CVC) 각 카테고리에서 1개 이상의 소견이 확인될 때 1개로 카운트합니다.
+            {L('※ 표 1의 "해부학적 변화 수"는 위 표 2의 세 위치(좌심 / 폐동맥·우심실 / 우심방·CVC) 각 카테고리에서 1개 이상의 소견이 확인될 때 1개로 카운트합니다.', '※ In Table 1, each anatomic site in Table 2 counts as one when at least one of its signs is present.')}
           </div>
         </div>
       </div>

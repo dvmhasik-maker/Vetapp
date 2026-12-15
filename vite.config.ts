@@ -43,7 +43,18 @@ const routes = [
   '/en/cri',
   '/en/obesity-dosing',
   '/en/privacy',
-  '/en/terms'
+  '/en/terms',
+  '/en/hypothyroidism',
+  '/en/parasites',
+  '/en/food-amount',
+  '/en/neurological',
+  '/en/echocardiography',
+  '/en/heart-size-xray',
+  '/en/poisoning',
+  '/en/cushing',
+  '/en/atopy',
+  '/en/cat-obesity',
+  '/en/pre-anesthetic'
 ]
 
 export default defineConfig(({ command }) => ({

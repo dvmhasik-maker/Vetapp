@@ -1,5 +1,6 @@
 import React from 'react';
 import { AtopyBreed } from '../types';
+import { useLang } from '../../../../i18n/lang';
 
 interface AtopyFormProps {
   breeds: AtopyBreed[];
@@ -8,10 +9,11 @@ interface AtopyFormProps {
 }
 
 const AtopyForm: React.FC<AtopyFormProps> = ({ breeds, selectedId, onSelect }) => {
+  const en = useLang() === 'en';
   return (
     <div className="tool-card-container">
       <div className="tool-card-title text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
-        견종 선택 (Select Breed)
+        {en ? 'Select breed' : '견종 선택 (Select Breed)'}
       </div>
       <div className="breed-grid">
         {breeds.map((breed) => (
@@ -21,8 +23,8 @@ const AtopyForm: React.FC<AtopyFormProps> = ({ breeds, selectedId, onSelect }) =
             className={`breed-btn ${selectedId === breed.id ? 'active' : ''}`}
             onClick={() => onSelect(breed.id)}
           >
-            <span className="breed-name-ko">{breed.ko}</span>
-            <span className="breed-name-en">{breed.en}</span>
+            <span className="breed-name-ko">{en ? breed.en : breed.ko}</span>
+            {!en && <span className="breed-name-en">{breed.en}</span>}
           </button>
         ))}
       </div>

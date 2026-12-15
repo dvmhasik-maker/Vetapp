@@ -1,6 +1,7 @@
 import React from 'react';
 import type { CatInput } from '../../types';
 import { NumField, SelectField, StringKey, YesNoField } from './CatFields';
+import { useTr } from '../../ui';
 
 interface Props {
   input: CatInput;
@@ -9,13 +10,14 @@ interface Props {
 
 /** 기본 정보 · 임상 정보(병기 C/D) */
 const CatClinicalSection: React.FC<Props> = ({ input, onChange }) => {
+  const tr = useTr();
   const f = { input, onChange };
   const hadChf = input.chfStatus === '현재' || input.chfStatus === '과거';
 
   return (
     <>
       <div className="tool-card-container">
-        <div className="tool-card-title">⚖️ 기본 정보</div>
+        <div className="tool-card-title">{tr('⚖️ 기본 정보')}</div>
         <div className="echo-field-grid">
           <NumField id="weight" label="체중 (kg)" placeholder="예: 5.0" {...f} />
           <NumField id="HR" label="HR (bpm)" {...f} />
@@ -24,7 +26,7 @@ const CatClinicalSection: React.FC<Props> = ({ input, onChange }) => {
       </div>
 
       <div className="tool-card-container">
-        <div className="tool-card-title">🩺 임상 정보 <span className="cat-card-sub">Stage C·D 판정에 사용</span></div>
+        <div className="tool-card-title">{tr('🩺 임상 정보')} <span className="cat-card-sub">{tr('Stage C·D 판정에 사용')}</span></div>
         <div className="echo-field-grid">
           <SelectField id="chfStatus" label="울혈성 심부전 (CHF)" hint="폐수종·흉수" options={['없음', '현재', '과거']} {...f} />
           <YesNoField id="ateHistory" label="대동맥 혈전색전증 (ATE) 병력" {...f} />

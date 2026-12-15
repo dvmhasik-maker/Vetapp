@@ -187,9 +187,9 @@ const NeuroGuide: React.FC = () => {
         <p><strong>안구진탕(Nystagmus)</strong></p>
         <ul className="guide-list">
           <li><strong>생리적(정상) 안구진탕:</strong> 머리가 도는 방향으로 안구가 리듬감 있게 움직임(Doll's eye). 소실 시 전정계 또는 CN 3·4·6 이상 의심.</li>
-          <li><strong>수직(Vertical):</strong> 중추신경계 병변 의심.</li>
-          <li><strong>수평(Horizontal):</strong> 말초신경계 병변 의심.</li>
-          <li><strong>Positional:</strong> 비정상 자세에서 유발. 말초신경계 병변과 관련된다고 알려져 있으나 민감도는 높지 않음.</li>
+          <li><strong>수직(Vertical):</strong> 중추(뇌간·소뇌) 병변을 강하게 시사.</li>
+          <li><strong>수평·회전(Horizontal/Rotary):</strong> 말초 전정 질환에서 전형적이며 빠른 상(fast phase)은 병변 반대쪽을 향함. 단, 중추 병변에서도 나타날 수 있음. 안정 시 안진 빈도 ≥ 66회/분은 말초성을 지지.</li>
+          <li><strong>체위성(Positional):</strong> 머리 위치를 바꿀 때 유발되며 말초·중추 모두에서 나타날 수 있음(만성 말초 질환 포함). <strong>머리 위치에 따라 방향이 바뀌면</strong> 중추성을 의심하지만, 단독 소견으로 국소화하지 말고 자세반응 결손·의식 변화·다른 뇌신경 이상과 함께 판단.</li>
         </ul>
         <p className="guide-note">※ 사시(Strabismus)는 CN 3·4·6 중 마비된 신경이 지배하는 근육의 <strong>반대 방향</strong>으로 안구가 치우치는 형태로 나타납니다.</p>
       </section>

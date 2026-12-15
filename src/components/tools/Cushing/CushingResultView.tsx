@@ -1,5 +1,7 @@
 import React from 'react';
 import { CushingResult } from './types';
+import { useText } from '../../../i18n/lang';
+import { CUSHING_TEXT } from './i18n';
 
 interface CushingResultViewProps {
   result: CushingResult;
@@ -8,19 +10,20 @@ interface CushingResultViewProps {
 
 const CushingResultView: React.FC<CushingResultViewProps> = ({ result, resultRef }) => {
   const { banner } = result;
+  const t = useText(CUSHING_TEXT);
 
   return (
     <div className="result-container-cushing" ref={resultRef}>
       <div className="tool-card-container">
-        <div className="tool-card-title">📊 분석 결과 리포트</div>
+        <div className="tool-card-title">{t.resultTitle}</div>
 
         {/* 환자 요약 */}
         <div className="patient-bar-cushing">
           <div className="pb-info">
-            <span>이름: <strong>{result.patientInfo.name || '-'}</strong></span>
-            <span>품종: {result.patientInfo.breed || '-'}</span>
-            <span>성별: {result.patientInfo.sex || '-'}</span>
-            <span>나이: {result.patientInfo.age || '-'}</span>
+            <span>{t.name}: <strong>{result.patientInfo.name || '-'}</strong></span>
+            <span>{t.breed}: {result.patientInfo.breed || '-'}</span>
+            <span>{t.sex}: {(result.patientInfo.sex && t.sexes[result.patientInfo.sex]) || result.patientInfo.sex || '-'}</span>
+            <span>{t.age}: {result.patientInfo.age || '-'}</span>
           </div>
           <span className="date-poison">{result.date}</span>
         </div>
@@ -28,15 +31,15 @@ const CushingResultView: React.FC<CushingResultViewProps> = ({ result, resultRef
         {/* 입력 정보 요약 */}
         <div className="input-summary-cushing">
           <div className="summary-row">
-            <span className="label">검사 방법</span>
+            <span className="label">{t.method}</span>
             <span className="value">{result.mode === 'acth' ? 'ACTH Stimulation Test' : 'Pre-Pill Cortisol'}</span>
           </div>
           <div className="summary-row">
-            <span className="label">임상 증상</span>
+            <span className="label">{t.clinical}</span>
             <span className="value">{result.clinLabel}</span>
           </div>
           <div className="summary-row">
-            <span className="label">코르티솔 수치</span>
+            <span className="label">{t.cortisol}</span>
             <span className="value">
               <strong>{result.cortisol.toFixed(2)} ug/dL</strong> 
               <small>({(result.cortisol * 27.59).toFixed(0)} nmol/L)</small>
@@ -63,7 +66,7 @@ const CushingResultView: React.FC<CushingResultViewProps> = ({ result, resultRef
           <div className="recheck-card-cushing">
             <div className="rc-title">
               <span className="rc-icon">🔁</span>
-              <span>재검 결과에 따른 조치</span>
+              <span>{t.recheckTitle}</span>
             </div>
             <div className="rc-rows">
               {banner.recheckTable.map((row, idx) => (
@@ -77,7 +80,7 @@ const CushingResultView: React.FC<CushingResultViewProps> = ({ result, resultRef
         )}
 
         <div className="ref-label-poison">
-          ※ 본 분석은 Ettinger's Textbook of Veterinary Internal Medicine 9th ed. 가이드라인을 기반으로 하며, 최종 판단은 수의사의 임상적 판단에 따릅니다.
+          {t.disclaimer}
         </div>
       </div>
 

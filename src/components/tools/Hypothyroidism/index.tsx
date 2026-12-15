@@ -1,6 +1,9 @@
 import React from 'react';
-import { ChevronLeft, ClipboardList, Activity } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ClipboardList, Activity } from 'lucide-react';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { HYPO_TEXT } from './i18n';
+import HypoGuideEn from './HypoGuideEn';
 import { useHypoLogic } from './useHypoLogic';
 import DiagnosisForm from './DiagnosisForm';
 import ResultView from './ResultView';
@@ -11,7 +14,10 @@ import { useSEO } from '../../common/useSEO';
 import HypoGuide from './HypoGuide';
 
 const Hypothyroidism: React.FC = () => {
-  useSEO('갑기저', '갑상선 호르몬 검사 수치와 임상 증상을 바탕으로 강아지 갑상선 기능 저하증 가능성을 체계적으로 평가하세요.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = HYPO_TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     mode,
     setMode,
@@ -30,24 +36,20 @@ const Hypothyroidism: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🦋</div>
         <div>
-          <h1>반려견 갑상선기능저하증 진단 및 관리 분석기</h1>
-          <p>Canine Hypothyroidism Diagnosis & Management Analyzer</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/hypothyroidism"
         description="TT4·fT4·TSH 복합 지표 해석, ESS 감별 진단, Levothyroxine 투여와 모니터링 원칙을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -56,13 +58,13 @@ const Hypothyroidism: React.FC = () => {
             className={`tab-btn-tool ${mode === 'diag' ? 'active' : ''}`} 
             onClick={() => { setMode('diag'); setResult(null); }}
           >
-            <ClipboardList size={18} style={{ marginRight: '6px' }} /> 1단계 초기 진단
+            <ClipboardList size={18} style={{ marginRight: '6px' }} /> {t.tabDiag}
           </button>
           <button 
             className={`tab-btn-tool ${mode === 'manage' ? 'active' : ''}`} 
             onClick={() => { setMode('manage'); setResult(null); }}
           >
-            <Activity size={18} style={{ marginRight: '6px' }} /> 2단계 치료 관리
+            <Activity size={18} style={{ marginRight: '6px' }} /> {t.tabManage}
           </button>
         </div>
 
@@ -92,7 +94,7 @@ const Hypothyroidism: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <HypoGuide />
+          {en ? <HypoGuideEn /> : <HypoGuide />}
         </ToolGuideSection>
       </div>
 

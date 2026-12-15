@@ -1,6 +1,8 @@
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { NEURO_TEXT } from './i18n';
+import NeuroGuideEn from './NeuroGuideEn';
 import { useNeuroLogic } from './useNeuroLogic';
 import NeuroForm from './NeuroForm';
 import NeuroResultView from './NeuroResultView';
@@ -11,7 +13,10 @@ import { useSEO } from '../../common/useSEO';
 import NeuroGuide from './NeuroGuide';
 
 const Neurological: React.FC = () => {
-  useSEO('신경증상', '반려동물의 신경계 검사 결과를 입력하여 국소화 진단 및 신경학적 평가를 지원합니다.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = NEURO_TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     patient,
     setPatient,
@@ -26,24 +31,20 @@ const Neurological: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🧠</div>
         <div>
-          <h1>신경계 병변 국소화 보조 도구</h1>
-          <p>신경 증상 기반 병변 위치 감별 (Neuro-Localization)</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/neurological"
         description="UMN vs LMN 감별, 척수 해부학적 국소화 원칙, 심부통증 소실 시 응급 판단 기준을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -69,7 +70,7 @@ const Neurological: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <NeuroGuide />
+          {en ? <NeuroGuideEn /> : <NeuroGuide />}
         </ToolGuideSection>
       </div>
 

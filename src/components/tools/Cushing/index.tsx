@@ -1,5 +1,7 @@
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { CUSHING_TEXT } from './i18n';
+import CushingGuideEn from './CushingGuideEn';
 import { useCushingLogic } from './useCushingLogic';
 import CushingForm from './CushingForm';
 import CushingResultView from './CushingResultView';
@@ -11,7 +13,10 @@ import { useSEO } from '../../common/useSEO';
 import CushingGuide from './CushingGuide';
 
 const Cushing = () => {
-  useSEO('쿠싱', 'Trilostane 치료 중인 강아지의 ACTH 자극 시험 및 Pre-Pill Cortisol 결과를 해석하여 쿠싱 증후군 관리 효율을 높여보세요.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = CUSHING_TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     mode, setMode, patientInfo, handlePatientChange, values, setValues, setToxValue,
     executeAnalysis, result, setResult, resultRef, saveImg
@@ -25,24 +30,20 @@ const Cushing = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <header className="page-header-tool-white">
         <div className="icon">🐶</div>
         <div>
-          <h1>강아지 쿠싱 관리 분석기</h1>
-          <p>Trilostane 치료 중 모니터링 (Ettinger 9th ed. 기반)</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </header>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/cushing"
         description="쿠싱 증후군의 원인·증상, PDH vs AT 확진 검사 전략, 트릴로스탄 모니터링 프로토콜을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
@@ -52,14 +53,14 @@ const Cushing = () => {
             onClick={() => handleModeSwitch('acth')}
           >
             ACTH Stimulation
-            <small>Post Cortisol 기준</small>
+            <small>{t.tabActhSub}</small>
           </button>
           <button 
             className={`tab-btn-tool ${mode === 'prepill' ? 'active' : ''}`}
             onClick={() => handleModeSwitch('prepill')}
           >
             Pre-Pill Cortisol
-            <small>복약 직전 채혈 기준</small>
+            <small>{t.tabPreSub}</small>
           </button>
         </div>
 
@@ -86,7 +87,7 @@ const Cushing = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <CushingGuide />
+          {en ? <CushingGuideEn /> : <CushingGuide />}
         </ToolGuideSection>
       </div>
 

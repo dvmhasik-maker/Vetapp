@@ -5,18 +5,22 @@ interface CatObesityFormProps {
   setLegInput: (v: string) => void;
 }
 
+import { useText } from '../../../i18n/lang';
+import { CAT_OBESITY_TEXT } from './i18n';
+
 const CatObesityForm: React.FC<CatObesityFormProps> = ({
   chestInput, setChestInput, legInput, setLegInput
 }) => {
+  const t = useText(CAT_OBESITY_TEXT);
   return (
     <div className="cat-obesity-form-container">
       <div className="tool-card-container">
-        <div className="tool-card-title">📏 체형 측정값 입력</div>
+        <div className="tool-card-title">{t.formTitle}</div>
 
         <div className="input-group-cat">
           <label className="input-label-cat">
-            ① 몸통(가슴) 둘레
-            <small>9번째 갈비뼈 위치의 둘레</small>
+            {t.chest}
+            <small>{t.chestHint}</small>
           </label>
           <div className="input-wrap-cat-large">
             <input
@@ -34,8 +38,8 @@ const CatObesityForm: React.FC<CatObesityFormProps> = ({
 
         <div className="input-group-cat">
           <label className="input-label-cat">
-            ② 뒷다리 길이
-            <small>무릎에서 뒷발꿈치까지</small>
+            {t.leg}
+            <small>{t.legHint}</small>
           </label>
           <div className="input-wrap-cat-large">
             <input

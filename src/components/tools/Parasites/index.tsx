@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ShieldAlert, Info } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ShieldAlert, Info } from 'lucide-react';
+import ToolNav from '../../common/ToolNav';
+import { useLang, useText } from '../../../i18n/lang';
+import { localizeParasite } from './data.en';
+import ParasiteGuideEn from './ParasiteGuideEn';
 import { useParasitesLogic } from './useParasitesLogic';
 import { parasiteData } from './data';
 import ToolArticleLink from '../../common/ToolArticleLink';
@@ -9,7 +12,27 @@ import AdSlot from '../../common/AdSlot';
 import { useSEO } from '../../common/useSEO';
 import ParasiteGuide from './ParasiteGuide';
 
+const TEXT = {
+  ko: {
+    seo: ['기생충', '반려동물의 생활 환경과 기생충 노출 위험을 분석하여 적절한 구충제 처방과 관리 가이드를 확인하세요.'],
+    title: '기생충 치료법 가이드', subtitle: 'CAPC 가이드라인 종합 프로토콜', select: '📋 대상 기생충 선택',
+    video: '현미경 영상 (Video)', micro: '현미경 소견', loading: '이미지 최적화 중...', error: '이미지를 불러올 수 없습니다.',
+    blocked: '네트워크 환경에 의해 차단되었을 수 있습니다.', retry: '다시 시도', original: '원본 보기',
+    sci: '학명:', dog: '🐶 개 (Canine)', cat: '🐱 고양이 (Feline)', site: '부위', treatment: '치료법',
+    notice: '임상 위험성 관리 (Clinical Notice)', notices: ['고양이에게 개 전용 외부기생충약(퍼메트린 함유) 절대 금기.', '인수공통감염 유의: 접촉 시 위생 장갑 착용 권장.'],
+  },
+  en: {
+    seo: ['Parasite Treatment Guide', 'Veterinary parasite treatment protocols for dogs and cats based on CAPC guidelines — Giardia, Tritrichomonas, whipworms, hookworms, roundworms, tapeworms, mites and ticks.'],
+    title: 'Parasite Treatment Guide', subtitle: 'Treatment protocols based on CAPC guidelines', select: '📋 Select a parasite',
+    video: 'Microscopy video', micro: 'Microscopy', loading: 'Loading image...', error: 'The image could not be loaded.',
+    blocked: 'It may be blocked by your network.', retry: 'Retry', original: 'Open original',
+    sci: 'Scientific name:', dog: '🐶 Dog (Canine)', cat: '🐱 Cat (Feline)', site: 'Site', treatment: 'Treatment',
+    notice: 'Clinical notice', notices: ['Never use canine ectoparasiticides containing permethrin on cats.', 'Zoonotic risk: wear gloves when handling.'],
+  },
+};
+
 const ParasiteMedia: React.FC<{ url: string; videoUrl?: string; alt: string; description: string; magnification: string }> = ({ url, videoUrl, alt, description, magnification }) => {
+  const t = useText(TEXT);
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [retryCount, setRetryCount] = useState(0);
 
@@ -29,7 +52,7 @@ const ParasiteMedia: React.FC<{ url: string; videoUrl?: string; alt: string; des
     <div className="microscope-image-container">
       <div className="microscope-image-header">
         <span className="magnification-badge">{magnification}</span>
-        <span className="image-label">🔬 {videoUrl ? '현미경 영상 (Video)' : '현미경 소견'}</span>
+        <span className="image-label">🔬 {videoUrl ? t.video : t.micro}</span>
       </div>
       <div className="image-wrapper">
         {videoUrl ? (
@@ -45,14 +68,14 @@ const ParasiteMedia: React.FC<{ url: string; videoUrl?: string; alt: string; des
           />
         ) : (
           <>
-            {status === 'loading' && <div className="image-loading-placeholder">이미지 최적화 중...</div>}
+            {status === 'loading' && <div className="image-loading-placeholder">{t.loading}</div>}
             {status === 'error' && (
               <div className="image-loading-placeholder error">
-                이미지를 불러올 수 없습니다.<br/>
-                <small style={{fontSize: '0.7rem', color: '#94a3b8', marginTop: '5px'}}>네트워크 환경에 의해 차단되었을 수 있습니다.</small>
+                {t.error}<br/>
+                <small style={{fontSize: '0.7rem', color: '#94a3b8', marginTop: '5px'}}>{t.blocked}</small>
                 <div style={{display: 'flex', gap: '8px', marginTop: '10px'}}>
-                  <button onClick={() => setRetryCount(prev => prev + 1)} className="retry-btn">다시 시도</button>
-                  <a href={url} target="_blank" rel="noreferrer" className="retry-btn" style={{background: '#94a3b8', textDecoration: 'none'}}>원본 보기</a>
+                  <button onClick={() => setRetryCount(prev => prev + 1)} className="retry-btn">{t.retry}</button>
+                  <a href={url} target="_blank" rel="noreferrer" className="retry-btn" style={{background: '#94a3b8', textDecoration: 'none'}}>{t.original}</a>
                 </div>
               </div>
             )}
@@ -74,40 +97,40 @@ const ParasiteMedia: React.FC<{ url: string; videoUrl?: string; alt: string; des
 };
 
 const Parasites: React.FC = () => {
-  useSEO('기생충', '반려동물의 생활 환경과 기생충 노출 위험을 분석하여 적절한 구충제 처방과 관리 가이드를 확인하세요.');
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = TEXT[lang];
+  useSEO(t.seo[0], t.seo[1]);
   const {
     selectedParasite,
     resultRef,
     handleParasiteClick
   } = useParasitesLogic();
 
-  const sortedData = [...parasiteData].sort((a, b) => a.ko.localeCompare(b.ko, 'ko'));
+  const sortedData = [...parasiteData].sort((a, b) => (en ? a.en.localeCompare(b.en, 'en') : a.ko.localeCompare(b.ko, 'ko')));
+  const sel = selectedParasite ? localizeParasite(selectedParasite, lang) : null;
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🔬</div>
         <div>
-          <h1>기생충 치료법 가이드</h1>
-          <p>CAPC 가이드라인 종합 프로토콜</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {!en && <ToolArticleLink
         articlePath="/articles/parasites"
         description="심장사상충·지알디아·외부기생충의 임상 특징과 CAPC 기반 예방·치료 프로토콜을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content-standard">
 
         <div className="tool-card-container">
-          <div className="tool-card-title">📋 대상 기생충 선택</div>
+          <div className="tool-card-title">{t.select}</div>
           <div className="tag-grid-refined">
             {sortedData.map((p, idx) => (
               <button 
@@ -115,54 +138,54 @@ const Parasites: React.FC = () => {
                 className={`refined-tag ${selectedParasite?.ko === p.ko ? 'active' : ''}`}
                 onClick={() => handleParasiteClick(p)}
               >
-                🦠 {p.ko.split(' ')[0]}
+                🦠 {en ? p.en : p.ko.split(' ')[0]}
               </button>
             ))}
           </div>
         </div>
 
-        {selectedParasite && (
+        {sel && (
           <div className="result-outer-container" ref={resultRef}>
             <div className="result-header-area">
               <h2 className="main-result-title">
-                🦠 {selectedParasite.ko}
+                🦠 {en ? sel.en : sel.ko}
               </h2>
-              <p className="sub-result-title">{selectedParasite.en}</p>
-              <p className="sci-name">학명: {selectedParasite.sci}</p>
+              {!en && <p className="sub-result-title">{sel.en}</p>}
+              <p className="sci-name">{t.sci} {sel.sci}</p>
             </div>
 
-            {selectedParasite.image && (
+            {sel.image && (
               <ParasiteMedia 
-                url={selectedParasite.image.url}
-                videoUrl={selectedParasite.image.videoUrl}
-                alt={selectedParasite.ko}
-                description={selectedParasite.image.description}
-                magnification={selectedParasite.image.magnification}
+                url={sel.image.url}
+                videoUrl={sel.image.videoUrl}
+                alt={en ? sel.en : sel.ko}
+                description={sel.image.description}
+                magnification={sel.image.magnification}
               />
             )}
 
             <div className="protocol-stack">
               <div className="protocol-box dog">
                 <div className="protocol-label">
-                  🐶 개 (Canine)
+                  {t.dog}
                 </div>
                 <div className="protocol-content">
-                  <div className="mini-label">부위</div>
-                  <p><b>{selectedParasite.dog.site}</b></p>
-                  <div className="mini-label" style={{ marginTop: '12px' }}>치료법</div>
-                  <div dangerouslySetInnerHTML={{ __html: selectedParasite.dog.treatment }} />
+                  <div className="mini-label">{t.site}</div>
+                  <p><b>{sel.dog.site}</b></p>
+                  <div className="mini-label" style={{ marginTop: '12px' }}>{t.treatment}</div>
+                  <div dangerouslySetInnerHTML={{ __html: sel.dog.treatment }} />
                 </div>
               </div>
 
               <div className="protocol-box cat">
                 <div className="protocol-label">
-                  🐱 고양이 (Feline)
+                  {t.cat}
                 </div>
                 <div className="protocol-content">
-                  <div className="mini-label">부위</div>
-                  <p><b>{selectedParasite.cat.site}</b></p>
-                  <div className="mini-label" style={{ marginTop: '12px' }}>치료법</div>
-                  <div dangerouslySetInnerHTML={{ __html: selectedParasite.cat.treatment }} />
+                  <div className="mini-label">{t.site}</div>
+                  <p><b>{sel.cat.site}</b></p>
+                  <div className="mini-label" style={{ marginTop: '12px' }}>{t.treatment}</div>
+                  <div dangerouslySetInnerHTML={{ __html: sel.cat.treatment }} />
                 </div>
               </div>
             </div>
@@ -170,10 +193,9 @@ const Parasites: React.FC = () => {
             <div className="clinical-notice">
               <ShieldAlert size={20} className="notice-icon" />
               <div className="notice-text">
-                <strong>임상 위험성 관리 (Clinical Notice)</strong>
+                <strong>{t.notice}</strong>
                 <ul>
-                  <li>고양이에게 개 전용 외부기생충약(퍼메트린 함유) 절대 금기.</li>
-                  <li>인수공통감염 유의: 접촉 시 위생 장갑 착용 권장.</li>
+                  {t.notices.map(n => <li key={n}>{n}</li>)}
                 </ul>
               </div>
             </div>
@@ -187,7 +209,7 @@ const Parasites: React.FC = () => {
         <AdSlot className="mt-8" />
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <ParasiteGuide />
+          {en ? <ParasiteGuideEn /> : <ParasiteGuide />}
         </ToolGuideSection>
       </div>
 

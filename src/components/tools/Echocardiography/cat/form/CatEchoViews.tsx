@@ -1,6 +1,7 @@
 import React from 'react';
 import type { CatInput } from '../../types';
 import { NumField, SelectField, StringKey, YesNoField } from './CatFields';
+import { useTr } from '../../ui';
 
 interface Props {
   input: CatInput;
@@ -16,15 +17,16 @@ const LV_FORM_COLUMNS = [
 
 /** 심초음파 영상별 입력 */
 const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
+  const tr = useTr();
   const f = { input, onChange };
 
   return (
     <div className="tool-card-container">
-      <div className="tool-card-title">🫀 심초음파 측정</div>
+      <div className="tool-card-title">{tr('🫀 심초음파 측정')}</div>
 
       <div className="cat-title">RPLA4C</div>
       <div className="pf">
-        <label>LV 형태</label>
+        <label>{tr('LV 형태')}</label>
         <div className="lv-form-grid">
           {LV_FORM_COLUMNS.map((col, i) => (
             <div className="lv-col" key={i}>
@@ -102,7 +104,7 @@ const CatEchoViews: React.FC<Props> = ({ input, onChange, onToggleForm }) => {
       </div>
 
       <details className="cat-advanced">
-        <summary>고급 측정 (선택) — ET · PEP</summary>
+        <summary>{tr('고급 측정 (선택) — ET · PEP')}</summary>
         <div className="echo-field-grid">
           <NumField id="ET" label="ET (ms)" {...f} />
           <NumField id="PEP" label="PEP (ms)" {...f} />

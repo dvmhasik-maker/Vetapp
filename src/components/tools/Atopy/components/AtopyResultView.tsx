@@ -1,6 +1,13 @@
 import React from 'react';
 import { AtopyBreed } from '../types';
-import { atopyGeneralStats } from '../data';
+import { atopyGeneralStats as statsKo } from '../data';
+import { atopyGeneralStatsEn, localizeBreed } from '../data.en';
+import { useLang } from '../../../../i18n/lang';
+
+const TEXT = {
+  ko: { noPattern: '특이 패턴 없음', map: '호발 부위 매핑 (Atopy Map)', alt: '아토피 호발부위', noImg: '이미지 파일을 찾을 수 없습니다.', legend: '병변 발생 빈도 (Prevalence)', sites: '주요 호발 부위 (Predilection Sites)', features: '논문 기반 임상 특징 (Clinical Features)', tips: '권장 관리 포인트 (Management Tip)', s1: '평균 발병 연령', s2: '성별 유병률', ranking: '전체 부위별 호발 순위' },
+  en: { noPattern: 'No specific pattern', map: 'Atopy map', alt: 'atopic dermatitis predilection sites', noImg: 'Image file not found.', legend: 'Lesion prevalence', sites: 'Predilection sites', features: 'Clinical features (from the study)', tips: 'Management tips', s1: 'Study population', s2: 'Breeds analyzed', ranking: 'Overall ranking of affected sites' },
+};
 
 interface AtopyResultViewProps {
   breed: AtopyBreed;
@@ -8,9 +15,14 @@ interface AtopyResultViewProps {
 }
 
 const AtopyResultView: React.FC<AtopyResultViewProps> = ({
-  breed,
+  breed: breedRaw,
   resultRef
 }) => {
+  const lang = useLang();
+  const en = lang === 'en';
+  const t = TEXT[lang];
+  const breed = localizeBreed(breedRaw, lang);
+  const atopyGeneralStats = en ? atopyGeneralStatsEn : statsKo;
   return (
     <div className="atopy-result-container" ref={resultRef}>
       {/* Header Bar */}
@@ -18,9 +30,9 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
         <div>
           <span className="header-sub">{breed.en} Atopy Analysis</span>
           <div className="title-row">
-            <h3 className="header-title">{breed.ko}</h3>
+            <h3 className="header-title">{en ? breed.en : breed.ko}</h3>
             {!breed.isSignificant && (
-              <span className="pattern-badge">특이 패턴 없음</span>
+              <span className="pattern-badge">{t.noPattern}</span>
             )}
           </div>
         </div>
@@ -31,13 +43,13 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
         
         {/* Top: Large Map Image & Legend */}
         <div className="map-section-full">
-          <div className="section-label">호발 부위 매핑 (Atopy Map)</div>
+          <div className="section-label">{t.map}</div>
           
           <div className="image-and-legend">
             <div className="image-wrapper-large">
               <img 
                 src={breed.img} 
-                alt={`${breed.ko} 아토피 호발부위`}
+                alt={`${en ? breed.en : breed.ko} ${t.alt}`}
                 className="atopy-map-img-large"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
@@ -49,7 +61,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
               <div className="image-placeholder-large" style={{ display: 'none' }}>
                 <span className="placeholder-icon">🖼️</span>
                 <p className="placeholder-text">
-                  이미지 파일을 찾을 수 없습니다.<br />
+                  {t.noImg}<br />
                   <span className="filename">{breed.img.split('/').pop()}</span>
                 </p>
               </div>
@@ -57,7 +69,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
 
             {/* Legend */}
             <div className="prevalence-legend">
-              <div className="legend-title">병변 발생 빈도 (Prevalence)</div>
+              <div className="legend-title">{t.legend}</div>
               <div className="legend-items">
                 <div className="legend-item">
                   <span className="color-box p-100"></span>
@@ -84,7 +96,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
         <div className="report-section-full">
           <div className="info-card">
             <div className="info-title sites-title">
-              <span className="icon">📍</span> 주요 호발 부위 (Predilection Sites)
+              <span className="icon">📍</span> {t.sites}
             </div>
             <div className="info-content sites-text">
               {breed.sites}
@@ -94,7 +106,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
           <div className="report-grid-sub">
             <div className="info-card">
               <div className="info-title features-title">
-                <span className="icon">📝</span> 논문 기반 임상 특징 (Clinical Features)
+                <span className="icon">📝</span> {t.features}
               </div>
               <div className="info-content">
                 <ul className="list-style-common features-list">
@@ -107,7 +119,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
 
             <div className="info-card">
               <div className="info-title tips-title">
-                <span className="icon">💡</span> 권장 관리 포인트 (Management Tip)
+                <span className="icon">💡</span> {t.tips}
               </div>
               <div className="info-content">
                 <ul className="list-style-common tips-list">
@@ -127,16 +139,16 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
           </div>
           <div className="stats-grid">
             <div className="stats-item">
-              <div className="stats-label">평균 발병 연령</div>
+              <div className="stats-label">{t.s1}</div>
               <div className="stats-value">{atopyGeneralStats.meanAge}</div>
             </div>
             <div className="stats-item">
-              <div className="stats-label">성별 유병률</div>
+              <div className="stats-label">{t.s2}</div>
               <div className="stats-value">{atopyGeneralStats.genderRatio}</div>
             </div>
           </div>
           <div className="stats-ranking">
-            <div className="ranking-label">전체 부위별 호발 순위</div>
+            <div className="ranking-label">{t.ranking}</div>
             <div className="ranking-list">
               {atopyGeneralStats.rankings.map((r, i) => (
                 <div key={i} className="ranking-row">
@@ -146,7 +158,7 @@ const AtopyResultView: React.FC<AtopyResultViewProps> = ({
                   </div>
                   <div className="ranking-data">
                     <div className="ranking-bar-wrapper">
-                      <div className="ranking-bar" style={{ width: r.rate.includes('~') ? r.rate.split('~')[1].replace(/[^0-9]/g, '') + '%' : r.rate }}></div>
+                      <div className="ranking-bar" style={{ width: /[~–]/.test(r.rate) ? r.rate.split(/[~–]/)[1].replace(/[^0-9]/g, '') + '%' : r.rate }}></div>
                     </div>
                     <span className="ranking-rate">{r.rate}</span>
                   </div>

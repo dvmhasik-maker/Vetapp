@@ -1,10 +1,15 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import { NeuroResult, PatientData, RankResult } from './types';
 import { symptomData } from './data';
 import { saveImageFile, buildSaveFilename } from '../../common/saveImageFile';
+import { useLang } from '../../../i18n/lang';
+import { NEURO_TEXT } from './i18n';
+import { regionLabel, symptomText } from './data.en';
 
 export const useNeuroLogic = () => {
+  const lang = useLang();
+  const t = NEURO_TEXT[lang];
   const [patient, setPatient] = useState<PatientData>({
     name: '',
     breed: '',
@@ -16,6 +21,9 @@ export const useNeuroLogic = () => {
   
   const resultRef = useRef<HTMLDivElement>(null);
   const captureRef = useRef<HTMLDivElement>(null);
+
+  // 결과 문구는 분석 시점 언어로 만들어지므로 언어가 바뀌면 지운다
+  useEffect(() => { setResult(null); }, [lang]);
 
   const toggleSymptom = (id: string) => {
     setSelectedSymptoms(prev => 
@@ -29,7 +37,7 @@ export const useNeuroLogic = () => {
 
   const localizeLesion = () => {
     if (selectedSymptomIds.length === 0) {
-      alert('관찰되는 이상 증상을 최소 1개 이상 선택해 주세요.');
+      alert(t.needSign);
       return;
     }
 
@@ -48,7 +56,7 @@ export const useNeuroLogic = () => {
     const selectedTexts: string[] = [];
 
     selectedSymptoms.forEach(s => {
-      const text = s.text;
+      const text = symptomText(s.id, s.text, lang);
       selectedTexts.push(text);
       totalInteractions += 1;
 
@@ -82,8 +90,8 @@ export const useNeuroLogic = () => {
 
       // 4. Special: Menace Fail (Brainstem path)
       if (s.isMenaceFail) {
-        scoreMap['좌측 뇌간'].score += 1; scoreMap['좌측 뇌간'].matches.push(`${text} (위협반사 경로 이상)`);
-        scoreMap['우측 뇌간'].score += 1; scoreMap['우측 뇌간'].matches.push(`${text} (위협반사 경로 이상)`);
+        scoreMap['좌측 뇌간'].score += 1; scoreMap['좌측 뇌간'].matches.push(`${text} ${t.menacePath}`);
+        scoreMap['우측 뇌간'].score += 1; scoreMap['우측 뇌간'].matches.push(`${text} ${t.menacePath}`);
         totalInteractions += 1;
       }
     });
@@ -92,7 +100,7 @@ export const useNeuroLogic = () => {
       .map(key => {
         const pct = Math.min(100, Math.round((scoreMap[key].score / totalInteractions) * 100));
         return {
-          name: key,
+          name: regionLabel(key, lang),
           score: scoreMap[key].score,
           pct,
           matches: scoreMap[key].matches
@@ -106,7 +114,7 @@ export const useNeuroLogic = () => {
       topRanks: sorted,
       selectedSymptoms: selectedTexts,
       totalInteractions,
-      date: new Date().toLocaleDateString('ko-KR')
+      date: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ko-KR')
     });
 
     setTimeout(() => {
@@ -117,7 +125,7 @@ export const useNeuroLogic = () => {
   const saveImg = () => {
     if (!resultRef.current) return;
     html2canvas(resultRef.current, { background: '#f8fafc', scale: 2 } as any).then(canvas => {
-      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename('신경계분석', patient.name));
+      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(t.saveName, patient.name));
     });
   };
 

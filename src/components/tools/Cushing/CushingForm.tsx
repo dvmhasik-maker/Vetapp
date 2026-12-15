@@ -1,5 +1,7 @@
 import { Search, Camera } from 'lucide-react';
 import { CushingMode, PatientInfo, CushingValues } from './types';
+import { useText } from '../../../i18n/lang';
+import { CUSHING_TEXT } from './i18n';
 
 interface CushingFormProps {
   mode: CushingMode;
@@ -15,68 +17,66 @@ interface CushingFormProps {
 const CushingForm: React.FC<CushingFormProps> = ({
   mode, patientInfo, values, handlePatientChange, setToxValue, executeAnalysis, saveImg, result
 }) => {
+  const t = useText(CUSHING_TEXT);
   return (
     <div className="cushing-form-container">
       {/* 환자 정보 - 모바일에서 1열, PC에서 2열 배치 */}
       <div className="tool-card-container">
-        <div className="tool-card-title">🐾 환자 정보</div>
+        <div className="tool-card-title">{t.patient}</div>
         <div className="patient-grid">
           <div className="pf">
-            <label>이름</label>
-            <input type="text" id="pt_name" value={patientInfo.name} onChange={handlePatientChange} placeholder="예: 초코" />
+            <label>{t.name}</label>
+            <input type="text" id="pt_name" value={patientInfo.name} onChange={handlePatientChange} placeholder={t.namePh} />
           </div>
           <div className="pf">
-            <label>품종</label>
-            <input type="text" id="pt_breed" value={patientInfo.breed} onChange={handlePatientChange} placeholder="예: 푸들" />
+            <label>{t.breed}</label>
+            <input type="text" id="pt_breed" value={patientInfo.breed} onChange={handlePatientChange} placeholder={t.breedPh} />
           </div>
           <div className="pf">
-            <label>성별</label>
+            <label>{t.sex}</label>
             <select id="pt_sex" value={patientInfo.sex} onChange={handlePatientChange}>
-              <option value="">선택</option>
-              <option value="남">남</option>
-              <option value="중성화 남">중성화 남</option>
-              <option value="여">여</option>
-              <option value="중성화 여">중성화 여</option>
+              <option value="">{t.select}</option>
+              {Object.entries(t.sexes).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
             </select>
           </div>
           <div className="pf">
-            <label>나이</label>
-            <input type="text" id="pt_age" value={patientInfo.age} onChange={handlePatientChange} placeholder="예: 9세" />
+            <label>{t.age}</label>
+            <input type="text" id="pt_age" value={patientInfo.age} onChange={handlePatientChange} placeholder={t.agePh} />
           </div>
         </div>
       </div>
 
       <div className="tool-card-container">
         <div className="tool-card-title">
-          {mode === 'acth' ? '🧪 ACTH Stimulation Test 입력' : '💉 Pre-Pill Cortisol 입력'}
+          {mode === 'acth' ? t.inputActh : t.inputPre}
         </div>
 
-        <div className="cat-title">① 식욕 상태</div>
+        <div className="cat-title">{t.appetite}</div>
         <div className="opt-group-cushing">
           {mode === 'acth' && (
             <button className={`opt-btn-cushing ${values.food === 'dec' ? 'sel-food-dec' : ''}`} onClick={() => setToxValue('food', 'dec')}>
-              <strong>감소</strong><small>(구토·설사·허약)</small>
+              <strong>{t.food.dec}</strong><small>{t.decHint}</small>
             </button>
           )}
           <button className={`opt-btn-cushing ${values.food === 'norm' ? 'sel-food-norm' : ''}`} onClick={() => setToxValue('food', 'norm')}>
-            <strong>정상</strong>
+            <strong>{t.food.norm}</strong>
           </button>
           <button className={`opt-btn-cushing ${values.food === 'inc' ? 'sel-food-inc' : ''}`} onClick={() => setToxValue('food', 'inc')}>
-            <strong>증가</strong><small>(다식·헐떡임)</small>
+            <strong>{t.food.inc}</strong><small>{t.incHint}</small>
           </button>
         </div>
 
-        <div className="cat-title">② 다음다뇨 (PU/PD)</div>
+        <div className="cat-title">{t.pupdTitle}</div>
         <div className="opt-group-cushing">
           <button className={`opt-btn-cushing ${values.pupd === 'no' ? 'sel-pupd-no' : ''}`} onClick={() => setToxValue('pupd', 'no')}>
-            <strong>없음</strong>
+            <strong>{t.pupd.no}</strong>
           </button>
           <button className={`opt-btn-cushing ${values.pupd === 'yes' ? 'sel-pupd-yes' : ''}`} onClick={() => setToxValue('pupd', 'yes')}>
-            <strong>있음</strong>
+            <strong>{t.pupd.yes}</strong>
           </button>
         </div>
 
-        <div className="cat-title">③ {mode === 'acth' ? 'Post' : 'Pre-Pill'} Cortisol 값</div>
+        <div className="cat-title">{t.cortisolTitle(mode === 'acth' ? 'Post' : 'Pre-Pill')}</div>
         <div className="cortisol-input-row">
           <label>{mode === 'acth' ? 'Post' : 'Pre-Pill'} Cortisol</label>
           <div className="input-wrap-cushing">
@@ -93,11 +93,11 @@ const CushingForm: React.FC<CushingFormProps> = ({
 
         <div className="action-area-common">
           <button className="btn-primary-action" onClick={executeAnalysis}>
-            <Search size={20} /> 분석 실행하기
+            <Search size={20} /> {t.analyze}
           </button>
           {result && (
             <button className="btn-secondary-action" onClick={saveImg}>
-              <Camera size={20} /> 분석 결과 리포트 이미지 저장
+              <Camera size={20} /> {t.saveImg}
             </button>
           )}
         </div>

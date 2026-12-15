@@ -1,5 +1,7 @@
 import React from 'react';
 import { NeuroResult, PatientData } from './types';
+import { useText } from '../../../i18n/lang';
+import { NEURO_TEXT } from './i18n';
 
 interface NeuroResultViewProps {
   result: NeuroResult;
@@ -8,57 +10,58 @@ interface NeuroResultViewProps {
 }
 
 const NeuroResultView: React.FC<NeuroResultViewProps> = ({ result, patient, resultRef }) => {
+  const t = useText(NEURO_TEXT);
   return (
     <div className="result-col" ref={resultRef}>
       <div className="tool-card-container">
-        <div className="tool-card-title">📊 신경계 병변 위치 예측 결과</div>
+        <div className="tool-card-title">{t.resultTitle}</div>
         
         <div className="patient-bar">
-          <span><strong>🐾 환자</strong></span>
-          <span>이름: <strong>{patient.name || '-'}</strong></span>
-          <span>품종: {patient.breed || '-'}</span>
-          <span>성별: {patient.sex || '-'}</span>
-          <span>나이: {patient.age || '-'}</span>
+          <span><strong>{t.patientLabel}</strong></span>
+          <span>{t.name}: <strong>{patient.name || '-'}</strong></span>
+          <span>{t.breed}: {patient.breed || '-'}</span>
+          <span>{t.sex}: {(patient.sex && t.sexes[patient.sex]) || patient.sex || '-'}</span>
+          <span>{t.age}: {patient.age || '-'}</span>
           <span style={{ marginLeft: 'auto', color: '#aaa', fontSize: '.8rem' }}>📅 {result.date}</span>
         </div>
 
         <div className="input-summary">
-          <strong>관찰된 이상 증상 요약 ({result.selectedSymptoms.length}개 선택):</strong>
+          <strong>{t.summary(result.selectedSymptoms.length)}</strong>
           <ul>
             {result.selectedSymptoms.map((s, i) => <li key={i}>{s}</li>)}
           </ul>
         </div>
 
-        <h3>🎯 유력 병변 위치 및 방향 판정 순위</h3>
+        <h3>{t.ranking}</h3>
         <div className="score-rank-box">
           {result.topRanks.map((rg, idx) => {
             const rankIdx = idx + 1;
             const rankClass = rankIdx <= 3 ? `top-${rankIdx}` : 'rank-normal';
-            const icon = rankIdx === 1 ? '🚨 [1순위]' : (rankIdx === 2 ? '🔸 [2순위]' : (rankIdx === 3 ? '🔹 [3순위]' : '▪ [4순위]'));
+            const icon = t.rankIcon[Math.min(rankIdx, 4) - 1];
             
             return (
               <div key={idx} className={`rank-item ${rankClass}`}>
                 <div className="rank-header">
                   <span className="rank-title">{icon} <strong>{rg.name}</strong></span>
-                  <span className="rank-score">{rg.pct}% 일치 ({rg.score}/{result.totalInteractions}점)</span>
+                  <span className="rank-score">{t.match(rg.pct, rg.score, result.totalInteractions)}</span>
                 </div>
                 <div className="progress-bg">
                   <div className="progress-bar" style={{ width: `${rg.pct}%` }}></div>
                 </div>
-                <div className="matched-reasons"><strong>관련 징후:</strong> {rg.matches.join(', ')}</div>
+                <div className="matched-reasons"><strong>{t.related}</strong> {rg.matches.join(', ')}</div>
               </div>
             );
           })}
           
           {result.topRanks.length === 0 && (
             <p style={{ padding: '20px', textAlign: 'center', color: '#666' }}>
-              선택한 증상 조합으로 병변 위치를 유유추할 수 없습니다.
+              {t.none}
             </p>
           )}
         </div>
 
         <div className="ref-label">
-          ※ 본 분석기는 전뇌(대뇌) 교차 신호 및 후뇌/척수의 동측 특성을 기반으로 병변 방향을 추적합니다. 정밀 진단을 위해 MRI 촬영을 적극 권장합니다.
+          {t.disclaimer}
         </div>
       </div>
 

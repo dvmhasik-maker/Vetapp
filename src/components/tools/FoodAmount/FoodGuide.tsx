@@ -14,7 +14,7 @@ const FoodGuide: React.FC = () => {
       <section className="guide-section">
         <h4>2. 주요 계산 공식</h4>
         <ul className="guide-list">
-          <li><strong>RER (Resting Energy Requirement):</strong> 70 × (체중)^0.75. 안정 상태에서 생명을 유지하기 위한 최소 에너지입니다.</li>
+          <li><strong>RER (Resting Energy Requirement):</strong> 안정 상태에서 생명을 유지하기 위한 최소 에너지입니다. 이 계산기는 직선식 개 30 × 체중(kg) + 70 (2~45 kg에서 가장 정확), 고양이 40 × 체중(kg)을 사용합니다. 지수식 70 × 체중<sup>0.75</sup>도 대안으로 쓰입니다.</li>
           <li><strong>DER (Daily Energy Requirement):</strong> RER × 가중치(Factor). 활동량과 생리적 상태에 따라 가중치를 곱하여 최종 사료량을 결정합니다.</li>
         </ul>
       </section>

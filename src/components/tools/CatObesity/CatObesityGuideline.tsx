@@ -1,5 +1,7 @@
 import React from 'react';
 import { CatObesityResult } from './types';
+import { useText } from '../../../i18n/lang';
+import { CAT_OBESITY_TEXT } from './i18n';
 
 interface CatObesityGuidelineProps {
   result: CatObesityResult;
@@ -7,6 +9,7 @@ interface CatObesityGuidelineProps {
 
 const CatObesityGuideline: React.FC<CatObesityGuidelineProps> = ({ result }) => {
   const { banner } = result;
+  const t = useText(CAT_OBESITY_TEXT);
 
   return (
     <div className="cat-guideline-wrap">
@@ -24,7 +27,7 @@ const CatObesityGuideline: React.FC<CatObesityGuidelineProps> = ({ result }) => 
       </div>
 
       <div className="ref-label-cat">
-        ※ FBMI(Feline Body Mass Index)는 참고용 스크리닝 지표이며, 최종 비만 진단 및 관리 방침은 신체충실지수(BCS) 등 다른 소견과 함께 수의사의 임상적 판단에 따릅니다.
+        {t.disclaimer}
       </div>
 
       <style>{`

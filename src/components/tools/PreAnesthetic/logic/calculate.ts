@@ -7,8 +7,10 @@ import { protocolAdjustments } from './adjustments';
 import { recommendedTests } from './tests';
 import { fastingPlan } from './fasting';
 import { defibrillation, emergencyDrugs } from './emergencyDrugs';
+import { toEnglish } from './en';
+import type { Lang } from '../../../../i18n/lang';
 
-export const calculatePreAnesthetic = (input: PaInput): PaResult => {
+export const calculatePreAnesthetic = (input: PaInput, lang: Lang = 'ko'): PaResult => {
   const weight = num(input.weight);
   const labs = [...evaluateLabs(input), ...evaluateVitals(input)];
   const asa = suggestAsa(input, labs);
@@ -21,7 +23,7 @@ export const calculatePreAnesthetic = (input: PaInput): PaResult => {
   if (input.regurgitation === 'yes') tags.push('역류 위험');
   if (num(input.bcs) >= 8) tags.push('비만');
 
-  return {
+  const result: PaResult = {
     species: input.species,
     name: input.name,
     breed: input.breed,
@@ -35,6 +37,7 @@ export const calculatePreAnesthetic = (input: PaInput): PaResult => {
     fasting: fastingPlan(input),
     drugs: emergencyDrugs(input.species, weight),
     defib: defibrillation(weight),
-    date: new Date().toLocaleDateString('ko-KR'),
+    date: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ko-KR'),
   };
+  return lang === 'en' ? toEnglish(result) : result;
 };
