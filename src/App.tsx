@@ -62,6 +62,14 @@ function App() {
         <Route path="/cri" element={<CRI />} />
         <Route path="/obesity-dosing" element={<ObesityDosing />} />
 
+        {/* English (/en) — 앱은 '/'를 열므로 영향 없음 */}
+        <Route path="/en" element={<Dashboard />} />
+        <Route path="/en/fluid-therapy" element={<FluidTherapy />} />
+        <Route path="/en/cri" element={<CRI />} />
+        <Route path="/en/obesity-dosing" element={<ObesityDosing />} />
+        <Route path="/en/privacy" element={<Privacy />} />
+        <Route path="/en/terms" element={<Terms />} />
+
         {/* Legal & Static Routes */}
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />

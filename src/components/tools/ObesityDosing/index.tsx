@@ -1,6 +1,5 @@
 import React from 'react';
-import { ChevronLeft, Camera } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Camera } from 'lucide-react';
 import ToolGuideSection from '../../common/ToolGuideSection';
 import AdSlot from '../../common/AdSlot';
 import { useSEO } from '../../common/useSEO';
@@ -10,25 +9,27 @@ import DrugEditor from './form/DrugEditor';
 import ResultView from './result/ResultView';
 import ObesityDosingGuide from './ObesityDosingGuide';
 import ObesityStyles from './styles';
+import ObesityDosingGuideEn from './ObesityDosingGuideEn';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { OBESITY_TEXT } from './i18n';
 
 const ObesityDosing: React.FC = () => {
-  useSEO('비만 보정 용량 계산기', '강아지·고양이 비만 환자 약물 용량 — BCS로 이상체중을 추정해 항암제 등 mg/m² 약물은 보정 BSA, 마취·진통제 등 mg/kg 약물은 보정 체중으로 계산.');
+  const lang = useLang();
+  const t = OBESITY_TEXT[lang];
+  useSEO(t.seoTitle, t.seoDesc);
   const { input, set, setSpecies, drugs, addDrug, updateDrug, removeDrug, reset, result, resultRef, saveImg } = useObesityDosingLogic();
   const editorProps = { species: input.species, drugs, addDrug, updateDrug, removeDrug };
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">⚖️</div>
         <div>
-          <h1>비만 보정 용량 계산기</h1>
-          <p>보정 BSA (mg/m²) · 보정 체중 (mg/kg)</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
@@ -37,26 +38,26 @@ const ObesityDosing: React.FC = () => {
           <PatientCard input={input} set={set} setSpecies={setSpecies} />
           <DrugEditor basis="bsa" {...editorProps} />
           <DrugEditor basis="kg" {...editorProps} />
-          <button type="button" className="ob-reset" onClick={reset}>초기화</button>
+          <button type="button" className="ob-reset" onClick={reset}>{t.reset}</button>
         </div>
 
         <div className="ob-result-col">
           {result && input.bcs !== null ? (
             <>
               <div className="tool-card-container ob-result" ref={resultRef}>
-                <div className="tool-card-title">📋 비만 보정 용량 결과</div>
+                <div className="tool-card-title">{t.resultTitle}</div>
                 <ResultView result={result} species={input.species} patientName={input.patientName} bcs={input.bcs} />
-                <p className="ob-small">※ 참고용 계산입니다. 최종 용량과 투여 방법은 수의사가 판단해야 합니다.</p>
+                <p className="ob-small">{t.disclaimer}</p>
               </div>
               <div className="action-area-common">
                 <button className="btn-secondary-action" onClick={saveImg}>
-                  <Camera size={20} /> 결과 이미지 저장
+                  <Camera size={20} /> {t.saveImg}
                 </button>
               </div>
             </>
           ) : (
             <div className="tool-card-container">
-              <p className="ob-empty">현재 체중과 BCS를 입력하면 보정 체중과 보정 BSA가 바로 계산됩니다.</p>
+              <p className="ob-empty">{t.empty}</p>
             </div>
           )}
         </div>
@@ -65,7 +66,7 @@ const ObesityDosing: React.FC = () => {
       <AdSlot className="mt-8" />
 
       <ToolGuideSection reviewedDate="2026-12-15">
-        <ObesityDosingGuide />
+        {lang === 'en' ? <ObesityDosingGuideEn /> : <ObesityDosingGuide />}
       </ToolGuideSection>
 
       <ObesityStyles />

@@ -1,9 +1,12 @@
 // CRI 계산 — 수액 백 첨가 / 시린지 펌프
 import type { CriInput, CriResult, DrugEntry, DrugResult } from '../types';
 import { DRUG_BY_ID } from '../data/drugs';
+import type { CriText } from '../i18n';
 import { altDose, concPerMl, fmt, fmtAmount, fmtConc, isUnitBased, num, perKgPerHour } from './units';
 
-const calcDrug = (e: DrugEntry, input: CriInput, durationH: number, containerMl: number): DrugResult => {
+type W = CriText['w'];
+
+const calcDrug = (e: DrugEntry, input: CriInput, durationH: number, containerMl: number, w: W): DrugResult => {
   const weight = num(input.weight);
   const dose = num(e.dose);
   const conc = num(e.conc);
@@ -16,13 +19,13 @@ const calcDrug = (e: DrugEntry, input: CriInput, durationH: number, containerMl:
 
   const lo = e.lo === '' ? null : num(e.lo);
   const hi = e.hi === '' ? null : num(e.hi);
-  if (dose > 0 && lo !== null && dose < lo) warnings.push(`권장 범위(${e.lo}–${e.hi || '?'} ${e.doseUnit})보다 낮음`);
-  if (dose > 0 && hi !== null && dose > hi) warnings.push(`권장 범위(${e.lo || '?'}–${e.hi} ${e.doseUnit})보다 높음`);
-  if (conc <= 0) warnings.push('원액 농도를 입력하세요');
+  if (dose > 0 && lo !== null && dose < lo) warnings.push(w.low(e.lo, e.hi, e.doseUnit));
+  if (dose > 0 && hi !== null && dose > hi) warnings.push(w.high(e.lo, e.hi, e.doseUnit));
+  if (conc <= 0) warnings.push(w.noConc);
 
   const lib = e.libId ? DRUG_BY_ID[e.libId] : null;
   if (lib?.pressor && input.method === 'bag') {
-    warnings.push('승압·강심제는 수액 속도와 분리된 별도 라인(시린지 펌프)으로 주입 권장');
+    warnings.push(w.pressorBag);
   }
 
   let loading: string[] | undefined;
@@ -36,7 +39,7 @@ const calcDrug = (e: DrugEntry, input: CriInput, durationH: number, containerMl:
   return {
     key: e.key,
     libId: e.libId,
-    name: e.name || '이름 없음',
+    name: e.name || w.unnamed,
     dose,
     doseUnit: e.doseUnit,
     altDose: altDose(dose, e.doseUnit),
@@ -50,7 +53,7 @@ const calcDrug = (e: DrugEntry, input: CriInput, durationH: number, containerMl:
   };
 };
 
-export const calculateCri = (input: CriInput): CriResult | null => {
+export const calculateCri = (input: CriInput, w: W): CriResult | null => {
   const weight = num(input.weight);
   if (weight <= 0 || input.method === 'insulin') return null;
 
@@ -59,16 +62,16 @@ export const calculateCri = (input: CriInput): CriResult | null => {
   if (containerMl <= 0 || rateMlH <= 0) return null;
 
   const durationH = containerMl / rateMlH;
-  const drugs = input.drugs.map(e => calcDrug(e, input, durationH, containerMl));
+  const drugs = input.drugs.map(e => calcDrug(e, input, durationH, containerMl, w));
   const totalDrugMl = drugs.reduce((s, d) => s + d.drugMl, 0);
   const warnings: string[] = [];
 
   if (totalDrugMl > containerMl) {
-    warnings.push(`약물 원액 합계(${fmt(totalDrugMl)} mL)가 ${input.method === 'bag' ? '백' : '시린지'} 용량보다 큽니다 — 속도·용량을 조정하세요`);
+    warnings.push(w.overContainer(fmt(totalDrugMl), input.method === 'bag'));
   } else if (input.method === 'bag' && totalDrugMl > containerMl * 0.05) {
-    warnings.push(`약물 원액이 백 용량의 5%를 넘습니다(${fmt(totalDrugMl)} mL) — 정확도를 위해 같은 양의 수액을 먼저 빼고 넣으세요`);
+    warnings.push(w.over5pct(fmt(totalDrugMl)));
   }
-  if (durationH > 24) warnings.push(`소진까지 ${fmt(durationH)}시간 — 약물 안정성을 위해 24시간 이내 교체 권장`);
+  if (durationH > 24) warnings.push(w.over24h(fmt(durationH)));
 
   return {
     method: input.method,

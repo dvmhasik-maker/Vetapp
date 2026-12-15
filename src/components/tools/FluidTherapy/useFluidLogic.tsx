@@ -1,7 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { PatientData, FluidInput, FluidResult, KSupplementResult } from './types';
+import { useLang } from '../../../i18n/lang';
+import { FLUID_TEXT } from './i18n';
 
 export const useFluidLogic = () => {
+  const lang = useLang();
+  const t = FLUID_TEXT[lang];
   const [patient, setPatient] = useState<PatientData>({
     species: 'dog',
     weight: '5.0'
@@ -19,7 +23,7 @@ export const useFluidLogic = () => {
 
   useEffect(() => {
     calculateFluid();
-  }, [patient, input]);
+  }, [patient, input, lang]);
 
   const calculateFluid = () => {
     const weight = parseFloat(patient.weight);
@@ -51,23 +55,23 @@ export const useFluidLogic = () => {
 
     if (kSerum >= 3.5) {
       kTarget = 0;
-      kStatusText = '정상 K+ 수치 (보충 비대상)';
+      kStatusText = t.kStatus[0];
       kStatusClass = 'status-normal';
     } else if (kSerum >= 3.0) {
       kTarget = 20;
-      kStatusText = '경미한 Hypokalemia (교정 대상)';
+      kStatusText = t.kStatus[1];
       kStatusClass = 'status-warning';
     } else if (kSerum >= 2.5) {
       kTarget = 30;
-      kStatusText = '중등도 Hypokalemia (정밀 교정)';
+      kStatusText = t.kStatus[2];
       kStatusClass = 'status-danger-soft';
     } else if (kSerum >= 2.0) {
       kTarget = 40;
-      kStatusText = '중증 Hypokalemia (주의 요망)';
+      kStatusText = t.kStatus[3];
       kStatusClass = 'status-danger';
     } else {
       kTarget = 60;
-      kStatusText = '위독한 저칼륨혈증 (초고농도 처방)';
+      kStatusText = t.kStatus[4];
       kStatusClass = 'status-critical';
     }
 
@@ -75,21 +79,21 @@ export const useFluidLogic = () => {
     
     const kSupplements: KSupplementResult[] = [
       {
-        bagName: '100mL 생리식염수 (0.9% NaCl)',
+        bagName: t.bags[0],
         volume: 100,
         addAmount: kTarget === 0 ? '0.0' : ((kTarget * 100 / 1000) / mEqPerMl).toFixed(1),
         totalK: kTarget === 0 ? '0.0' : (kTarget * 100 / 1000).toFixed(1),
         isLRS: false
       },
       {
-        bagName: '500mL 생리식염수 (0.9% NaCl)',
+        bagName: t.bags[1],
         volume: 500,
         addAmount: kTarget === 0 ? '0.0' : ((kTarget * 500 / 1000) / mEqPerMl).toFixed(1),
         totalK: kTarget === 0 ? '0.0' : (kTarget * 500 / 1000).toFixed(1),
         isLRS: false
       },
       {
-        bagName: '500mL 하트만액 (LRS)',
+        bagName: t.bags[2],
         volume: 500,
         addAmount: kTarget === 0 ? '0.0' : (Math.max(0, (kTarget * 500 / 1000) - 2) / mEqPerMl).toFixed(1),
         totalK: kTarget === 0 ? '2.0' : (kTarget * 500 / 1000).toFixed(1),
@@ -119,7 +123,7 @@ export const useFluidLogic = () => {
       currentKRate,
       showSafetyWarning,
       species: patient.species,
-      date: new Date().toLocaleDateString('ko-KR')
+      date: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ko-KR')
     });
   };
 

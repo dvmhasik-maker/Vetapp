@@ -2,6 +2,8 @@ import React from 'react';
 import { Trash2 } from 'lucide-react';
 import type { ConcUnit, DoseUnit, DrugEntry } from '../types';
 import { DRUG_BY_ID, DRUGS } from '../data/drugs';
+import { useText } from '../../../../i18n/lang';
+import { CRI_TEXT } from '../i18n';
 
 interface Props {
   drugs: DrugEntry[];
@@ -21,6 +23,7 @@ const outOfRange = (d: DrugEntry) => {
 };
 
 const DrugRow: React.FC<{ d: DrugEntry; update: (p: Partial<DrugEntry>) => void; remove: () => void }> = ({ d, update, remove }) => {
+  const t = useText(CRI_TEXT);
   const lib = d.libId ? DRUG_BY_ID[d.libId] : null;
   const id = (f: string) => `cri_${d.key}_${f}`;
 
@@ -28,39 +31,39 @@ const DrugRow: React.FC<{ d: DrugEntry; update: (p: Partial<DrugEntry>) => void;
     <div className={`cri-drug ${outOfRange(d) ? 'warn' : ''}`}>
       <div className="cri-drug-head">
         {lib ? (
-          <span className="cri-drug-name">{lib.name}<span className="cri-drug-group">{lib.group}</span></span>
+          <span className="cri-drug-name">{lib.name}<span className="cri-drug-group">{t.groups[lib.group]}</span></span>
         ) : (
-          <input id={id('name')} className="cri-name-input" placeholder="약물 이름" aria-label="약물 이름"
+          <input id={id('name')} className="cri-name-input" placeholder={t.drugName} aria-label={t.drugName}
             value={d.name} onChange={e => update({ name: e.target.value })} />
         )}
-        <button type="button" className="cri-remove" onClick={remove} aria-label={`${d.name || '약물'} 삭제`}>
+        <button type="button" className="cri-remove" onClick={remove} aria-label={t.remove(d.name)}>
           <Trash2 size={16} />
         </button>
       </div>
 
       <div className="cri-drug-grid">
-        <label htmlFor={id('dose')}>용량</label>
+        <label htmlFor={id('dose')}>{t.dose}</label>
         <div className="cri-inline">
           <input id={id('dose')} type="number" inputMode="decimal" step={lib?.step ?? 'any'} value={d.dose}
             onChange={e => update({ dose: e.target.value })} />
           {lib ? (
             <span className="cri-unit">{d.doseUnit}</span>
           ) : (
-            <select aria-label="용량 단위" value={d.doseUnit}
+            <select aria-label={t.doseUnit} value={d.doseUnit}
               onChange={e => update({ doseUnit: e.target.value as DoseUnit })}>
               {(d.concUnit === 'U/mL' ? (['U/kg/h'] as DoseUnit[]) : MASS_DOSE).map(u => <option key={u} value={u}>{u}</option>)}
             </select>
           )}
         </div>
 
-        <label htmlFor={id('conc')}>원액 농도</label>
+        <label htmlFor={id('conc')}>{t.conc}</label>
         <div className="cri-inline">
           <input id={id('conc')} type="number" inputMode="decimal" step="any" value={d.conc}
             onChange={e => update({ conc: e.target.value })} />
           {lib ? (
             <span className="cri-unit">{d.concUnit}</span>
           ) : (
-            <select aria-label="농도 단위" value={d.concUnit}
+            <select aria-label={t.concUnit} value={d.concUnit}
               onChange={e => {
                 const concUnit = e.target.value as ConcUnit;
                 const doseUnit: DoseUnit = concUnit === 'U/mL' ? 'U/kg/h' : d.doseUnit === 'U/kg/h' ? 'mg/kg/h' : d.doseUnit;
@@ -71,40 +74,43 @@ const DrugRow: React.FC<{ d: DrugEntry; update: (p: Partial<DrugEntry>) => void;
           )}
         </div>
 
-        <label htmlFor={id('lo')}>권장 범위{!lib && <span className="cri-hint">선택 · 입력 시 경고</span>}</label>
+        <label htmlFor={id('lo')}>{t.range}{!lib && <span className="cri-hint">{t.rangeHint}</span>}</label>
         <div className="cri-inline">
-          <input id={id('lo')} type="number" inputMode="decimal" step="any" value={d.lo} placeholder="최소"
-            aria-label="권장 범위 최소" readOnly={!!lib} onChange={e => update({ lo: e.target.value })} />
+          <input id={id('lo')} type="number" inputMode="decimal" step="any" value={d.lo} placeholder={t.min}
+            aria-label={t.rangeMin} readOnly={!!lib} onChange={e => update({ lo: e.target.value })} />
           <span className="cri-unit">~</span>
-          <input id={id('hi')} type="number" inputMode="decimal" step="any" value={d.hi} placeholder="최대"
-            aria-label="권장 범위 최대" readOnly={!!lib} onChange={e => update({ hi: e.target.value })} />
+          <input id={id('hi')} type="number" inputMode="decimal" step="any" value={d.hi} placeholder={t.max}
+            aria-label={t.rangeMax} readOnly={!!lib} onChange={e => update({ hi: e.target.value })} />
         </div>
       </div>
-      {outOfRange(d) && <div className="cri-range-warn">⚠️ 권장 범위를 벗어났습니다</div>}
+      {outOfRange(d) && <div className="cri-range-warn">{t.outOfRange}</div>}
     </div>
   );
 };
 
-const DrugEditor: React.FC<Props> = ({ drugs, addDrug, updateDrug, removeDrug }) => (
+const DrugEditor: React.FC<Props> = ({ drugs, addDrug, updateDrug, removeDrug }) => {
+  const t = useText(CRI_TEXT);
+  return (
   <div className="tool-card-container">
-    <div className="tool-card-title">💉 약물</div>
-    {drugs.length === 0 && <p className="cri-empty">아래에서 약물을 추가하세요.</p>}
+    <div className="tool-card-title">{t.drugsTitle}</div>
+    {drugs.length === 0 && <p className="cri-empty">{t.addDrugsHint}</p>}
     {drugs.map(d => (
       <DrugRow key={d.key} d={d} update={p => updateDrug(d.key, p)} remove={() => removeDrug(d.key)} />
     ))}
 
     <div className="cri-add">
-      <select aria-label="약물 추가" value="" onChange={e => { if (e.target.value) addDrug(e.target.value === '__custom' ? null : e.target.value); }}>
-        <option value="">+ 약물 추가</option>
+      <select aria-label={t.addDrugAria} value="" onChange={e => { if (e.target.value) addDrug(e.target.value === '__custom' ? null : e.target.value); }}>
+        <option value="">{t.addDrug}</option>
         {GROUPS.map(g => (
-          <optgroup key={g} label={g}>
+          <optgroup key={g} label={t.groups[g]}>
             {DRUGS.filter(d => d.group === g).map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
           </optgroup>
         ))}
-        <option value="__custom">직접 입력</option>
+        <option value="__custom">{t.custom}</option>
       </select>
     </div>
   </div>
-);
+  );
+};
 
 export default DrugEditor;

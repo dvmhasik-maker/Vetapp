@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLang } from '../../i18n/lang';
 
 interface FAQItem {
   q: string;
@@ -9,9 +10,11 @@ interface GuideFAQProps {
   items: FAQItem[];
 }
 
-const GuideFAQ: React.FC<GuideFAQProps> = ({ items }) => (
+const GuideFAQ: React.FC<GuideFAQProps> = ({ items }) => {
+  const en = useLang() === 'en';
+  return (
   <section className="guide-faq-block">
-    <h4>자주 묻는 질문</h4>
+    <h4>{en ? 'Frequently Asked Questions' : '자주 묻는 질문'}</h4>
     <div className="guide-faq-list">
       {items.map((item, i) => (
         <div className="guide-faq-item" key={i}>
@@ -54,6 +57,7 @@ const GuideFAQ: React.FC<GuideFAQProps> = ({ items }) => (
       }
     `}</style>
   </section>
-);
+  );
+};
 
 export default GuideFAQ;

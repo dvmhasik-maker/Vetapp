@@ -2,6 +2,8 @@ import React from 'react';
 import { Calculator, Info, Syringe, AlertTriangle, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FluidResult } from './types';
+import { useLang, toLangPath } from '../../../i18n/lang';
+import { FLUID_TEXT } from './i18n';
 
 interface FluidResultViewProps {
   result: FluidResult;
@@ -14,6 +16,8 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
   resultRef,
   weight
 }) => {
+  const lang = useLang();
+  const t = FLUID_TEXT[lang];
   return (
     <div className="result-col" id="result-view">
       <div className="space-y-4" ref={resultRef}>
@@ -29,11 +33,11 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
             <div className="hero-divider-tlk"></div>
             <div className="hero-meta-tlk">
               <div className="meta-item-tlk">
-                <div className="meta-lbl-tlk">24시간 총 수액량</div>
+                <div className="meta-lbl-tlk">{t.total24h}</div>
                 <div className="meta-val-tlk">{result.total24h} mL/day</div>
               </div>
               <div className="meta-item-tlk">
-                <div className="meta-lbl-tlk">수액 백</div>
+                <div className="meta-lbl-tlk">{t.bagLabel}</div>
                 <div className="meta-val-tlk">{result.bagSize} mL</div>
               </div>
               <div className="meta-item-tlk">
@@ -41,7 +45,7 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
                 <div className="meta-val-tlk">{result.mlPerKgH.toFixed(2)} mL/kg/hr</div>
               </div>
               <div className="meta-item-tlk">
-                <div className="meta-lbl-tlk">백 지속 시간</div>
+                <div className="meta-lbl-tlk">{t.bagDuration}</div>
                 <div className="meta-val-tlk">{result.bagDuration} hr</div>
               </div>
             </div>
@@ -51,19 +55,19 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
         {/* Breakdown Card */}
         <div className="tool-card-container">
           <div className="tool-card-title flex items-center gap-2">
-            <Info size={16} className="text-slate-400" /> 24시간 수액 요구량 세부 항목
+            <Info size={16} className="text-slate-400" /> {t.breakdown}
           </div>
           <div className="fluid-items-grid">
             <div className="f-item">
-              <span className="f-label">① 유지 수액량</span>
+              <span className="f-label">{t.maintenance}</span>
               <span className="f-value">{result.maintenance} <small>mL</small></span>
             </div>
             <div className="f-item">
-              <span className="f-label">② 탈수 교정량</span>
+              <span className="f-label">{t.deficit}</span>
               <span className="f-value">{result.deficit} <small>mL</small></span>
             </div>
             <div className="f-item">
-              <span className="f-label">③ 지속 손실량</span>
+              <span className="f-label">{t.ongoingItem}</span>
               <span className="f-value">{result.ongoing} <small>mL</small></span>
             </div>
           </div>
@@ -72,7 +76,7 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
         {/* K+ Prescription Card */}
         <div className="tool-card-container k-report-card">
           <div className="k-report-header-refined">
-            <h3 className="flex items-center gap-2">🧪 KCl-40 첨가 리포트</h3>
+            <h3 className="flex items-center gap-2">{t.kReport}</h3>
             <span className={`k-status-tag ${result.kStatusClass}`}>
               {result.kStatusText}
             </span>
@@ -80,11 +84,11 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
 
           <div className="k-guideline-box">
             <div className="g-line">
-              <span className="g-label">권장 농도:</span>
-              <span className="g-val">{result.kTarget > 0 ? `수액 1L당 ${result.kTarget}mEq` : '보충 권장사항 없음'}</span>
+              <span className="g-label">{t.kRecommended}</span>
+              <span className="g-val">{result.kTarget > 0 ? t.kPerL(result.kTarget) : t.kNone}</span>
             </div>
             <div className="g-line">
-              <span className="g-label">안전 상한:</span>
+              <span className="g-label">{t.kSafe}</span>
               <span className="g-val">{result.maxSafeK.toFixed(2)}mEq/h</span>
             </div>
           </div>
@@ -94,9 +98,9 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
             <table className="k-data-table">
               <thead>
                 <tr>
-                  <th>수액 백 종류</th>
-                  <th className="text-right highlight">첨가량(mL)</th>
-                  <th className="text-right">최종 K⁺</th>
+                  <th>{t.bagType}</th>
+                  <th className="text-right highlight">{t.addMl}</th>
+                  <th className="text-right">{t.finalK}</th>
                 </tr>
               </thead>
               <tbody>
@@ -117,8 +121,8 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
               <div key={idx} className={`k-row-mini-card ${sup.isLRS ? 'lrs' : ''}`}>
                 <div className="mini-card-title">{sup.bagName}</div>
                 <div className="mini-card-grid-refined">
-                  <div className="cell"><span className="c-label">첨가량</span><span className="c-val highlight">{sup.addAmount}ml</span></div>
-                  <div className="cell"><span className="c-label">K⁺총량</span><span className="c-val">{sup.totalK}mEq</span></div>
+                  <div className="cell"><span className="c-label">{t.addShort}</span><span className="c-val highlight">{sup.addAmount}ml</span></div>
+                  <div className="cell"><span className="c-label">{t.totalKShort}</span><span className="c-val">{sup.totalK}mEq</span></div>
                 </div>
               </div>
             ))}
@@ -129,8 +133,8 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
             <div className="k-safety-alert">
               <AlertTriangle size={24} className="alert-icon" />
               <div className="alert-text">
-                <strong>⚠️ K⁺ 투여 속도 경고</strong>
-                안전 한계선(0.5mEq/kg/h) 초과 위험. 펌프 속도 감속 또는 농도 재조정 권장.
+                <strong>{t.kWarnTitle}</strong>
+                {t.kWarn}
               </div>
             </div>
           )}
@@ -139,14 +143,14 @@ const FluidResultView: React.FC<FluidResultViewProps> = ({
 
       {/* CRI·TLK 계산기 연결 (이미지 저장 영역 밖) */}
       <Link
-        to={`/cri?species=${result.species}&weight=${encodeURIComponent(weight)}&rate=${result.hourlyRate}&bag=${result.bagSize}`}
+        to={`${toLangPath('/cri', lang)}?species=${result.species}&weight=${encodeURIComponent(weight)}&rate=${result.hourlyRate}&bag=${result.bagSize}`}
         className="cri-link-card"
         data-html2canvas-ignore="true"
       >
         <span className="cri-link-icon"><Syringe size={20} /></span>
         <div>
-          <strong>CRI · TLK 계산기로 이동</strong>
-          <span>체중 {weight} kg · 수액 {result.hourlyRate} mL/h · 백 {result.bagSize} mL를 그대로 가져갑니다</span>
+          <strong>{t.criLink}</strong>
+          <span>{t.criLinkSub(weight, result.hourlyRate, result.bagSize)}</span>
         </div>
         <ChevronRight size={20} className="cri-link-arrow" />
       </Link>

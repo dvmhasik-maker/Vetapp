@@ -1,6 +1,8 @@
 import React from 'react';
-import { ChevronLeft, Camera } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Camera } from 'lucide-react';
+import ToolNav from '../../common/ToolNav';
+import { useText } from '../../../i18n/lang';
+import { CRI_TEXT } from './i18n';
 import ToolGuideSection from '../../common/ToolGuideSection';
 import AdSlot from '../../common/AdSlot';
 import { useSEO } from '../../common/useSEO';
@@ -10,26 +12,24 @@ import DrugEditor from './form/DrugEditor';
 import CriResultView from './result/CriResultView';
 import InsulinResultView from './result/InsulinResultView';
 import CriGuide from './CriGuide';
+import CriGuideEn from './CriGuideEn';
 import CriStyles from './styles';
 
 const CRI: React.FC = () => {
-  useSEO('CRI 계산기', '강아지·고양이 CRI(지속 정맥 주입) 계산기 — 수액 백 첨가(TLK), 시린지 펌프 희석, 승압제·fentanyl, DKA 인슐린 CRI.');
+  const t = useText(CRI_TEXT);
+  useSEO(t.seoTitle, t.seoDesc);
   const { input, set, setSpecies, setWeight, setFluidRate, resetFluidRate, rateAuto, setMethod, addDrug, updateDrug, removeDrug, result, insulin, fromFluid, resultRef, saveImg } = useCriLogic();
   const hasResult = input.method === 'insulin' ? !!insulin : !!result;
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">🧪</div>
         <div>
-          <h1>CRI 계산기</h1>
-          <p>수액 백 첨가(TLK) · 시린지 펌프 · DKA 인슐린</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
@@ -46,23 +46,21 @@ const CRI: React.FC = () => {
           {hasResult ? (
             <>
               <div className="tool-card-container cri-result" ref={resultRef}>
-                <div className="tool-card-title">📋 CRI 계산 결과</div>
+                <div className="tool-card-title">{t.resultTitle}</div>
                 {input.method === 'insulin'
                   ? insulin && <InsulinResultView result={insulin} weight={input.weight} species={input.species} />
-                  : result && <CriResultView result={result} weight={input.weight} />}
-                <p className="cri-small">※ 참고용 계산입니다. 최종 용량과 투여 방법은 수의사가 판단해야 합니다.</p>
+                  : result && <CriResultView result={result} weight={input.weight} species={input.species} />}
+                <p className="cri-small">{t.disclaimer}</p>
               </div>
               <div className="action-area-common">
                 <button className="btn-secondary-action" onClick={saveImg}>
-                  <Camera size={20} /> 결과 이미지 저장
+                  <Camera size={20} /> {t.saveImg}
                 </button>
               </div>
             </>
           ) : (
             <div className="tool-card-container">
-              <p className="cri-empty">
-                체중과 {input.method === 'bag' ? '수액 속도' : input.method === 'syringe' ? '펌프 속도' : '인슐린 농도'}를 입력하면 결과가 바로 계산됩니다.
-              </p>
+              <p className="cri-empty">{t.empty(input.method)}</p>
             </div>
           )}
         </div>
@@ -71,7 +69,7 @@ const CRI: React.FC = () => {
       <AdSlot className="mt-8" />
 
       <ToolGuideSection reviewedDate="2026-11-28">
-        <CriGuide />
+        {t === CRI_TEXT.en ? <CriGuideEn /> : <CriGuide />}
       </ToolGuideSection>
 
       <CriStyles />

@@ -1,6 +1,8 @@
 import React from 'react';
 import { PawPrint, Dog, Cat, Milk } from 'lucide-react';
 import { PatientData, FluidInput } from './types';
+import { useText } from '../../../i18n/lang';
+import { FLUID_TEXT } from './i18n';
 
 interface FluidFormProps {
   patient: PatientData;
@@ -15,14 +17,14 @@ const FluidForm: React.FC<FluidFormProps> = ({
   input,
   setInput
 }) => {
-  
+  const t = useText(FLUID_TEXT);
 
   return (
     <div className="input-col">
       {/* 1. Patient Info */}
       <div className="tool-card-container">
         <div className="tool-card-title flex items-center gap-2">
-          <PawPrint size={18} /> 환자 기본 정보
+          <PawPrint size={18} /> {t.patientInfo}
         </div>
         
         <div className="input-group-fluid">
@@ -31,19 +33,19 @@ const FluidForm: React.FC<FluidFormProps> = ({
               className={`species-btn-small ${patient.species === 'dog' ? 'active' : ''}`}
               onClick={() => setPatient({...patient, species: 'dog'})}
             >
-              <Dog size={16} /> <span>강아지</span>
+              <Dog size={16} /> <span>{t.dog}</span>
             </button>
             <button 
               className={`species-btn-small ${patient.species === 'cat' ? 'active' : ''}`}
               onClick={() => setPatient({...patient, species: 'cat'})}
             >
-              <Cat size={16} /> <span>고양이</span>
+              <Cat size={16} /> <span>{t.cat}</span>
             </button>
           </div>
         </div>
 
         <div className="input-group-fluid no-margin">
-          <label className="input-label-fluid">체중 (kg)</label>
+          <label className="input-label-fluid">{t.weight}</label>
           <input 
             type="number" 
             value={patient.weight} 
@@ -58,12 +60,12 @@ const FluidForm: React.FC<FluidFormProps> = ({
       {/* 2. Fluid Settings */}
       <div className="tool-card-container">
         <div className="tool-card-title flex items-center gap-2">
-          💧 수액 요구량 설정
+          {t.fluidSettings}
         </div>
         
         <div className="input-group-fluid" style={{ marginBottom: '2.5rem' }}>
           <div className="flex justify-between items-center mb-2">
-            <label className="input-label-fluid">탈수율 (Dehydration %)</label>
+            <label className="input-label-fluid">{t.dehydration}</label>
             <span className="dehydration-badge">{input.dehydration} %</span>
           </div>
           <input 
@@ -74,15 +76,12 @@ const FluidForm: React.FC<FluidFormProps> = ({
             className="fluid-range-slider"
           />
           <div className="dehydration-ticks">
-            <span>0% (정상)</span>
-            <span>5% (경미)</span>
-            <span>8% (중등도)</span>
-            <span>12% (중증)</span>
+            {t.ticks.map(tick => <span key={tick}>{tick}</span>)}
           </div>
         </div>
 
         <div className="input-group-fluid">
-          <label className="input-label-fluid">지속 손실량 (ml/일)</label>
+          <label className="input-label-fluid">{t.ongoing}</label>
           <input 
             type="number" 
             value={input.ongoingLoss} 
@@ -93,7 +92,7 @@ const FluidForm: React.FC<FluidFormProps> = ({
         </div>
 
         <div className="input-group-fluid">
-          <label className="input-label-fluid">수액 백 용량</label>
+          <label className="input-label-fluid">{t.bag}</label>
           <div className="species-toggle-grid">
             <button 
               className={`bag-btn-large ${input.bagSize === 100 ? 'active' : ''}`}
@@ -114,10 +113,10 @@ const FluidForm: React.FC<FluidFormProps> = ({
       {/* 3. K+ Settings */}
       <div className="tool-card-container k-settings-card">
         <div className="tool-card-title flex items-center gap-2 k-title-text">
-          🧪 K⁺ 교정 설정
+          {t.kSettings}
         </div>
         <div className="input-group-fluid no-margin">
-          <label className="input-label-fluid">현재 혈청 K⁺ 농도 (mEq/L)</label>
+          <label className="input-label-fluid">{t.kSerum}</label>
           <input 
             type="number" 
             value={input.potassium} 
@@ -126,7 +125,7 @@ const FluidForm: React.FC<FluidFormProps> = ({
             className="input-field-fluid k-input-field"
           />
           <p className="k-help-text">
-            * 3.5 mEq/L 미만 시 가이드라인 보충량이 자동 계산됩니다.
+            {t.kHelp}
           </p>
         </div>
       </div>

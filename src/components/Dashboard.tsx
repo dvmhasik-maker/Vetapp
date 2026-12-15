@@ -23,6 +23,8 @@ import {
 import { useState } from 'react';
 import AdSlot from './common/AdSlot';
 import { useSEO } from './common/useSEO';
+import LangSwitch from './common/LangSwitch';
+import { useLang, toLangPath } from '../i18n/lang';
 
 interface Tool {
   id: string;
@@ -30,6 +32,8 @@ interface Tool {
   description: string;
   icon: React.ReactNode;
   path: string;
+  /** 영어 버전이 있는 도구만 */
+  en?: { name: string; description: string };
 }
 
 const tools: Tool[] = [
@@ -59,7 +63,8 @@ const tools: Tool[] = [
     name: '수액',
     description: '탈수 정도 및 체중에 따른 정밀 수액 속도 계산',
     icon: <Droplets size={28} />,
-    path: '/fluid-therapy'
+    path: '/fluid-therapy',
+    en: { name: 'Fluid Therapy', description: 'Fluid rate from maintenance, dehydration and ongoing losses, with KCl supplementation' }
   },
   {
     id: 'neurological',
@@ -122,39 +127,52 @@ const tools: Tool[] = [
     name: 'CRI',
     description: 'TLK 수액 첨가·시린지 펌프 희석·DKA 인슐린 CRI 계산',
     icon: <FlaskConical size={28} />,
-    path: '/cri'
+    path: '/cri',
+    en: { name: 'CRI', description: 'Fluid bag additives (TLK), syringe pump dilution and DKA insulin CRI' }
   },
   {
     id: 'obesity-dosing',
     name: '비만보정용량',
     description: 'BCS 이상체중 기준 보정 BSA(mg/m²)·보정 체중(mg/kg) 약물 용량',
     icon: <Scale size={28} />,
-    path: '/obesity-dosing'
+    path: '/obesity-dosing',
+    en: { name: 'Obesity Dosing', description: 'Corrected BSA (mg/m²) and corrected weight (mg/kg) doses for obese patients' }
   },
 ];
 
 const Dashboard: React.FC = () => {
   const [showInfo, setShowInfo] = useState(false);
-  useSEO('스마트 수의 임상', 'VETAPP은 수의사를 위한 정밀 수액 계산, 쿠싱 증후군 진단 보조, 심초음파 지표 산출 등 임상 현장에 최적화된 스마트 도구를 제공합니다. 최신 학술 가이드라인을 기반으로 진료의 효율성을 높이세요.');
+  const en = useLang() === 'en';
+  useSEO(
+    en ? 'Veterinary Clinical Calculators' : '스마트 수의 임상',
+    en
+      ? 'VETAPP provides free clinical calculators for veterinarians — fluid therapy, CRI and obesity-corrected drug dosing for dogs and cats, based on current guidelines.'
+      : 'VETAPP은 수의사를 위한 정밀 수액 계산, 쿠싱 증후군 진단 보조, 심초음파 지표 산출 등 임상 현장에 최적화된 스마트 도구를 제공합니다. 최신 학술 가이드라인을 기반으로 진료의 효율성을 높이세요.',
+  );
+  const toolList = en
+    ? tools.filter(t => t.en).map(t => ({ ...t, name: t.en!.name, description: t.en!.description, path: toLangPath(t.path, 'en') }))
+    : [...tools].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 
   return (
     <div className="dashboard-container">
       <header className="main-header">
         <div className="header-content">
           <h1 className="brand-logo">VET<span>APP</span></h1>
-          <p className="brand-tagline">수의사를 위한 스마트 임상 지원 플랫폼</p>
+          <p className="brand-tagline">{en ? 'Smart clinical tools for veterinarians' : '수의사를 위한 스마트 임상 지원 플랫폼'}</p>
+          <div className="dash-lang"><LangSwitch /></div>
         </div>
       </header>
 
       <main className="main-content">
         <div className="tool-grid">
-          {[...tools].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((tool) => (
+          {toolList.map((tool) => (
             <Link key={tool.id} to={tool.path} className="tool-card">
               <div className="tool-icon-wrapper">
                 {tool.icon}
               </div>
               <div className="tool-info">
                 <h3>{tool.name}</h3>
+                {en && <p className="dash-tool-desc">{tool.description}</p>}
               </div>
             </Link>
           ))}
@@ -162,8 +180,8 @@ const Dashboard: React.FC = () => {
 
         <AdSlot className="mid-ad" />
 
-        {/* PC Access & Shortcut Section */}
-        <div className="pc-access-section">
+        {/* PC Access & Shortcut Section (한국어만) */}
+        {!en && <div className="pc-access-section">
           <div className="pc-access-card">
             <div className="pc-access-info">
               <Monitor className="pc-icon" size={24} />
@@ -180,10 +198,10 @@ const Dashboard: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div>}
 
-        {/* Articles Section */}
-        <section className="articles-section">
+        {/* Articles Section (한국어만) */}
+        {!en && <section className="articles-section">
           <div className="articles-section-header">
             <BookOpen size={20} className="articles-icon" />
             <div>
@@ -208,10 +226,25 @@ const Dashboard: React.FC = () => {
               </Link>
             ))}
           </div>
-        </section>
+        </section>}
+
+        {en && (
+          <section className="dashboard-info-section en-info">
+            <h2>About VETAPP</h2>
+            <p>
+              VETAPP is a free clinical support tool for veterinarians. It speeds up the repetitive calculations of daily practice and
+              shows the guideline behind each result — 2024 AAHA/AAFP fluid therapy, WSAVA pain management, ACVIM consensus
+              statements and standard drug references.
+            </p>
+            <p>
+              Inputs are processed only in your browser and are not stored on a server. Results are for reference; the final clinical
+              decision rests with the attending veterinarian.
+            </p>
+          </section>
+        )}
 
         {/* SEO & Info Section - Collapsible to avoid blocking UX */}
-        <section className="dashboard-info-section">
+        {!en && <section className="dashboard-info-section">
           <button 
             onClick={() => setShowInfo(!showInfo)} 
             className={`info-toggle-btn ${showInfo ? 'active' : ''}`}
@@ -261,13 +294,20 @@ const Dashboard: React.FC = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section>}
 
         <AdSlot className="bottom-ad" />
       </main>
 
       <footer className="main-footer">
         <div className="footer-content">
+          {en ? (
+            <div className="footer-links">
+              <Link to="/en/privacy">Privacy Policy</Link>
+              <Link to="/en/terms">Terms of Use</Link>
+              <Link to="/" hrefLang="ko">한국어</Link>
+            </div>
+          ) : (
           <div className="footer-links">
             <Link to="/about">서비스 소개</Link>
             <Link to="/articles">수의학 가이드</Link>
@@ -275,14 +315,20 @@ const Dashboard: React.FC = () => {
             <Link to="/terms">이용약관</Link>
             <Link to="/contact">문의하기</Link>
           </div>
+          )}
           <div className="footer-info">
             <p>&copy; 2026 VETAPP. All rights reserved.</p>
-            <p className="disclaimer">본 서비스에서 제공하는 정보는 참고용이며, 최종적인 의학적 결정은 수의사의 전문적 판단하에 이루어져야 합니다.</p>
+            <p className="disclaimer">{en ? 'Information provided by this service is for reference only. Final medical decisions must be made by a veterinarian using professional judgment.' : '본 서비스에서 제공하는 정보는 참고용이며, 최종적인 의학적 결정은 수의사의 전문적 판단하에 이루어져야 합니다.'}</p>
           </div>
         </div>
       </footer>
 
       <style>{`
+        .dash-lang { margin-top: 10px; }
+        .dash-tool-desc { font-size: 0.75rem; color: #64748b; margin: 4px 0 0; line-height: 1.4; }
+        .en-info { margin-top: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.25rem 1.5rem; }
+        .en-info h2 { font-size: 1rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem; }
+        .en-info p { font-size: 0.88rem; color: #475569; line-height: 1.65; margin: 0 0 0.5rem; }
         /* 중간 광고슬롯: 미게재 시 빈 공간 최소화 */
         .mid-ad {
           min-height: 0 !important;

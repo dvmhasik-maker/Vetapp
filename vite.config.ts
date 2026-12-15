@@ -36,7 +36,14 @@ const routes = [
   '/articles/cat-obesity',
   '/articles/senior-wellness',
   '/articles/pre-anesthetic',
-  '/articles/pain-management'
+  '/articles/pain-management',
+  // English
+  '/en',
+  '/en/fluid-therapy',
+  '/en/cri',
+  '/en/obesity-dosing',
+  '/en/privacy',
+  '/en/terms'
 ]
 
 export default defineConfig(({ command }) => ({

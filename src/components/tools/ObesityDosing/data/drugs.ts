@@ -201,9 +201,9 @@ export const DRUGS: DrugDef[] = [
 
 export const DRUG_BY_ID = Object.fromEntries(DRUGS.map(d => [d.id, d])) as Record<string, DrugDef>;
 
-/** 종·기준별 약물 그룹 (목록 순서 유지) */
-export const drugGroups = (basis: Basis, species: Species) => {
-  const list = DRUGS.filter(d => d.basis === basis && d.range[species]);
+/** 종·기준별 약물 그룹 (목록 순서 유지) — 표시 언어는 localize로 변환 */
+export const drugGroups = (basis: Basis, species: Species, localize: (d: DrugDef) => DrugDef = d => d) => {
+  const list = DRUGS.filter(d => d.basis === basis && d.range[species]).map(localize);
   const groups = Array.from(new Set(list.map(d => d.group)));
   return groups.map(g => ({ group: g, drugs: list.filter(d => d.group === g) }));
 };

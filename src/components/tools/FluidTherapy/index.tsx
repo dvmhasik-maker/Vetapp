@@ -1,6 +1,4 @@
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useFluidLogic } from './useFluidLogic';
 import FluidForm from './FluidForm';
 import FluidResultView from './FluidResultView';
@@ -9,9 +7,15 @@ import ToolGuideSection from '../../common/ToolGuideSection';
 import AdSlot from '../../common/AdSlot';
 import { useSEO } from '../../common/useSEO';
 import FluidGuide from './FluidGuide';
+import FluidGuideEn from './FluidGuideEn';
+import ToolNav from '../../common/ToolNav';
+import { useLang } from '../../../i18n/lang';
+import { FLUID_TEXT } from './i18n';
 
 const FluidTherapy: React.FC = () => {
-  useSEO('수액', '환자의 체중과 탈수 정도에 따른 유지량, 결핍량, 손실량을 계산하여 안전하고 효과적인 수액 처방을 계획하세요.');
+  const lang = useLang();
+  const t = FLUID_TEXT[lang];
+  useSEO(t.seoTitle, t.seoDesc);
   const {
     patient,
     setPatient,
@@ -23,24 +27,20 @@ const FluidTherapy: React.FC = () => {
 
   return (
     <div className="tool-page">
-      <div className="tool-nav">
-        <Link to="/" className="back-btn-prominent">
-          <ChevronLeft size={18} /> 대시보드
-        </Link>
-      </div>
+      <ToolNav />
 
       <div className="page-header-tool-white">
         <div className="icon">💧</div>
         <div>
-          <h1>반려동물 정밀 수액 요법 계산기</h1>
-          <p>임상 가이드라인 기반 수액량 연산</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
       </div>
 
-      <ToolArticleLink
+      {lang === 'ko' && <ToolArticleLink
         articlePath="/articles/fluid-therapy"
         description="수액 요법의 세 가지 핵심 요소(결핍량·유지량·지속 소실량), 전해질 보충, 과수액 예방까지 임상 원칙을 정리한 가이드입니다."
-      />
+      />}
 
       <div className="tool-content">
 
@@ -66,7 +66,7 @@ const FluidTherapy: React.FC = () => {
         )}
 
         <ToolGuideSection reviewedDate="2026-09-08">
-          <FluidGuide />
+          {lang === 'en' ? <FluidGuideEn /> : <FluidGuide />}
         </ToolGuideSection>
       </div>
 

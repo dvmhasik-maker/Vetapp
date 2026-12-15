@@ -9,6 +9,8 @@ import { calculateInsulin } from './logic/insulin';
 import { num } from './logic/units';
 import { maintenanceRate } from './logic/maintenance';
 import { buildSaveFilename, saveImageFile } from '../../common/saveImageFile';
+import { useText } from '../../../i18n/lang';
+import { CRI_TEXT } from './i18n';
 
 /** 수액 계산기에서 넘어온 값: ?species=dog&weight=5&rate=12.3&bag=500 */
 const initialInput = (params: URLSearchParams): CriInput => {
@@ -28,6 +30,7 @@ const initialInput = (params: URLSearchParams): CriInput => {
 };
 
 export const useCriLogic = () => {
+  const t = useText(CRI_TEXT);
   const [params] = useSearchParams();
   const [input, setInput] = useState<CriInput>(() => initialInput(params));
   const fromFluid = params.has('rate');
@@ -60,7 +63,7 @@ export const useCriLogic = () => {
     setInput(prev => ({ ...prev, drugs: prev.drugs.map(d => (d.key === key ? { ...d, ...patch } : d)) }));
   const removeDrug = (key: string) => setInput(prev => ({ ...prev, drugs: prev.drugs.filter(d => d.key !== key) }));
 
-  const result = useMemo(() => calculateCri(input), [input]);
+  const result = useMemo(() => calculateCri(input, t.w), [input, t]);
   const insulin = useMemo(
     () => (input.method === 'insulin' ? calculateInsulin(input.species, num(input.weight), num(input.insulinConc)) : null),
     [input],
@@ -69,7 +72,7 @@ export const useCriLogic = () => {
   const saveImg = () => {
     if (!resultRef.current) return;
     html2canvas(resultRef.current, { background: '#ffffff', scale: 2, useCORS: true, logging: false } as any).then(canvas => {
-      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(input.method === 'insulin' ? 'DKA인슐린' : 'CRI'));
+      saveImageFile(canvas.toDataURL('image/jpeg', 0.9), buildSaveFilename(input.method === 'insulin' ? t.saveName.insulin : t.saveName.cri));
     });
   };
 

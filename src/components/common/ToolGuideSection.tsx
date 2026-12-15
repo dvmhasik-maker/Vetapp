@@ -1,21 +1,24 @@
 import React from 'react';
 import { BookOpen, BadgeCheck } from 'lucide-react';
+import { useLang } from '../../i18n/lang';
 
 interface ToolGuideSectionProps {
   children: React.ReactNode;
   reviewedDate: string;
 }
 
-const ToolGuideSection: React.FC<ToolGuideSectionProps> = ({ children, reviewedDate }) => (
+const ToolGuideSection: React.FC<ToolGuideSectionProps> = ({ children, reviewedDate }) => {
+  const en = useLang() === 'en';
+  return (
   <div className="tool-card-container tool-guide-section">
     <div className="tool-card-title">
       <BookOpen size={16} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
-      임상 가이드
+      {en ? 'Clinical Guide' : '임상 가이드'}
     </div>
     {children}
     <div className="guide-reviewer-credit">
       <BadgeCheck size={14} />
-      <span>최종 검토일 {reviewedDate}</span>
+      <span>{en ? 'Last reviewed' : '최종 검토일'} {reviewedDate}</span>
     </div>
     <style>{`
       .guide-reviewer-credit {
@@ -34,6 +37,7 @@ const ToolGuideSection: React.FC<ToolGuideSectionProps> = ({ children, reviewedD
       }
     `}</style>
   </div>
-);
+  );
+};
 
 export default ToolGuideSection;
