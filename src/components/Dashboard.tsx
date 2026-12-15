@@ -43,7 +43,7 @@ const tools: Tool[] = [
     description: '갑상선기능저하증 진단 및 관리 지원',
     icon: <Layers size={28} />,
     path: '/hypothyroidism',
-    en: { name: 'Hypothyroidism', description: 'Canine hypothyroidism diagnosis and levothyroxine monitoring' }
+    en: { name: 'Hypo\u00ADthyroidism', description: 'Canine hypothyroidism diagnosis and levothyroxine monitoring' }
   },
   {
     id: 'parasites',
@@ -75,7 +75,7 @@ const tools: Tool[] = [
     description: '신경계 이상 부위 확인 및 감별 진단 보조',
     icon: <Activity size={28} />,
     path: '/neurological',
-    en: { name: 'Neurolocalization', description: 'Rank likely lesion location from neurologic exam findings' }
+    en: { name: 'Neuro\u00ADlocalization', description: 'Rank likely lesion location from neurologic exam findings' }
   },
   {
     id: 'echocardiography',
@@ -83,7 +83,7 @@ const tools: Tool[] = [
     description: '심장 크기 및 기능을 평가하기 위한 지표 계산',
     icon: <Heart size={28} />,
     path: '/echocardiography',
-    en: { name: 'Echocardiography', description: 'Echo indices with ACVIM MMVD staging and feline cardiomyopathy' }
+    en: { name: 'Echo\u00ADcardiography', description: 'Echo indices with ACVIM MMVD staging and feline cardiomyopathy' }
   },
   {
     id: 'poisoning',
@@ -183,7 +183,6 @@ const Dashboard: React.FC = () => {
               </div>
               <div className="tool-info">
                 <h3>{tool.name}</h3>
-                {en && <p className="dash-tool-desc">{tool.description}</p>}
               </div>
             </Link>
           ))}
@@ -336,7 +335,6 @@ const Dashboard: React.FC = () => {
 
       <style>{`
         .dash-lang { margin-top: 10px; }
-        .dash-tool-desc { font-size: 0.75rem; color: #64748b; margin: 4px 0 0; line-height: 1.4; }
         .en-info { margin-top: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.25rem 1.5rem; }
         .en-info h2 { font-size: 1rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem; }
         .en-info p { font-size: 0.88rem; color: #475569; line-height: 1.65; margin: 0 0 0.5rem; }
